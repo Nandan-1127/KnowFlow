@@ -5,9 +5,7 @@
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](#tech-stack)
 [![Postgres](https://img.shields.io/badge/Postgres-pgvector-336791?logo=postgresql&logoColor=white)](#tech-stack)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-<!-- After the first push, add the CI badge (replace <your-username>):
-[![CI](https://github.com/<your-username>/knowflow/actions/workflows/ci.yml/badge.svg)](https://github.com/<your-username>/knowflow/actions/workflows/ci.yml)
--->
+[![CI](https://github.com/Nandan-1127/KnowFlow/actions/workflows/ci.yml/badge.svg)](https://github.com/Nandan-1127/KnowFlow/actions/workflows/ci.yml)
 
 A self-hosted app for asking questions about your own documents and getting answers that **cite the passages they came from**. It also includes tooling to compare chunking and retrieval settings side by side and to score retrieval quality against labelled questions.
 
