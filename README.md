@@ -11,13 +11,48 @@ A self-hosted app for asking questions about your own documents and getting answ
 
 FastAPI + Postgres/pgvector on the backend, React on the frontend. Built to run on a CPU-only, 8 GB RAM machine with no paid services required.
 
-<!--
-Screenshots: add images to docs/images/ and uncomment.
 
-![Assistant with citations and the pipeline inspector](docs/images/assistant.png)
-![Pipeline Studio: retrieval variants compared on one query](docs/images/studio.png)
-![Evaluation Lab: nDCG, MAP and MRR per run](docs/images/evaluation.png)
--->
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center">
+      <strong>Overview Dashboard</strong><br/>
+      <img src="docs/screenshots/overview.jpeg" width="420"/>
+    </td>
+    <td align="center">
+      <strong>Knowledge Bases</strong><br/>
+      <img src="docs/screenshots/knowledgebases.jpeg" width="420"/>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>AI Assistant</strong><br/>
+      <img src="docs/screenshots/assistant.jpeg" width="420"/>
+    </td>
+    <td align="center">
+      <strong>Pipeline Studio</strong><br/>
+      <img src="docs/screenshots/pipeline.jpeg" width="420"/>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>Evaluation Lab</strong><br/>
+      <img src="docs/screenshots/evaluationlab.jpeg" width="420"/>
+    </td>
+    <td align="center">
+      <strong>Observability</strong><br/>
+      <img src="docs/screenshots/observability.jpeg" width="420"/>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <strong>Documentation</strong><br/>
+      <img src="docs/screenshots/documentation.jpeg" width="650"/>
+    </td>
+  </tr>
+</table>
+
 
 ## Contents
 
