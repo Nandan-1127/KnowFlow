@@ -1,0 +1,4 @@
+Aurora scheduler retry policy
+
+The Aurora scheduler retries a failed job three times. Between attempts it waits for thirty seconds.
+After the third failure the job is moved to the dead letter queue and an alert is raised.

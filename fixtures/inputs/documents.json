@@ -1,0 +1,8 @@
+[
+  { "id": "doc-1", "name": "rag-basics.txt", "file_type": "txt", "path": "documents/rag-basics.txt",
+    "note": "Plain text, as the txt branch of extract.server.js would return it." },
+  { "id": "doc-2", "name": "vector-search.md", "file_type": "md", "path": "documents/vector-search.md",
+    "note": "Markdown, as the md branch of extract.server.js would return it (raw text, markup kept)." },
+  { "id": "doc-3", "name": "evaluation-guide.docx", "file_type": "docx", "path": "documents/evaluation-guide.docx.txt",
+    "note": "Hand-written text shaped like docxXmlToText() output (blank-line paragraphs, no markup). NOT produced by running the extractor on a real .docx." }
+]

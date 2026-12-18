@@ -1,0 +1,252 @@
+{
+  "note": "Invented data. cases[].attempts[n] maps the exact query string retrieve() receives on attempt n to [chunk key, score] rows.",
+  "chunks": {
+    "off1": {"text":"The office cafeteria serves lunch between noon and two.","document_id":"handbook","document_name":"handbook.md","page":1,"section":"Facilities","chunk_index":0},
+    "off2": {"text":"Parking permits are renewed each January.","document_id":"handbook","document_name":"handbook.md","page":1,"section":"Facilities","chunk_index":0},
+    "refund": {"text":"Refund policy: customers receive a refund within thirty days when the returned item is unused.","document_id":"handbook","document_name":"handbook.md","page":1,"section":"Refunds","chunk_index":0},
+    "ship": {"text":"Standard shipping delivery takes three to five days and express shipping takes one day.","document_id":"handbook","document_name":"handbook.md","page":1,"section":"Shipping","chunk_index":0},
+    "pass": {"text":"Password reset: open the login page, choose reset password and enter the emailed code.","document_id":"handbook","document_name":"handbook.md","page":1,"section":"Accounts","chunk_index":0},
+    "warranty": {"text":"The furniture warranty covers manufacturing faults for two years; warranty claims need a receipt.","document_id":"handbook","document_name":"handbook.md","page":1,"section":"Warranty","chunk_index":0},
+    "basic": {"text":"The Basic plan costs ten pounds monthly and includes email support.","document_id":"handbook","document_name":"handbook.md","page":1,"section":"Plans","chunk_index":0},
+    "premium": {"text":"The Premium plan costs thirty pounds monthly and includes phone support.","document_id":"handbook","document_name":"handbook.md","page":1,"section":"Plans","chunk_index":0},
+    "annual": {"text":"Annual billing gives a discount on the Basic plan and the Premium plan.","document_id":"handbook","document_name":"handbook.md","page":1,"section":"Billing","chunk_index":0},
+    "cancel": {"text":"To cancel a subscription, open account settings and choose cancel subscription before renewal.","document_id":"handbook","document_name":"handbook.md","page":1,"section":"Billing","chunk_index":0}
+  },
+  "cases": [
+    {
+      "id": "ok-refund",
+      "query": "What is the refund policy?",
+      "history": [],
+      "config": {"retrieval_method":"dense","top_k":4,"rerank":false,"max_retries":2},
+      "generate": true,
+      "pool_size": 10,
+      "attempts": [
+        {"What is the refund policy?":[["refund",0.9],["off1",0.2]]}
+      ]
+    },
+    {
+      "id": "ok-password-rerank",
+      "query": "How do I reset my password?",
+      "history": [],
+      "config": {"retrieval_method":"dense","top_k":4,"rerank":true,"max_retries":2,"rerank_top_k":3},
+      "generate": false,
+      "pool_size": 10,
+      "attempts": [
+        {"How do I reset my password?":[["pass",0.9],["off1",0.2]]}
+      ]
+    },
+    {
+      "id": "retry-shipping",
+      "query": "How long does express shipping delivery take?",
+      "history": [],
+      "config": {"retrieval_method":"dense","top_k":4,"rerank":false,"max_retries":2},
+      "generate": true,
+      "pool_size": 10,
+      "attempts": [
+        {"How long does express shipping delivery take?":[["off1",0.31],["off2",0.22]]},
+        {"long doe express shipp delivery take":[["ship",0.9],["off1",0.2]]}
+      ]
+    },
+    {
+      "id": "retry-warranty-rerank",
+      "query": "What does the furniture warranty cover?",
+      "history": [],
+      "config": {"retrieval_method":"dense","top_k":4,"rerank":true,"max_retries":2},
+      "generate": true,
+      "pool_size": 10,
+      "attempts": [
+        {"What does the furniture warranty cover?":[["off1",0.31],["off2",0.22]]},
+        {"doe furniture warranty cover":[["warranty",0.9],["off1",0.2]]}
+      ]
+    },
+    {
+      "id": "retry-cancel",
+      "query": "Where can I cancel my subscription before renewal?",
+      "history": [],
+      "config": {"retrieval_method":"bm25","top_k":4,"rerank":false,"max_retries":2},
+      "generate": true,
+      "pool_size": 10,
+      "attempts": [
+        {"Where can I cancel my subscription before renewal?":[["off1",0.31],["off2",0.22]]},
+        {"cancel my subscription renewal":[["cancel",0.9],["off1",0.2]]}
+      ]
+    },
+    {
+      "id": "retry-twice-refund",
+      "query": "When will a refund arrive for an unused returned item?",
+      "history": [],
+      "config": {"retrieval_method":"dense","top_k":4,"rerank":false,"max_retries":2},
+      "generate": true,
+      "pool_size": 10,
+      "attempts": [
+        {"When will a refund arrive for an unused returned item?":[["off1",0.31],["off2",0.22]]},
+        {"refund arrive unus return item":[["off1",0.31],["off2",0.22]]},
+        {"refund arrive unus return item":[["refund",0.9],["off1",0.2]]}
+      ]
+    },
+    {
+      "id": "retry-twice-password",
+      "query": "Where is the emailed password reset code entered?",
+      "history": [],
+      "config": {"retrieval_method":"dense","top_k":4,"rerank":false,"max_retries":2},
+      "generate": false,
+      "pool_size": 10,
+      "attempts": [
+        {"Where is the emailed password reset code entered?":[["off1",0.31],["off2",0.22]]},
+        {"email password reset code enter":[["off1",0.31],["off2",0.22]]},
+        {"email password reset code enter":[["pass",0.9],["off1",0.2]]}
+      ]
+    },
+    {
+      "id": "limit-2",
+      "query": "What is the policy on submarine leasing insurance?",
+      "history": [],
+      "config": {"retrieval_method":"dense","top_k":4,"rerank":false,"max_retries":2},
+      "generate": true,
+      "pool_size": 10,
+      "attempts": [
+        {"What is the policy on submarine leasing insurance?":[["off1",0.31],["off2",0.22]]},
+        {"policy submarine leas insurance":[["off1",0.31],["off2",0.22]]},
+        {"policy submarine leas insurance":[["off1",0.31],["off2",0.22]]}
+      ]
+    },
+    {
+      "id": "limit-4-topk-cap",
+      "query": "Explain quantum tunnelling calibration for reactor telemetry",
+      "history": [],
+      "config": {"retrieval_method":"dense","top_k":10,"rerank":false,"max_retries":4},
+      "generate": true,
+      "pool_size": 10,
+      "attempts": [
+        {"Explain quantum tunnelling calibration for reactor telemetry":[["off1",0.31],["off2",0.22]]},
+        {"explain quantum tunnell calibration reactor telemetry":[["off1",0.31],["off2",0.22]]},
+        {"explain quantum tunnell calibration reactor telemetry":[["off1",0.31],["off2",0.22]]},
+        {"explain quantum tunnell calibration reactor telemetry":[["off1",0.31],["off2",0.22]]},
+        {"explain quantum tunnell calibration reactor telemetry":[["off1",0.31],["off2",0.22]]}
+      ]
+    },
+    {
+      "id": "empty-results",
+      "query": "What is the zeppelin mooring fee?",
+      "history": [],
+      "config": {"retrieval_method":"dense","top_k":4,"rerank":false,"max_retries":2},
+      "generate": true,
+      "pool_size": 10,
+      "attempts": [
+        {"What is the zeppelin mooring fee?":[]}
+      ]
+    },
+    {
+      "id": "vs-plans",
+      "query": "Basic plan vs Premium plan",
+      "history": [],
+      "config": {"retrieval_method":"dense","top_k":4,"rerank":false,"max_retries":2},
+      "generate": true,
+      "pool_size": 10,
+      "attempts": [
+        {"Basic plan":[["basic",0.9],["off1",0.2]],"Premium plan":[["premium",0.9],["annual",0.8],["off1",0.2]]}
+      ]
+    },
+    {
+      "id": "vs-shipping-retry",
+      "query": "Compare standard shipping versus express shipping",
+      "history": [],
+      "config": {"retrieval_method":"dense","top_k":4,"rerank":false,"max_retries":2},
+      "generate": true,
+      "pool_size": 10,
+      "attempts": [
+        {"standard shipping":[["off1",0.31],["off2",0.22]],"express shipping":[["off1",0.31],["off2",0.22]]},
+        {"standard shipping":[["ship",0.9],["off1",0.2]],"express shipping":[["ship",0.9],["off1",0.2]]}
+      ]
+    },
+    {
+      "id": "vs-warranty-refund",
+      "query": "Compare furniture warranty vs refund policy",
+      "history": [],
+      "config": {"retrieval_method":"dense","top_k":4,"rerank":true,"max_retries":2},
+      "generate": true,
+      "pool_size": 10,
+      "attempts": [
+        {"furniture warranty":[["warranty",0.9],["off1",0.2]],"refund policy":[["refund",0.9],["off1",0.2]]}
+      ]
+    },
+    {
+      "id": "followup-and",
+      "query": "and for annual billing?",
+      "history": [{"role":"user","content":"How much is the Premium plan?"},{"role":"assistant","content":"Here is what I found."}],
+      "config": {"retrieval_method":"dense","top_k":4,"rerank":false,"max_retries":2},
+      "generate": true,
+      "pool_size": 10,
+      "attempts": [
+        {"How much is the Premium plan — and for annual billing?":[["annual",0.9],["off1",0.2]]}
+      ]
+    },
+    {
+      "id": "followup-short",
+      "query": "express shipping?",
+      "history": [{"role":"user","content":"How long does delivery take?"},{"role":"assistant","content":"Here is what I found."}],
+      "config": {"retrieval_method":"dense","top_k":4,"rerank":false,"max_retries":2},
+      "generate": true,
+      "pool_size": 10,
+      "attempts": [
+        {"How long does delivery take — express shipping?":[["off1",0.31],["off2",0.22]]},
+        {"long doe delivery take express shipp":[["ship",0.9],["off1",0.2]]}
+      ]
+    },
+    {
+      "id": "followup-what-about",
+      "query": "what about the warranty?",
+      "history": [{"role":"user","content":"Tell me about the refund policy for furniture."},{"role":"assistant","content":"Here is what I found."}],
+      "config": {"retrieval_method":"dense","top_k":4,"rerank":false,"max_retries":2},
+      "generate": true,
+      "pool_size": 10,
+      "attempts": [
+        {"Tell me about the refund policy for furniture — what about the warranty?":[["warranty",0.9],["off1",0.2]]}
+      ]
+    },
+    {
+      "id": "smalltalk",
+      "query": "hello there",
+      "history": [],
+      "config": {"retrieval_method":"dense","top_k":4,"rerank":false,"max_retries":2},
+      "generate": true,
+      "pool_size": 10,
+      "attempts": [
+
+      ]
+    },
+    {
+      "id": "transforms-off",
+      "query": "Basic plan vs Premium plan",
+      "history": [],
+      "config": {"retrieval_method":"dense","top_k":4,"rerank":false,"max_retries":2,"query_transform":false},
+      "generate": true,
+      "pool_size": 10,
+      "attempts": [
+        {"Basic plan vs Premium plan":[["basic",0.9],["premium",0.8],["off1",0.2]]}
+      ]
+    },
+    {
+      "id": "max-retries-0",
+      "query": "What is the gym membership stipend?",
+      "history": [],
+      "config": {"retrieval_method":"dense","top_k":4,"rerank":false,"max_retries":0},
+      "generate": true,
+      "pool_size": 10,
+      "attempts": [
+        {"What is the gym membership stipend?":[["off1",0.31],["off2",0.22]]}
+      ]
+    },
+    {
+      "id": "max-retries-unset",
+      "query": "What is the refund policy?",
+      "history": [],
+      "config": {"retrieval_method":"dense","top_k":4,"rerank":false},
+      "generate": true,
+      "pool_size": 10,
+      "attempts": [
+
+      ]
+    }
+  ]
+}

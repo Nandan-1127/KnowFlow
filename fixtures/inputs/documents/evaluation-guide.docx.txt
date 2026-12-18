@@ -1,0 +1,37 @@
+Evaluating Retrieval Quality
+
+1. Introduction
+
+A retrieval system should be judged by numbers, not by impressions. This guide describes how to build a small evaluation dataset and which metrics to compute from it. All metrics are computed per question and then averaged across the dataset.
+
+2. Building an evaluation dataset
+
+An evaluation dataset is a list of questions. Each question is paired with the documents or passages that should be retrieved for it, called the relevance labels. An optional expected answer can be stored for answer-quality checks. Twenty well-chosen questions are enough to see large differences between configurations, but they are too few to detect small ones.
+
+Questions should reflect real use. Include easy lookups, questions that need two documents, and at least one question that the documents cannot answer, so that the system is also tested on knowing when to say that the evidence is insufficient.
+
+3. Precision at K
+
+Precision at K is the fraction of the top K retrieved passages that are relevant. If five of the top six results are relevant, precision at six is 0.83. Precision rewards a clean result list and penalises noise, but it does not care whether all of the relevant passages were found.
+
+4. Recall at K
+
+Recall at K is the fraction of all relevant items that appear in the top K results. If a question has two relevant documents and only one is retrieved, recall is 0.5. Recall matters when the answer needs several pieces of evidence, because a missing piece leads to an incomplete answer.
+
+5. Mean Average Precision
+
+Average precision looks at every position where a relevant item appears and averages the precision at those positions. Mean Average Precision, or MAP, is the mean of this value over all questions. It rewards systems that place relevant items early and that find many of them.
+
+6. Mean Reciprocal Rank
+
+The reciprocal rank of a question is 1 divided by the position of the first relevant result. If the first relevant passage is third, the reciprocal rank is one third. Mean Reciprocal Rank, or MRR, averages this over all questions. It suits tasks where one good passage is enough.
+
+7. Normalised Discounted Cumulative Gain
+
+nDCG gives each relevant result a gain that shrinks with its position, using a logarithmic discount. The total is divided by the best possible total for the same question, so the score always lies between 0 and 1. A value of 1 means every relevant item was ranked ahead of all irrelevant ones.
+
+8. Comparing configurations
+
+To decide whether hybrid retrieval beats dense retrieval, run both on the same dataset and compare the same metrics. Change one setting at a time, such as the chunking strategy, the embedding model, or the use of reranking, so that any difference can be attributed to that setting. Record the configuration with every run, because a score without its configuration cannot be reproduced.
+
+A known limitation is label granularity. When relevance labels name whole documents, every chunk of that document counts as relevant, so the metrics describe document-level retrieval and not passage-level retrieval.

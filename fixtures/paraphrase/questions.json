@@ -1,0 +1,11 @@
+{
+  "note": "Invented sample data. Each passage is one chunk. relevant = chunk ids that answer the question (hand-labelled).",
+  "questions": [
+    {"id": "q1", "question": "how do I get my money back", "relevant": ["p08"]},
+    {"id": "q2", "question": "when will my order show up", "relevant": ["p02"]},
+    {"id": "q3", "question": "I can't log into my profile", "relevant": ["p03"]},
+    {"id": "q4", "question": "stop being billed every month for beans", "relevant": ["p04"]},
+    {"id": "q5", "question": "my chair broke, will you fix it", "relevant": ["p05"]},
+    {"id": "q6", "question": "can you delete what you know about me", "relevant": ["p06"]}
+  ]
+}

@@ -1,0 +1,5739 @@
+{
+  "fixture": "retrieval",
+  "source": [
+    "reference-js/retrieval.server.js",
+    "reference-js/graph.server.js (assessEvidence)"
+  ],
+  "embedding_model": "semantic-minilm",
+  "chunking_config_used_for_chunks": {
+    "chunking_strategy": "recursive",
+    "chunk_size": 800,
+    "chunk_overlap": 120
+  },
+  "params": {
+    "bm25_k1": 1.5,
+    "bm25_b": 0.75,
+    "rrf_k": 60,
+    "hybrid_alpha": 0.55,
+    "top_n": 10,
+    "evidence_k": 6
+  },
+  "notes": [
+    "score = the method's final score exactly as the legacy function returns it (bm25: min-max normalised; dense: (cos+1)/2; hybrid: 0.55*dense+0.45*bm25; rrf: fused / best). Unrounded.",
+    "bm25_score / dense_score = the raw per-method score (bm25 raw sum; dense raw cosine). null when the chunk was not scored by that method.",
+    "evidence = assessEvidence over the top-6 candidates of that method, built like retrieve(): score rounded to 4 dp, no rerank score (the reranker is not part of this phase).",
+    "Dense here is the legacy HEURISTIC hashed embedding, not a neural model."
+  ],
+  "corpus": [
+    {
+      "id": "doc-1:0",
+      "document": "rag-basics.txt",
+      "chunk_index": 0,
+      "text_chars": 677
+    },
+    {
+      "id": "doc-1:1",
+      "document": "rag-basics.txt",
+      "chunk_index": 1,
+      "text_chars": 477
+    },
+    {
+      "id": "doc-1:2",
+      "document": "rag-basics.txt",
+      "chunk_index": 2,
+      "text_chars": 583
+    },
+    {
+      "id": "doc-1:3",
+      "document": "rag-basics.txt",
+      "chunk_index": 3,
+      "text_chars": 579
+    },
+    {
+      "id": "doc-1:4",
+      "document": "rag-basics.txt",
+      "chunk_index": 4,
+      "text_chars": 432
+    },
+    {
+      "id": "doc-1:5",
+      "document": "rag-basics.txt",
+      "chunk_index": 5,
+      "text_chars": 488
+    },
+    {
+      "id": "doc-1:6",
+      "document": "rag-basics.txt",
+      "chunk_index": 6,
+      "text_chars": 790
+    },
+    {
+      "id": "doc-2:0",
+      "document": "vector-search.md",
+      "chunk_index": 0,
+      "text_chars": 739
+    },
+    {
+      "id": "doc-2:1",
+      "document": "vector-search.md",
+      "chunk_index": 1,
+      "text_chars": 542
+    },
+    {
+      "id": "doc-2:2",
+      "document": "vector-search.md",
+      "chunk_index": 2,
+      "text_chars": 606
+    },
+    {
+      "id": "doc-2:3",
+      "document": "vector-search.md",
+      "chunk_index": 3,
+      "text_chars": 487
+    },
+    {
+      "id": "doc-2:4",
+      "document": "vector-search.md",
+      "chunk_index": 4,
+      "text_chars": 482
+    },
+    {
+      "id": "doc-2:5",
+      "document": "vector-search.md",
+      "chunk_index": 5,
+      "text_chars": 717
+    },
+    {
+      "id": "doc-3:0",
+      "document": "evaluation-guide.docx",
+      "chunk_index": 0,
+      "text_chars": 685
+    },
+    {
+      "id": "doc-3:1",
+      "document": "evaluation-guide.docx",
+      "chunk_index": 1,
+      "text_chars": 679
+    },
+    {
+      "id": "doc-3:2",
+      "document": "evaluation-guide.docx",
+      "chunk_index": 2,
+      "text_chars": 732
+    },
+    {
+      "id": "doc-3:3",
+      "document": "evaluation-guide.docx",
+      "chunk_index": 3,
+      "text_chars": 762
+    },
+    {
+      "id": "doc-3:4",
+      "document": "evaluation-guide.docx",
+      "chunk_index": 4,
+      "text_chars": 722
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "question": "What is retrieval-augmented generation and why is it used?",
+      "methods": {
+        "bm25": [
+          {
+            "id": "doc-1:0",
+            "score": 1,
+            "bm25_score": 7.2349917785823115,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:4",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          }
+        ],
+        "dense": [
+          {
+            "id": "doc-1:0",
+            "score": 0.7170526026348283,
+            "bm25_score": null,
+            "dense_score": 0.43410520526965646
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.6643527873409845,
+            "bm25_score": null,
+            "dense_score": 0.328705574681969
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.6591581665181591,
+            "bm25_score": null,
+            "dense_score": 0.3183163330363181
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.6511502618960865,
+            "bm25_score": null,
+            "dense_score": 0.3023005237921729
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.6300811239305939,
+            "bm25_score": null,
+            "dense_score": 0.2601622478611877
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.626206544806724,
+            "bm25_score": null,
+            "dense_score": 0.252413089613448
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.6138045183326912,
+            "bm25_score": null,
+            "dense_score": 0.22760903666538235
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.6064215125846457,
+            "bm25_score": null,
+            "dense_score": 0.21284302516929138
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.6037987024970466,
+            "bm25_score": null,
+            "dense_score": 0.2075974049940931
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.6037766979523855,
+            "bm25_score": null,
+            "dense_score": 0.20755339590477098
+          }
+        ],
+        "hybrid": [
+          {
+            "id": "doc-1:0",
+            "score": 0.8443789314491555,
+            "bm25_score": 7.2349917785823115,
+            "dense_score": 0.43410520526965646
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.3653940330375415,
+            "bm25_score": 0,
+            "dense_score": 0.328705574681969
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.36253699158498753,
+            "bm25_score": 0,
+            "dense_score": 0.3183163330363181
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.3581326440428476,
+            "bm25_score": 0,
+            "dense_score": 0.3023005237921729
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.3465446181618267,
+            "bm25_score": 0,
+            "dense_score": 0.2601622478611877
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.3444135996436982,
+            "bm25_score": 0,
+            "dense_score": 0.252413089613448
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.3375924850829802,
+            "bm25_score": 0,
+            "dense_score": 0.22760903666538235
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.33353183192155517,
+            "bm25_score": 0,
+            "dense_score": 0.21284302516929138
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.33208928637337565,
+            "bm25_score": 0,
+            "dense_score": 0.2075974049940931
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.3320771838738121,
+            "bm25_score": 0,
+            "dense_score": 0.20755339590477098
+          }
+        ],
+        "rrf": [
+          {
+            "id": "doc-1:0",
+            "score": 1,
+            "bm25_score": 7.2349917785823115,
+            "dense_score": 0.43410520526965646
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.9261559696342305,
+            "bm25_score": 0,
+            "dense_score": 0.2075974049940931
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.9250919117647058,
+            "bm25_score": 0,
+            "dense_score": 0.21284302516929138
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.9198412698412697,
+            "bm25_score": 0,
+            "dense_score": 0.3183163330363181
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.9112597547380157,
+            "bm25_score": 0,
+            "dense_score": 0.2601622478611877
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.8986021505376345,
+            "bm25_score": 0,
+            "dense_score": 0.18031626215032337
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.8916986769099445,
+            "bm25_score": 0,
+            "dense_score": 0.252413089613448
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.8887246621621622,
+            "bm25_score": 0,
+            "dense_score": 0.3023005237921729
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.8829611248966087,
+            "bm25_score": 0,
+            "dense_score": 0.328705574681969
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.8799294312992942,
+            "bm25_score": 0,
+            "dense_score": 0.1943333431828184
+          }
+        ]
+      },
+      "evidence": {
+        "bm25": {
+          "top_score": 1,
+          "coverage": 0.667,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "dense": {
+          "top_score": 0.717,
+          "coverage": 0.667,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "hybrid": {
+          "top_score": 0.844,
+          "coverage": 0.667,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "rrf": {
+          "top_score": 1,
+          "coverage": 0.667,
+          "sufficient": true,
+          "evidence_count": 6
+        }
+      }
+    },
+    {
+      "id": "q02",
+      "question": "Why do we split documents into chunks before embedding them?",
+      "methods": {
+        "bm25": [
+          {
+            "id": "doc-1:2",
+            "score": 1,
+            "bm25_score": 6.7683163084400695,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.6266555770724047,
+            "bm25_score": 4.2414031620740795,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.5242742863073465,
+            "bm25_score": 3.5484542021097916,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.3964391979472468,
+            "bm25_score": 2.6832258887712515,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.33463212300760753,
+            "bm25_score": 2.2648960554803135,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:4",
+            "score": 0.3071112616105808,
+            "bm25_score": 2.0786261604644984,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.16523889132302325,
+            "bm25_score": 1.1183890829301746,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.10569450791539747,
+            "bm25_score": 0.7153738616363328,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.10458614721485736,
+            "bm25_score": 0.707872125831233,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.07445961082302059,
+            "bm25_score": 0.5039661982535509,
+            "dense_score": null
+          }
+        ],
+        "dense": [
+          {
+            "id": "doc-1:2",
+            "score": 0.7463862871286621,
+            "bm25_score": null,
+            "dense_score": 0.49277257425732407
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.7375783988688998,
+            "bm25_score": null,
+            "dense_score": 0.4751567977377994
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.7144255793595328,
+            "bm25_score": null,
+            "dense_score": 0.4288511587190656
+          },
+          {
+            "id": "doc-1:4",
+            "score": 0.6525967247821848,
+            "bm25_score": null,
+            "dense_score": 0.3051934495643695
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.6230103939445943,
+            "bm25_score": null,
+            "dense_score": 0.24602078788918877
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.6021254200210716,
+            "bm25_score": null,
+            "dense_score": 0.2042508400421432
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.5950347599582521,
+            "bm25_score": null,
+            "dense_score": 0.19006951991650406
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.59499411584354,
+            "bm25_score": null,
+            "dense_score": 0.18998823168708004
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.5835317500054816,
+            "bm25_score": null,
+            "dense_score": 0.16706350001096332
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.5805645017446615,
+            "bm25_score": null,
+            "dense_score": 0.16112900348932285
+          }
+        ],
+        "hybrid": [
+          {
+            "id": "doc-1:2",
+            "score": 0.8605124579207641,
+            "bm25_score": 6.7683163084400695,
+            "dense_score": 0.49277257425732407
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.6876631290604769,
+            "bm25_score": 4.2414031620740795,
+            "dense_score": 0.4751567977377994
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.5785791455078328,
+            "bm25_score": 3.5484542021097916,
+            "dense_score": 0.24602078788918877
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.5713317077240041,
+            "bm25_score": 2.6832258887712515,
+            "dense_score": 0.4288511587190656
+          },
+          {
+            "id": "doc-1:4",
+            "score": 0.497128266354963,
+            "bm25_score": 2.0786261604644984,
+            "dense_score": 0.3051934495643695
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.44666049239751127,
+            "bm25_score": 2.2648960554803135,
+            "dense_score": 0.07664013470577413
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.3952999635983754,
+            "bm25_score": 1.1183890829301746,
+            "dense_score": 0.16706350001096332
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.3748092922758759,
+            "bm25_score": 0.7153738616363328,
+            "dense_score": 0.18998823168708004
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.360282994054863,
+            "bm25_score": 0.49655190191635123,
+            "dense_score": 0.19006951991650406
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.3601314072541217,
+            "bm25_score": 0.707872125831233,
+            "dense_score": 0.13842778548158488
+          }
+        ],
+        "rrf": [
+          {
+            "id": "doc-1:2",
+            "score": 1,
+            "bm25_score": 6.7683163084400695,
+            "dense_score": 0.49277257425732407
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.9838709677419354,
+            "bm25_score": 4.2414031620740795,
+            "dense_score": 0.4751567977377994
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.9606894841269841,
+            "bm25_score": 2.6832258887712515,
+            "dense_score": 0.4288511587190656
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.9533577533577533,
+            "bm25_score": 3.5484542021097916,
+            "dense_score": 0.24602078788918877
+          },
+          {
+            "id": "doc-1:4",
+            "score": 0.938683712121212,
+            "bm25_score": 2.0786261604644984,
+            "dense_score": 0.3051934495643695
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.8972528661042612,
+            "bm25_score": 1.1183890829301746,
+            "dense_score": 0.16706350001096332
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.8970588235294117,
+            "bm25_score": 0.7153738616363328,
+            "dense_score": 0.18998823168708004
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.8848013453857473,
+            "bm25_score": 0.49655190191635123,
+            "dense_score": 0.19006951991650406
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.875897435897436,
+            "bm25_score": 2.2648960554803135,
+            "dense_score": 0.07664013470577413
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.8687878787878789,
+            "bm25_score": 0,
+            "dense_score": 0.2042508400421432
+          }
+        ]
+      },
+      "evidence": {
+        "bm25": {
+          "top_score": 1,
+          "coverage": 1,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "dense": {
+          "top_score": 0.746,
+          "coverage": 1,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "hybrid": {
+          "top_score": 0.861,
+          "coverage": 1,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "rrf": {
+          "top_score": 1,
+          "coverage": 1,
+          "sufficient": true,
+          "evidence_count": 6
+        }
+      }
+    },
+    {
+      "id": "q03",
+      "question": "What is chunk overlap and what values are typical?",
+      "methods": {
+        "bm25": [
+          {
+            "id": "doc-1:3",
+            "score": 1,
+            "bm25_score": 9.76889627938819,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.5115090474563458,
+            "bm25_score": 4.9968788305696945,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:4",
+            "score": 0.3528442949491821,
+            "bm25_score": 3.4468993201324145,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.21453170548859307,
+            "bm25_score": 2.09573797955832,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.1929694774278659,
+            "bm25_score": 1.8850988100805628,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.15631125290630712,
+            "bm25_score": 1.5269884169429302,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.1516228076565885,
+            "bm25_score": 1.4811874815868387,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          }
+        ],
+        "dense": [
+          {
+            "id": "doc-1:3",
+            "score": 0.7337522060616516,
+            "bm25_score": null,
+            "dense_score": 0.4675044121233031
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.6457265548125621,
+            "bm25_score": null,
+            "dense_score": 0.2914531096251244
+          },
+          {
+            "id": "doc-1:4",
+            "score": 0.618633388709703,
+            "bm25_score": null,
+            "dense_score": 0.23726677741940602
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.6130555468163534,
+            "bm25_score": null,
+            "dense_score": 0.22611109363270682
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.6058020403827745,
+            "bm25_score": null,
+            "dense_score": 0.211604080765549
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.5779173475193369,
+            "bm25_score": null,
+            "dense_score": 0.15583469503867364
+          },
+          {
+            "id": "doc-3:3",
+            "score": 0.5737225401690819,
+            "bm25_score": null,
+            "dense_score": 0.14744508033816378
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.5664762496697519,
+            "bm25_score": null,
+            "dense_score": 0.13295249933950362
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.561233831130888,
+            "bm25_score": null,
+            "dense_score": 0.12246766226177597
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.5550039396371104,
+            "bm25_score": null,
+            "dense_score": 0.11000787927422065
+          }
+        ],
+        "hybrid": [
+          {
+            "id": "doc-1:3",
+            "score": 0.8535637133339083,
+            "bm25_score": 9.76889627938819,
+            "dense_score": 0.4675044121233031
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.5633701935658816,
+            "bm25_score": 4.9968788305696945,
+            "dense_score": 0.211604080765549
+          },
+          {
+            "id": "doc-1:4",
+            "score": 0.4990282965174686,
+            "bm25_score": 3.4468993201324145,
+            "dense_score": 0.23726677741940602
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.45168887261677604,
+            "bm25_score": 2.09573797955832,
+            "dense_score": 0.2914531096251244
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.42401681559153404,
+            "bm25_score": 1.8850988100805628,
+            "dense_score": 0.22611109363270682
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.37690887056745326,
+            "bm25_score": 1.4811874815868387,
+            "dense_score": 0.12246766226177597
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.356811952838446,
+            "bm25_score": 1.5269884169429302,
+            "dense_score": 0.04171596011130117
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.3178545411356353,
+            "bm25_score": 0,
+            "dense_score": 0.15583469503867364
+          },
+          {
+            "id": "doc-3:3",
+            "score": 0.31554739709299506,
+            "bm25_score": 0,
+            "dense_score": 0.14744508033816378
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.31156193731836357,
+            "bm25_score": 0,
+            "dense_score": 0.13295249933950362
+          }
+        ],
+        "rrf": [
+          {
+            "id": "doc-1:3",
+            "score": 1,
+            "bm25_score": 9.76889627938819,
+            "dense_score": 0.4675044121233031
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.9684979838709676,
+            "bm25_score": 2.09573797955832,
+            "dense_score": 0.2914531096251244
+          },
+          {
+            "id": "doc-1:4",
+            "score": 0.9682539682539681,
+            "bm25_score": 3.4468993201324145,
+            "dense_score": 0.23726677741940602
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.961166253101737,
+            "bm25_score": 4.9968788305696945,
+            "dense_score": 0.211604080765549
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.9457932692307692,
+            "bm25_score": 1.8850988100805628,
+            "dense_score": 0.22611109363270682
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.8972528661042612,
+            "bm25_score": 1.4811874815868387,
+            "dense_score": 0.12246766226177597
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.8916986769099445,
+            "bm25_score": 0,
+            "dense_score": 0.15583469503867364
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.8842436974789916,
+            "bm25_score": 0,
+            "dense_score": 0.13295249933950362
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.8721405228758169,
+            "bm25_score": 0,
+            "dense_score": 0.07063499322125716
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.8582251082251082,
+            "bm25_score": 1.5269884169429302,
+            "dense_score": 0.04171596011130117
+          }
+        ]
+      },
+      "evidence": {
+        "bm25": {
+          "top_score": 1,
+          "coverage": 1,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "dense": {
+          "top_score": 0.734,
+          "coverage": 1,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "hybrid": {
+          "top_score": 0.854,
+          "coverage": 1,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "rrf": {
+          "top_score": 1,
+          "coverage": 1,
+          "sufficient": true,
+          "evidence_count": 6
+        }
+      }
+    },
+    {
+      "id": "q04",
+      "question": "How does a reranker improve the ordering of retrieved passages?",
+      "methods": {
+        "bm25": [
+          {
+            "id": "doc-1:0",
+            "score": 1,
+            "bm25_score": 3.8547875506966927,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.9574984379990074,
+            "bm25_score": 3.6909530586101025,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.884481563036066,
+            "bm25_score": 3.409488518012179,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.7629083455618896,
+            "bm25_score": 2.9408495927945824,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.5604317140179751,
+            "bm25_score": 2.1603451942120997,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:4",
+            "score": 0.43907855226045933,
+            "bm25_score": 1.6925545370315458,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.3964637114355122,
+            "bm25_score": 1.5282833791446184,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.2327726938591128,
+            "bm25_score": 0.8972892824302405,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.15215362641097305,
+            "bm25_score": 0.5865199048823744,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.1388735262318728,
+            "bm25_score": 0.5353279400399739,
+            "dense_score": null
+          }
+        ],
+        "dense": [
+          {
+            "id": "doc-1:0",
+            "score": 0.6702965655209384,
+            "bm25_score": null,
+            "dense_score": 0.3405931310418768
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.6431743412265075,
+            "bm25_score": null,
+            "dense_score": 0.286348682453015
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.6374388183552762,
+            "bm25_score": null,
+            "dense_score": 0.27487763671055226
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.6260432040166888,
+            "bm25_score": null,
+            "dense_score": 0.2520864080333775
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.6061185302186227,
+            "bm25_score": null,
+            "dense_score": 0.21223706043724538
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.6055684390962686,
+            "bm25_score": null,
+            "dense_score": 0.21113687819253704
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.604760631163872,
+            "bm25_score": null,
+            "dense_score": 0.20952126232774404
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.6045532240854812,
+            "bm25_score": null,
+            "dense_score": 0.2091064481709624
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.6021375010570253,
+            "bm25_score": null,
+            "dense_score": 0.2042750021140506
+          },
+          {
+            "id": "doc-3:3",
+            "score": 0.5970965706104763,
+            "bm25_score": null,
+            "dense_score": 0.19419314122095263
+          }
+        ],
+        "hybrid": [
+          {
+            "id": "doc-1:0",
+            "score": 0.8186631110365161,
+            "bm25_score": 3.8547875506966927,
+            "dense_score": 0.3405931310418768
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.7846201847741324,
+            "bm25_score": 3.6909530586101025,
+            "dense_score": 0.286348682453015
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.7291923289475937,
+            "bm25_score": 3.409488518012179,
+            "dense_score": 0.2042750021140506
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.6624262574469314,
+            "bm25_score": 2.9408495927945824,
+            "dense_score": 0.1604272797966585
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.5965180335172676,
+            "bm25_score": 2.1603451942120997,
+            "dense_score": 0.2520864080333775
+          },
+          {
+            "id": "doc-1:4",
+            "score": 0.51254079941603,
+            "bm25_score": 1.6925545370315458,
+            "dense_score": 0.14529254872299385
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.5109129433929951,
+            "bm25_score": 1.5282833791446184,
+            "dense_score": 0.2091064481709624
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.43781035373954846,
+            "bm25_score": 0.8972892824302405,
+            "dense_score": 0.21113687819253704
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.4190604819803398,
+            "bm25_score": 0.5865199048823744,
+            "dense_score": 0.27487763671055226
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.3712423353600231,
+            "bm25_score": 0.5353279400399739,
+            "dense_score": 0.1227245402024739
+          }
+        ],
+        "rrf": [
+          {
+            "id": "doc-1:0",
+            "score": 1,
+            "bm25_score": 3.8547875506966927,
+            "dense_score": 0.3405931310418768
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.9838709677419354,
+            "bm25_score": 3.6909530586101025,
+            "dense_score": 0.286348682453015
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.9457932692307692,
+            "bm25_score": 2.1603451942120997,
+            "dense_score": 0.2520864080333775
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.9261559696342305,
+            "bm25_score": 0.5865199048823744,
+            "dense_score": 0.27487763671055226
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.9261559696342305,
+            "bm25_score": 3.409488518012179,
+            "dense_score": 0.2042750021140506
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.910650623885918,
+            "bm25_score": 0.8972892824302405,
+            "dense_score": 0.21113687819253704
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.9037532923617206,
+            "bm25_score": 1.5282833791446184,
+            "dense_score": 0.2091064481709624
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.8943707191780821,
+            "bm25_score": 2.9408495927945824,
+            "dense_score": 0.1604272797966585
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.878834991708126,
+            "bm25_score": 0,
+            "dense_score": 0.20952126232774404
+          },
+          {
+            "id": "doc-1:4",
+            "score": 0.8634370015948962,
+            "bm25_score": 1.6925545370315458,
+            "dense_score": 0.14529254872299385
+          }
+        ]
+      },
+      "evidence": {
+        "bm25": {
+          "top_score": 1,
+          "coverage": 0.833,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "dense": {
+          "top_score": 0.67,
+          "coverage": 0.833,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "hybrid": {
+          "top_score": 0.819,
+          "coverage": 0.833,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "rrf": {
+          "top_score": 1,
+          "coverage": 0.833,
+          "sufficient": true,
+          "evidence_count": 6
+        }
+      }
+    },
+    {
+      "id": "q05",
+      "question": "How are follow-up questions rewritten before retrieval?",
+      "methods": {
+        "bm25": [
+          {
+            "id": "doc-1:5",
+            "score": 1,
+            "bm25_score": 5.616245328358791,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.31407651691040595,
+            "bm25_score": 1.7639307708452683,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.25992550517336105,
+            "bm25_score": 1.4598054041511879,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.22076077693734156,
+            "bm25_score": 1.2398466821592016,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.1990628409496562,
+            "bm25_score": 1.1179857505333357,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.18786761409235156,
+            "bm25_score": 1.0551106099960816,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.16118296336235113,
+            "bm25_score": 0.9052430649948306,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.1606708092229621,
+            "bm25_score": 0.9023666817020873,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.15539490548441545,
+            "bm25_score": 0.8727359119776041,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:3",
+            "score": 0.15395682801858446,
+            "bm25_score": 0.8646593161283127,
+            "dense_score": null
+          }
+        ],
+        "dense": [
+          {
+            "id": "doc-1:5",
+            "score": 0.7595314118865839,
+            "bm25_score": null,
+            "dense_score": 0.5190628237731678
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.709380609067113,
+            "bm25_score": null,
+            "dense_score": 0.41876121813422595
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.6975603732887278,
+            "bm25_score": null,
+            "dense_score": 0.3951207465774556
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.6946936595441637,
+            "bm25_score": null,
+            "dense_score": 0.3893873190883274
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.6883138121172119,
+            "bm25_score": null,
+            "dense_score": 0.3766276242344237
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.6853869433058094,
+            "bm25_score": null,
+            "dense_score": 0.37077388661161886
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.6799369314018633,
+            "bm25_score": null,
+            "dense_score": 0.3598738628037265
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.6780815616826036,
+            "bm25_score": null,
+            "dense_score": 0.3561631233652071
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.6765851514916392,
+            "bm25_score": null,
+            "dense_score": 0.35317030298327845
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.671216754320093,
+            "bm25_score": null,
+            "dense_score": 0.342433508640186
+          }
+        ],
+        "hybrid": [
+          {
+            "id": "doc-1:5",
+            "score": 0.8677422765376211,
+            "bm25_score": 5.616245328358791,
+            "dense_score": 0.5190628237731678
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.5152997448807075,
+            "bm25_score": 1.7639307708452683,
+            "dense_score": 0.3598738628037265
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.5006246826368128,
+            "bm25_score": 1.4598054041511879,
+            "dense_score": 0.3951207465774556
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.4814238623710938,
+            "bm25_score": 1.2398466821592016,
+            "dense_score": 0.3893873190883274
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.47973761341425747,
+            "bm25_score": 1.1179857505333357,
+            "dense_score": 0.41876121813422595
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.4537096412176093,
+            "bm25_score": 1.0551106099960816,
+            "dense_score": 0.342433508640186
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.45110493017752457,
+            "bm25_score": 0.9052430649948306,
+            "dense_score": 0.3766276242344237
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.4492646829685282,
+            "bm25_score": 0.9023666817020873,
+            "dense_score": 0.37077388661161886
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.44287256639341893,
+            "bm25_score": 0.8727359119776041,
+            "dense_score": 0.3561631233652071
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.4394694848173881,
+            "bm25_score": 0.8405354068797481,
+            "dense_score": 0.35317030298327845
+          }
+        ],
+        "rrf": [
+          {
+            "id": "doc-1:5",
+            "score": 1,
+            "bm25_score": 5.616245328358791,
+            "dense_score": 0.5190628237731678
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.9682539682539681,
+            "bm25_score": 1.4598054041511879,
+            "dense_score": 0.3951207465774556
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.961166253101737,
+            "bm25_score": 1.1179857505333357,
+            "dense_score": 0.41876121813422595
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.953125,
+            "bm25_score": 1.2398466821592016,
+            "dense_score": 0.3893873190883274
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.9471593644679827,
+            "bm25_score": 1.7639307708452683,
+            "dense_score": 0.3598738628037265
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.9244546498277841,
+            "bm25_score": 0.9052430649948306,
+            "dense_score": 0.3766276242344237
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.910650623885918,
+            "bm25_score": 0.9023666817020873,
+            "dense_score": 0.37077388661161886
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.8978354978354978,
+            "bm25_score": 1.0551106099960816,
+            "dense_score": 0.342433508640186
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.8905583972719522,
+            "bm25_score": 0.8727359119776041,
+            "dense_score": 0.3561631233652071
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.8716064502959787,
+            "bm25_score": 0.8405354068797481,
+            "dense_score": 0.35317030298327845
+          }
+        ]
+      },
+      "evidence": {
+        "bm25": {
+          "top_score": 1,
+          "coverage": 0.75,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "dense": {
+          "top_score": 0.76,
+          "coverage": 0.75,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "hybrid": {
+          "top_score": 0.868,
+          "coverage": 0.75,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "rrf": {
+          "top_score": 1,
+          "coverage": 0.75,
+          "sufficient": true,
+          "evidence_count": 6
+        }
+      }
+    },
+    {
+      "id": "q06",
+      "question": "How does cosine similarity compare a query vector with chunk vectors?",
+      "methods": {
+        "bm25": [
+          {
+            "id": "doc-2:1",
+            "score": 1,
+            "bm25_score": 15.289519457699544,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.6770467816894231,
+            "bm25_score": 10.35171994241329,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.5178745504530731,
+            "bm25_score": 7.918053015799665,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.25527750126619725,
+            "bm25_score": 3.903070322722443,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.13707023202112095,
+            "bm25_score": 2.09573797955832,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.12820478714846922,
+            "bm25_score": 1.9601895876767488,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.12329352896249848,
+            "bm25_score": 1.8850988100805628,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.11023289313865786,
+            "bm25_score": 1.685407964522024,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.10862300098734279,
+            "bm25_score": 1.6607934871496943,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.1080783449316828,
+            "bm25_score": 1.652465957788927,
+            "dense_score": null
+          }
+        ],
+        "dense": [
+          {
+            "id": "doc-2:1",
+            "score": 0.7577957320670627,
+            "bm25_score": null,
+            "dense_score": 0.5155914641341254
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.7129812719790981,
+            "bm25_score": null,
+            "dense_score": 0.4259625439581962
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.7010395074480037,
+            "bm25_score": null,
+            "dense_score": 0.40207901489600734
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.6803339874396583,
+            "bm25_score": null,
+            "dense_score": 0.3606679748793166
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.6798364758655959,
+            "bm25_score": null,
+            "dense_score": 0.3596729517311918
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.6617818309275136,
+            "bm25_score": null,
+            "dense_score": 0.32356366185502733
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.6443674846464846,
+            "bm25_score": null,
+            "dense_score": 0.2887349692929693
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.6388463639420658,
+            "bm25_score": null,
+            "dense_score": 0.2776927278841316
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.6336028852107367,
+            "bm25_score": null,
+            "dense_score": 0.2672057704214735
+          },
+          {
+            "id": "doc-3:3",
+            "score": 0.6273960569805117,
+            "bm25_score": null,
+            "dense_score": 0.2547921139610234
+          }
+        ],
+        "hybrid": [
+          {
+            "id": "doc-2:1",
+            "score": 0.8667876526368845,
+            "bm25_score": 15.289519457699544,
+            "dense_score": 0.5155914641341254
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.6902427808566425,
+            "bm25_score": 10.35171994241329,
+            "dense_score": 0.40207901489600734
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.6072272407956949,
+            "bm25_score": 7.918053015799665,
+            "dense_score": 0.3606679748793166
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.466240375737925,
+            "bm25_score": 3.903070322722443,
+            "dense_score": 0.2776927278841316
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.4538213039980084,
+            "bm25_score": 2.09573797955832,
+            "dense_score": 0.4259625439581962
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.4293921497592021,
+            "bm25_score": 1.8850988100805628,
+            "dense_score": 0.3596729517311918
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.4126152622293898,
+            "bm25_score": 1.652465957788927,
+            "dense_score": 0.32356366185502733
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.4120942707723777,
+            "bm25_score": 1.9601895876767488,
+            "dense_score": 0.2887349692929693
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.39092624768207773,
+            "bm25_score": 1.6607934871496943,
+            "dense_score": 0.2438032626828126
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.3894813280756029,
+            "bm25_score": 1.685407964522024,
+            "dense_score": 0.23591464059347927
+          }
+        ],
+        "rrf": [
+          {
+            "id": "doc-2:1",
+            "score": 1,
+            "bm25_score": 15.289519457699544,
+            "dense_score": 0.5155914641341254
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.9760624679979518,
+            "bm25_score": 10.35171994241329,
+            "dense_score": 0.40207901489600734
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.961166253101737,
+            "bm25_score": 2.09573797955832,
+            "dense_score": 0.4259625439581962
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.9606894841269841,
+            "bm25_score": 7.918053015799665,
+            "dense_score": 0.3606679748793166
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.9250919117647058,
+            "bm25_score": 3.903070322722443,
+            "dense_score": 0.2776927278841316
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.9244546498277841,
+            "bm25_score": 1.8850988100805628,
+            "dense_score": 0.3596729517311918
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.9173450927182271,
+            "bm25_score": 1.9601895876767488,
+            "dense_score": 0.2887349692929693
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.8978354978354978,
+            "bm25_score": 1.652465957788927,
+            "dense_score": 0.32356366185502733
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.866337630942788,
+            "bm25_score": 1.685407964522024,
+            "dense_score": 0.23591464059347927
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.8656400966183575,
+            "bm25_score": 1.6607934871496943,
+            "dense_score": 0.2438032626828126
+          }
+        ]
+      },
+      "evidence": {
+        "bm25": {
+          "top_score": 1,
+          "coverage": 0.875,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "dense": {
+          "top_score": 0.758,
+          "coverage": 0.875,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "hybrid": {
+          "top_score": 0.867,
+          "coverage": 0.875,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "rrf": {
+          "top_score": 1,
+          "coverage": 0.875,
+          "sufficient": true,
+          "evidence_count": 6
+        }
+      }
+    },
+    {
+      "id": "q07",
+      "question": "How does BM25 score a passage and what do k1 and b control?",
+      "methods": {
+        "bm25": [
+          {
+            "id": "doc-2:2",
+            "score": 1,
+            "bm25_score": 6.65375860400353,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.612855303002653,
+            "bm25_score": 4.077791245363093,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.419968272048996,
+            "bm25_score": 2.7943675035545024,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:3",
+            "score": 0.41065944794370646,
+            "bm25_score": 2.7324288350707766,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.3432666856349984,
+            "bm25_score": 2.2840136630116454,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.3275183293805246,
+            "bm25_score": 2.1792279020845275,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.2941166285594067,
+            "bm25_score": 1.9569810478576626,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.2533016396939804,
+            "bm25_score": 1.685407964522024,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.2496023054023036,
+            "bm25_score": 1.6607934871496943,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.23261613717076685,
+            "bm25_score": 1.5477716241300552,
+            "dense_score": null
+          }
+        ],
+        "dense": [
+          {
+            "id": "doc-1:6",
+            "score": 0.6545687260472342,
+            "bm25_score": null,
+            "dense_score": 0.30913745209446836
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.6406865356938576,
+            "bm25_score": null,
+            "dense_score": 0.2813730713877151
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.6402604973786497,
+            "bm25_score": null,
+            "dense_score": 0.2805209947572994
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.6376410188776136,
+            "bm25_score": null,
+            "dense_score": 0.2752820377552271
+          },
+          {
+            "id": "doc-3:3",
+            "score": 0.6275921749336013,
+            "bm25_score": null,
+            "dense_score": 0.2551843498672026
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.6154917529111067,
+            "bm25_score": null,
+            "dense_score": 0.23098350582221333
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.6091935028618908,
+            "bm25_score": null,
+            "dense_score": 0.2183870057237816
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.608146916532913,
+            "bm25_score": null,
+            "dense_score": 0.216293833065826
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.6012337040681297,
+            "bm25_score": null,
+            "dense_score": 0.20246740813625932
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.6007637512051549,
+            "bm25_score": null,
+            "dense_score": 0.20152750241030987
+          }
+        ],
+        "hybrid": [
+          {
+            "id": "doc-2:2",
+            "score": 0.8021432735582573,
+            "bm25_score": 6.65375860400353,
+            "dense_score": 0.2805209947572994
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.6143053504523025,
+            "bm25_score": 4.077791245363093,
+            "dense_score": 0.23098350582221333
+          },
+          {
+            "id": "doc-3:3",
+            "score": 0.5299724477881487,
+            "bm25_score": 2.7324288350707766,
+            "dense_score": 0.2551843498672026
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.5234665265151504,
+            "bm25_score": 2.7943675035545024,
+            "dense_score": 0.216293833065826
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.4923652821777118,
+            "bm25_score": 1.9569810478576626,
+            "dense_score": 0.30913745209446836
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.4848900716985845,
+            "bm25_score": 2.2840136630116454,
+            "dense_score": 0.20152750241030987
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.4625546809539592,
+            "bm25_score": 2.1792279020845275,
+            "dense_score": 0.14607793720990223
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.44313825797344225,
+            "bm25_score": 1.3667662625812287,
+            "dense_score": 0.2752820377552271
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.43495005587268015,
+            "bm25_score": 1.685407964522024,
+            "dense_score": 0.16714297458323274
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.43340949631837977,
+            "bm25_score": 1.6607934871496943,
+            "dense_score": 0.1675943959539749
+          }
+        ],
+        "rrf": [
+          {
+            "id": "doc-2:2",
+            "score": 1,
+            "bm25_score": 6.65375860400353,
+            "dense_score": 0.2805209947572994
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.9706307173808376,
+            "bm25_score": 1.9569810478576626,
+            "dense_score": 0.30913745209446836
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.96944470721786,
+            "bm25_score": 4.077791245363093,
+            "dense_score": 0.23098350582221333
+          },
+          {
+            "id": "doc-3:3",
+            "score": 0.9610479993796526,
+            "bm25_score": 2.7324288350707766,
+            "dense_score": 0.2551843498672026
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.9476992409867171,
+            "bm25_score": 2.7943675035545024,
+            "dense_score": 0.216293833065826
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.924416988582099,
+            "bm25_score": 0,
+            "dense_score": 0.2813730713877151
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.9207551255111313,
+            "bm25_score": 1.3667662625812287,
+            "dense_score": 0.2752820377552271
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.9195409429280396,
+            "bm25_score": 2.2840136630116454,
+            "dense_score": 0.20152750241030987
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.8930097496389022,
+            "bm25_score": 1.1825194900929432,
+            "dense_score": 0.2183870057237816
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.8828005865102639,
+            "bm25_score": 2.1792279020845275,
+            "dense_score": 0.14607793720990223
+          }
+        ]
+      },
+      "evidence": {
+        "bm25": {
+          "top_score": 1,
+          "coverage": 0.833,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "dense": {
+          "top_score": 0.655,
+          "coverage": 0.833,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "hybrid": {
+          "top_score": 0.802,
+          "coverage": 0.833,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "rrf": {
+          "top_score": 1,
+          "coverage": 0.833,
+          "sufficient": true,
+          "evidence_count": 6
+        }
+      }
+    },
+    {
+      "id": "q08",
+      "question": "What is the difference between dense retrieval and keyword retrieval?",
+      "methods": {
+        "bm25": [
+          {
+            "id": "doc-2:3",
+            "score": 1,
+            "bm25_score": 6.575064015365596,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.9188713782366665,
+            "bm25_score": 6.041638133793296,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.8691358042850871,
+            "bm25_score": 5.714623551220711,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.7526122908913097,
+            "bm25_score": 4.948473991361315,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.5613580831413818,
+            "bm25_score": 3.690965332197508,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.4782796481652043,
+            "bm25_score": 3.1447193039327526,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.4370160347172524,
+            "bm25_score": 2.8734084040071686,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.24046422957079813,
+            "bm25_score": 1.5810677028335665,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.2150651226719072,
+            "bm25_score": 1.4140669490402447,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.20918198791843984,
+            "bm25_score": 1.3753849614251747,
+            "dense_score": null
+          }
+        ],
+        "dense": [
+          {
+            "id": "doc-2:3",
+            "score": 0.7806097314071414,
+            "bm25_score": null,
+            "dense_score": 0.5612194628142827
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.7271259015580173,
+            "bm25_score": null,
+            "dense_score": 0.4542518031160346
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.7186883273708965,
+            "bm25_score": null,
+            "dense_score": 0.437376654741793
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.7176152477476743,
+            "bm25_score": null,
+            "dense_score": 0.4352304954953485
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.6901239356086561,
+            "bm25_score": null,
+            "dense_score": 0.3802478712173124
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.6841922685115024,
+            "bm25_score": null,
+            "dense_score": 0.3683845370230048
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.6737794211605466,
+            "bm25_score": null,
+            "dense_score": 0.347558842321093
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.6698757515614576,
+            "bm25_score": null,
+            "dense_score": 0.33975150312291524
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.6670410501331346,
+            "bm25_score": null,
+            "dense_score": 0.3340821002662692
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.6486267863143264,
+            "bm25_score": null,
+            "dense_score": 0.2972535726286527
+          }
+        ],
+        "hybrid": [
+          {
+            "id": "doc-2:3",
+            "score": 0.8793353522739278,
+            "bm25_score": 6.575064015365596,
+            "dense_score": 0.5612194628142827
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.8081805064677208,
+            "bm25_score": 6.041638133793296,
+            "dense_score": 0.4352304954953485
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.7863896919822821,
+            "bm25_score": 5.714623551220711,
+            "dense_score": 0.437376654741793
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.7385947767579988,
+            "bm25_score": 4.948473991361315,
+            "dense_score": 0.4542518031160346
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.6194837149868458,
+            "bm25_score": 3.690965332197508,
+            "dense_score": 0.3340821002662692
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.5858045233126425,
+            "bm25_score": 3.1447193039327526,
+            "dense_score": 0.347558842321093
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.5729629633040899,
+            "bm25_score": 2.8734084040071686,
+            "dense_score": 0.3683845370230048
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.4766405666656609,
+            "bm25_score": 1.5810677028335665,
+            "dense_score": 0.33975150312291524
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.4737000591480588,
+            "bm25_score": 1.3753849614251747,
+            "dense_score": 0.3802478712173124
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.45352403767523775,
+            "bm25_score": 1.4140669490402447,
+            "dense_score": 0.2972535726286527
+          }
+        ],
+        "rrf": [
+          {
+            "id": "doc-2:3",
+            "score": 1,
+            "bm25_score": 6.575064015365596,
+            "dense_score": 0.5612194628142827
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.9684979838709676,
+            "bm25_score": 4.948473991361315,
+            "dense_score": 0.4542518031160346
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.9684979838709676,
+            "bm25_score": 6.041638133793296,
+            "dense_score": 0.4352304954953485
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.9682539682539681,
+            "bm25_score": 5.714623551220711,
+            "dense_score": 0.437376654741793
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.9173450927182271,
+            "bm25_score": 2.8734084040071686,
+            "dense_score": 0.3683845370230048
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.9173450927182271,
+            "bm25_score": 3.1447193039327526,
+            "dense_score": 0.347558842321093
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.9112597547380157,
+            "bm25_score": 3.690965332197508,
+            "dense_score": 0.3340821002662692
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.9049450549450548,
+            "bm25_score": 1.3753849614251747,
+            "dense_score": 0.3802478712173124
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.8970588235294117,
+            "bm25_score": 1.5810677028335665,
+            "dense_score": 0.33975150312291524
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.8777432712215321,
+            "bm25_score": 1.4140669490402447,
+            "dense_score": 0.2972535726286527
+          }
+        ]
+      },
+      "evidence": {
+        "bm25": {
+          "top_score": 1,
+          "coverage": 1,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "dense": {
+          "top_score": 0.781,
+          "coverage": 0.833,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "hybrid": {
+          "top_score": 0.879,
+          "coverage": 1,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "rrf": {
+          "top_score": 1,
+          "coverage": 0.833,
+          "sufficient": true,
+          "evidence_count": 6
+        }
+      }
+    },
+    {
+      "id": "q09",
+      "question": "How does Reciprocal Rank Fusion combine two rankings?",
+      "methods": {
+        "bm25": [
+          {
+            "id": "doc-2:5",
+            "score": 1,
+            "bm25_score": 10.123042119077681,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.5086017818014175,
+            "bm25_score": 5.148597259013705,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.5071674497058621,
+            "bm25_score": 5.134077454797653,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:3",
+            "score": 0.46992069857836694,
+            "bm25_score": 4.7570270243352155,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.2842873778877489,
+            "bm25_score": 2.877853100279835,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.16649224064233992,
+            "bm25_score": 1.685407964522024,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.12768579662777138,
+            "bm25_score": 1.2925686972709165,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.11681463696218262,
+            "bm25_score": 1.1825194900929432,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.11054037074713066,
+            "bm25_score": 1.119004828931666,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          }
+        ],
+        "dense": [
+          {
+            "id": "doc-2:5",
+            "score": 0.727241776049385,
+            "bm25_score": null,
+            "dense_score": 0.45448355209876995
+          },
+          {
+            "id": "doc-3:3",
+            "score": 0.7015993098543635,
+            "bm25_score": null,
+            "dense_score": 0.403198619708727
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.6797676052774753,
+            "bm25_score": null,
+            "dense_score": 0.3595352105549505
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.6456288722432245,
+            "bm25_score": null,
+            "dense_score": 0.291257744486449
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.6379142513315592,
+            "bm25_score": null,
+            "dense_score": 0.27582850266311854
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.6120776954946416,
+            "bm25_score": null,
+            "dense_score": 0.22415539098928317
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.6060912092546341,
+            "bm25_score": null,
+            "dense_score": 0.21218241850926822
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.5963622918666189,
+            "bm25_score": null,
+            "dense_score": 0.19272458373323798
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.5951427798272054,
+            "bm25_score": null,
+            "dense_score": 0.1902855596544108
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.5949332491394645,
+            "bm25_score": null,
+            "dense_score": 0.18986649827892912
+          }
+        ],
+        "hybrid": [
+          {
+            "id": "doc-2:5",
+            "score": 0.8499829768271617,
+            "bm25_score": 10.123042119077681,
+            "dense_score": 0.45448355209876995
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.6020975352702493,
+            "bm25_score": 5.134077454797653,
+            "dense_score": 0.3595352105549505
+          },
+          {
+            "id": "doc-3:3",
+            "score": 0.597343934780165,
+            "bm25_score": 4.7570270243352155,
+            "dense_score": 0.403198619708727
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.5548080616949016,
+            "bm25_score": 5.148597259013705,
+            "dense_score": 0.18522639957914072
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.46127948513953576,
+            "bm25_score": 2.877853100279835,
+            "dense_score": 0.21218241850926822
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.4115642408111059,
+            "bm25_score": 1.685407964522024,
+            "dense_score": 0.22415539098928317
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.40341942486533977,
+            "bm25_score": 1.1825194900929432,
+            "dense_score": 0.27582850266311854
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.37366380558315954,
+            "bm25_score": 1.119004828931666,
+            "dense_score": 0.17789323180709357
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.3714624320414601,
+            "bm25_score": 1.2925686972709165,
+            "dense_score": 0.14183208566895641
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.3550958797337735,
+            "bm25_score": 0,
+            "dense_score": 0.291257744486449
+          }
+        ],
+        "rrf": [
+          {
+            "id": "doc-2:5",
+            "score": 1,
+            "bm25_score": 10.123042119077681,
+            "dense_score": 0.45448355209876995
+          },
+          {
+            "id": "doc-3:3",
+            "score": 0.9684979838709676,
+            "bm25_score": 4.7570270243352155,
+            "dense_score": 0.403198619708727
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.9682539682539681,
+            "bm25_score": 5.134077454797653,
+            "dense_score": 0.3595352105549505
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.9244546498277841,
+            "bm25_score": 2.877853100279835,
+            "dense_score": 0.21218241850926822
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.9242424242424242,
+            "bm25_score": 1.685407964522024,
+            "dense_score": 0.22415539098928317
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.9215129486597001,
+            "bm25_score": 5.148597259013705,
+            "dense_score": 0.18522639957914072
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.9177601809954751,
+            "bm25_score": 1.1825194900929432,
+            "dense_score": 0.27582850266311854
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.8832291666666667,
+            "bm25_score": 0,
+            "dense_score": 0.291257744486449
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.8652917505030181,
+            "bm25_score": 0,
+            "dense_score": 0.18986649827892912
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.8618905472636815,
+            "bm25_score": 1.2925686972709165,
+            "dense_score": 0.14183208566895641
+          }
+        ]
+      },
+      "evidence": {
+        "bm25": {
+          "top_score": 1,
+          "coverage": 1,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "dense": {
+          "top_score": 0.727,
+          "coverage": 1,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "hybrid": {
+          "top_score": 0.85,
+          "coverage": 1,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "rrf": {
+          "top_score": 1,
+          "coverage": 1,
+          "sufficient": true,
+          "evidence_count": 6
+        }
+      }
+    },
+    {
+      "id": "q10",
+      "question": "Why is a hashed embedding unable to relate cost and price?",
+      "methods": {
+        "bm25": [
+          {
+            "id": "doc-2:0",
+            "score": 1,
+            "bm25_score": 9.388148993544515,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.38521499276109566,
+            "bm25_score": 3.616455746588338,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.1779034920037508,
+            "bm25_score": 1.6701844894030677,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.16915015390060498,
+            "bm25_score": 1.5880068470998645,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.15996750875132612,
+            "bm25_score": 1.5017988062835859,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.1463478864059235,
+            "bm25_score": 1.3739357624691377,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.1394234276424438,
+            "bm25_score": 1.3089279118979353,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:4",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          }
+        ],
+        "dense": [
+          {
+            "id": "doc-2:0",
+            "score": 0.6530380241533782,
+            "bm25_score": null,
+            "dense_score": 0.30607604830675633
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.6135804370205851,
+            "bm25_score": null,
+            "dense_score": 0.22716087404117016
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.6079537606754788,
+            "bm25_score": null,
+            "dense_score": 0.2159075213509575
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.5889337384639216,
+            "bm25_score": null,
+            "dense_score": 0.17786747692784313
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.5827184103368319,
+            "bm25_score": null,
+            "dense_score": 0.1654368206736639
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.5761588916277699,
+            "bm25_score": null,
+            "dense_score": 0.15231778325553988
+          },
+          {
+            "id": "doc-1:4",
+            "score": 0.5743341044674668,
+            "bm25_score": null,
+            "dense_score": 0.1486682089349335
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.5728923283403865,
+            "bm25_score": null,
+            "dense_score": 0.14578465668077298
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.5723113115177894,
+            "bm25_score": null,
+            "dense_score": 0.14462262303557863
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.5686170608711905,
+            "bm25_score": null,
+            "dense_score": 0.13723412174238092
+          }
+        ],
+        "hybrid": [
+          {
+            "id": "doc-2:0",
+            "score": 0.809170913284358,
+            "bm25_score": 9.388148993544515,
+            "dense_score": 0.30607604830675633
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.5108159871038148,
+            "bm25_score": 3.616455746588338,
+            "dense_score": 0.22716087404117016
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.41443113977320123,
+            "bm25_score": 1.6701844894030677,
+            "dense_score": 0.2159075213509575
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.3966126949405298,
+            "bm25_score": 1.5880068470998645,
+            "dense_score": 0.1654368206736639
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.37728930019971485,
+            "bm25_score": 1.3739357624691377,
+            "dense_score": 0.13248273206199712
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.37547992591825446,
+            "bm25_score": 1.3089279118979353,
+            "dense_score": 0.13723412174238092
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.3625762164791429,
+            "bm25_score": 1.5017988062835859,
+            "dense_score": 0.056693954694713174
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.32391355615515693,
+            "bm25_score": 0,
+            "dense_score": 0.17786747692784313
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.31688739039527347,
+            "bm25_score": 0,
+            "dense_score": 0.15231778325553988
+          },
+          {
+            "id": "doc-1:4",
+            "score": 0.3158837574571068,
+            "bm25_score": 0,
+            "dense_score": 0.1486682089349335
+          }
+        ],
+        "rrf": [
+          {
+            "id": "doc-2:0",
+            "score": 1,
+            "bm25_score": 9.388148993544515,
+            "dense_score": 0.30607604830675633
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.9838709677419354,
+            "bm25_score": 3.616455746588338,
+            "dense_score": 0.22716087404117016
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.9682539682539681,
+            "bm25_score": 1.6701844894030677,
+            "dense_score": 0.2159075213509575
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.9457932692307692,
+            "bm25_score": 1.5880068470998645,
+            "dense_score": 0.1654368206736639
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.910650623885918,
+            "bm25_score": 0,
+            "dense_score": 0.15231778325553988
+          },
+          {
+            "id": "doc-1:4",
+            "score": 0.8909381663113005,
+            "bm25_score": 0,
+            "dense_score": 0.1486682089349335
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.8909381663113005,
+            "bm25_score": 1.3089279118979353,
+            "dense_score": 0.13723412174238092
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.8905583972719522,
+            "bm25_score": 0,
+            "dense_score": 0.14578465668077298
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.8857323232323232,
+            "bm25_score": 1.3739357624691377,
+            "dense_score": 0.13248273206199712
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.8832291666666667,
+            "bm25_score": 0,
+            "dense_score": 0.17786747692784313
+          }
+        ]
+      },
+      "evidence": {
+        "bm25": {
+          "top_score": 1,
+          "coverage": 0.833,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "dense": {
+          "top_score": 0.653,
+          "coverage": 0.833,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "hybrid": {
+          "top_score": 0.809,
+          "coverage": 0.833,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "rrf": {
+          "top_score": 1,
+          "coverage": 0.833,
+          "sufficient": true,
+          "evidence_count": 6
+        }
+      }
+    },
+    {
+      "id": "q11",
+      "question": "What does precision at K measure?",
+      "methods": {
+        "bm25": [
+          {
+            "id": "doc-3:1",
+            "score": 1,
+            "bm25_score": 5.317428807281809,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.9564381919480093,
+            "bm25_score": 5.085791994248873,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.3169591969363064,
+            "bm25_score": 1.685407964522024,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:4",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          }
+        ],
+        "dense": [
+          {
+            "id": "doc-3:1",
+            "score": 0.6512434514712531,
+            "bm25_score": null,
+            "dense_score": 0.30248690294250624
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.6441119361814482,
+            "bm25_score": null,
+            "dense_score": 0.28822387236289637
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.606083112906823,
+            "bm25_score": null,
+            "dense_score": 0.21216622581364616
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.599546300233128,
+            "bm25_score": null,
+            "dense_score": 0.19909260046625613
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.5956817148370595,
+            "bm25_score": null,
+            "dense_score": 0.191363429674119
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.5873943531693671,
+            "bm25_score": null,
+            "dense_score": 0.17478870633873417
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.5834097243868193,
+            "bm25_score": null,
+            "dense_score": 0.1668194487736384
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.572435877970854,
+            "bm25_score": null,
+            "dense_score": 0.14487175594170798
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.5693832644998255,
+            "bm25_score": null,
+            "dense_score": 0.13876652899965092
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.5655656892345399,
+            "bm25_score": null,
+            "dense_score": 0.13113137846907968
+          }
+        ],
+        "hybrid": [
+          {
+            "id": "doc-3:1",
+            "score": 0.8081838983091891,
+            "bm25_score": 5.317428807281809,
+            "dense_score": 0.30248690294250624
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.7846587512764007,
+            "bm25_score": 5.085791994248873,
+            "dense_score": 0.28822387236289637
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.46569853286448976,
+            "bm25_score": 1.685407964522024,
+            "dense_score": 0.17478870633873417
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.3333457120987527,
+            "bm25_score": 0,
+            "dense_score": 0.21216622581364616
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.3297504651282204,
+            "bm25_score": 0,
+            "dense_score": 0.19909260046625613
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.3276249431603827,
+            "bm25_score": 0,
+            "dense_score": 0.191363429674119
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.3208753484127506,
+            "bm25_score": 0,
+            "dense_score": 0.1668194487736384
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.31483973288396977,
+            "bm25_score": 0,
+            "dense_score": 0.14487175594170798
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.31316079547490405,
+            "bm25_score": 0,
+            "dense_score": 0.13876652899965092
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.31106112907899697,
+            "bm25_score": 0,
+            "dense_score": 0.13113137846907968
+          }
+        ],
+        "rrf": [
+          {
+            "id": "doc-3:1",
+            "score": 1,
+            "bm25_score": 5.317428807281809,
+            "dense_score": 0.30248690294250624
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.9838709677419354,
+            "bm25_score": 5.085791994248873,
+            "dense_score": 0.28822387236289637
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.9462481962481962,
+            "bm25_score": 1.685407964522024,
+            "dense_score": 0.17478870633873417
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.9457932692307692,
+            "bm25_score": 0,
+            "dense_score": 0.191363429674119
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.938683712121212,
+            "bm25_score": 0,
+            "dense_score": 0.19909260046625613
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.8972528661042612,
+            "bm25_score": 0,
+            "dense_score": 0.1668194487736384
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.8854427736006683,
+            "bm25_score": 0,
+            "dense_score": 0.21216622581364616
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.8813929313929314,
+            "bm25_score": 0,
+            "dense_score": 0.12288324492358264
+          },
+          {
+            "id": "doc-1:4",
+            "score": 0.878834991708126,
+            "bm25_score": 0,
+            "dense_score": 0.1275047185452833
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.8781068765534382,
+            "bm25_score": 0,
+            "dense_score": 0.12797575288080085
+          }
+        ]
+      },
+      "evidence": {
+        "bm25": {
+          "top_score": 1,
+          "coverage": 0.667,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "dense": {
+          "top_score": 0.651,
+          "coverage": 0.667,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "hybrid": {
+          "top_score": 0.808,
+          "coverage": 0.667,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "rrf": {
+          "top_score": 1,
+          "coverage": 0.667,
+          "sufficient": true,
+          "evidence_count": 6
+        }
+      }
+    },
+    {
+      "id": "q12",
+      "question": "How is recall at K calculated when a question has two relevant documents?",
+      "methods": {
+        "bm25": [
+          {
+            "id": "doc-3:2",
+            "score": 1,
+            "bm25_score": 8.105954692537484,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.8470715021188833,
+            "bm25_score": 6.866323217515337,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:3",
+            "score": 0.38752007992493076,
+            "bm25_score": 3.141220210319993,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.3288749287808139,
+            "bm25_score": 2.6658452722087693,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.2967202407146875,
+            "bm25_score": 2.405200827592073,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.1979452690721316,
+            "bm25_score": 1.6045353827008402,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.1939583072929839,
+            "bm25_score": 1.5722172511581902,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.17498327075120795,
+            "bm25_score": 1.4184064646613113,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.1630723070091379,
+            "bm25_score": 1.3218567322236348,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.15945915642248568,
+            "bm25_score": 1.2925686972709165,
+            "dense_score": null
+          }
+        ],
+        "dense": [
+          {
+            "id": "doc-3:1",
+            "score": 0.7219963220805408,
+            "bm25_score": null,
+            "dense_score": 0.44399264416108164
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.7079827035028409,
+            "bm25_score": null,
+            "dense_score": 0.4159654070056817
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.7040741786807557,
+            "bm25_score": null,
+            "dense_score": 0.4081483573615114
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.6918125932635549,
+            "bm25_score": null,
+            "dense_score": 0.3836251865271099
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.6836639512801368,
+            "bm25_score": null,
+            "dense_score": 0.3673279025602736
+          },
+          {
+            "id": "doc-1:4",
+            "score": 0.6596100566243097,
+            "bm25_score": null,
+            "dense_score": 0.3192201132486194
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.6569390021654593,
+            "bm25_score": null,
+            "dense_score": 0.3138780043309185
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.6514392765987027,
+            "bm25_score": null,
+            "dense_score": 0.30287855319740536
+          },
+          {
+            "id": "doc-3:3",
+            "score": 0.6385338149090216,
+            "bm25_score": null,
+            "dense_score": 0.2770676298180433
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.637338133505684,
+            "bm25_score": null,
+            "dense_score": 0.2746762670113681
+          }
+        ],
+        "hybrid": [
+          {
+            "id": "doc-3:2",
+            "score": 0.8304969262949552,
+            "bm25_score": 8.105954692537484,
+            "dense_score": 0.3836251865271099
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.778280153097795,
+            "bm25_score": 6.866323217515337,
+            "dense_score": 0.44399264416108164
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.5373842048779288,
+            "bm25_score": 2.6658452722087693,
+            "dense_score": 0.4159654070056817
+          },
+          {
+            "id": "doc-3:3",
+            "score": 0.5255776341661808,
+            "bm25_score": 3.141220210319993,
+            "dense_score": 0.2770676298180433
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.5095392815256846,
+            "bm25_score": 2.405200827592073,
+            "dense_score": 0.3673279025602736
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.4555679734268445,
+            "bm25_score": 1.2307933023436923,
+            "dense_score": 0.4081483573615114
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.43755647499463757,
+            "bm25_score": 1.5722172511581902,
+            "dense_score": 0.273728133501072
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.4346989893451147,
+            "bm25_score": 1.3218567322236348,
+            "dense_score": 0.3138780043309185
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.4294614880640784,
+            "bm25_score": 1.6045353827008402,
+            "dense_score": 0.2377676981149787
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.4292784452661698,
+            "bm25_score": 1.4184064646613113,
+            "dense_score": 0.2746762670113681
+          }
+        ],
+        "rrf": [
+          {
+            "id": "doc-3:1",
+            "score": 1,
+            "bm25_score": 6.866323217515337,
+            "dense_score": 0.44399264416108164
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.9845020325203252,
+            "bm25_score": 8.105954692537484,
+            "dense_score": 0.3836251865271099
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.976371951219512,
+            "bm25_score": 2.6658452722087693,
+            "dense_score": 0.4159654070056817
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.9460913070669168,
+            "bm25_score": 2.405200827592073,
+            "dense_score": 0.3673279025602736
+          },
+          {
+            "id": "doc-3:3",
+            "score": 0.93368569296459,
+            "bm25_score": 3.141220210319993,
+            "dense_score": 0.2770676298180433
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.9211329403703158,
+            "bm25_score": 1.2307933023436923,
+            "dense_score": 0.4081483573615114
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.9045476048530763,
+            "bm25_score": 1.3218567322236348,
+            "dense_score": 0.3138780043309185
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.891994852258802,
+            "bm25_score": 1.5722172511581902,
+            "dense_score": 0.273728133501072
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.8914326706292273,
+            "bm25_score": 1.4184064646613113,
+            "dense_score": 0.2746762670113681
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.8870833291147356,
+            "bm25_score": 1.6045353827008402,
+            "dense_score": 0.2377676981149787
+          }
+        ]
+      },
+      "evidence": {
+        "bm25": {
+          "top_score": 1,
+          "coverage": 0.833,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "dense": {
+          "top_score": 0.722,
+          "coverage": 0.833,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "hybrid": {
+          "top_score": 0.831,
+          "coverage": 0.833,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "rrf": {
+          "top_score": 1,
+          "coverage": 0.833,
+          "sufficient": true,
+          "evidence_count": 6
+        }
+      }
+    },
+    {
+      "id": "q13",
+      "question": "What is Mean Reciprocal Rank and when does it suit a task?",
+      "methods": {
+        "bm25": [
+          {
+            "id": "doc-3:3",
+            "score": 1,
+            "bm25_score": 9.97555699599175,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.5635153189405059,
+            "bm25_score": 5.6213791822054855,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.3956894611620454,
+            "bm25_score": 3.9472227725352482,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.3921184726143367,
+            "bm25_score": 3.911600172745546,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.2074257718842047,
+            "bm25_score": 2.069187609868467,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.17681547085977137,
+            "bm25_score": 1.7638328073347678,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.1714954901234974,
+            "bm25_score": 1.7107630362824888,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.16895377022047317,
+            "bm25_score": 1.685407964522024,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.1664862912233385,
+            "bm25_score": 1.6607934871496943,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.15891394574478349,
+            "bm25_score": 1.5852551232350283,
+            "dense_score": null
+          }
+        ],
+        "dense": [
+          {
+            "id": "doc-3:3",
+            "score": 0.757054402501542,
+            "bm25_score": null,
+            "dense_score": 0.514108805003084
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.6994213966214289,
+            "bm25_score": null,
+            "dense_score": 0.3988427932428578
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.6620390844115618,
+            "bm25_score": null,
+            "dense_score": 0.32407816882312357
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.6547160139276424,
+            "bm25_score": null,
+            "dense_score": 0.3094320278552849
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.6473649576431267,
+            "bm25_score": null,
+            "dense_score": 0.2947299152862535
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.6350950283039654,
+            "bm25_score": null,
+            "dense_score": 0.27019005660793066
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.622533972015095,
+            "bm25_score": null,
+            "dense_score": 0.24506794403018997
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.6107821678374818,
+            "bm25_score": null,
+            "dense_score": 0.2215643356749636
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.604393982354374,
+            "bm25_score": null,
+            "dense_score": 0.20878796470874797
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.5963361397352511,
+            "bm25_score": null,
+            "dense_score": 0.19267227947050233
+          }
+        ],
+        "hybrid": [
+          {
+            "id": "doc-3:3",
+            "score": 0.8663799213758481,
+            "bm25_score": 9.97555699599175,
+            "dense_score": 0.514108805003084
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.6382636616650135,
+            "bm25_score": 5.6213791822054855,
+            "dense_score": 0.3988427932428578
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.5405748091028104,
+            "bm25_score": 3.911600172745546,
+            "dense_score": 0.32407816882312357
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.5273625230901013,
+            "bm25_score": 3.9472227725352482,
+            "dense_score": 0.27019005660793066
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.44939232405161184,
+            "bm25_score": 2.069187609868467,
+            "dense_score": 0.2947299152862535
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.41390496019345485,
+            "bm25_score": 1.5852551232350283,
+            "dense_score": 0.24506794403018997
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.4060632519867864,
+            "bm25_score": 1.7638328073347678,
+            "dense_score": 0.18725923672686987
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.39611475579270916,
+            "bm25_score": 1.6607934871496943,
+            "dense_score": 0.16798518088075193
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.3955614271191642,
+            "bm25_score": 1.7107630362824888,
+            "dense_score": 0.15777620568578313
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.3934140537472948,
+            "bm25_score": 1.685407964522024,
+            "dense_score": 0.15412675326575223
+          }
+        ],
+        "rrf": [
+          {
+            "id": "doc-3:3",
+            "score": 1,
+            "bm25_score": 9.97555699599175,
+            "dense_score": 0.514108805003084
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.9838709677419354,
+            "bm25_score": 5.6213791822054855,
+            "dense_score": 0.3988427932428578
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.9606894841269841,
+            "bm25_score": 3.911600172745546,
+            "dense_score": 0.32407816882312357
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.9462481962481962,
+            "bm25_score": 3.9472227725352482,
+            "dense_score": 0.27019005660793066
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.9384615384615385,
+            "bm25_score": 2.069187609868467,
+            "dense_score": 0.2947299152862535
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.8916986769099445,
+            "bm25_score": 1.7638328073347678,
+            "dense_score": 0.18725923672686987
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.8909381663113005,
+            "bm25_score": 1.5852551232350283,
+            "dense_score": 0.24506794403018997
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.8778782894736842,
+            "bm25_score": 0,
+            "dense_score": 0.3094320278552849
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.8730320997750971,
+            "bm25_score": 1.7107630362824888,
+            "dense_score": 0.15777620568578313
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.866337630942788,
+            "bm25_score": 0,
+            "dense_score": 0.2215643356749636
+          }
+        ]
+      },
+      "evidence": {
+        "bm25": {
+          "top_score": 1,
+          "coverage": 1,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "dense": {
+          "top_score": 0.757,
+          "coverage": 1,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "hybrid": {
+          "top_score": 0.866,
+          "coverage": 1,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "rrf": {
+          "top_score": 1,
+          "coverage": 1,
+          "sufficient": true,
+          "evidence_count": 6
+        }
+      }
+    },
+    {
+      "id": "q14",
+      "question": "How does nDCG discount results lower in the ranking?",
+      "methods": {
+        "bm25": [
+          {
+            "id": "doc-3:3",
+            "score": 1,
+            "bm25_score": 10.094669582853722,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.49017827745019327,
+            "bm25_score": 4.948187747552098,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.4007853314478649,
+            "bm25_score": 4.045795494620709,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.19539230326995355,
+            "bm25_score": 1.97242074054293,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.16696019128598025,
+            "bm25_score": 1.685407964522024,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.13429358033149544,
+            "bm25_score": 1.3556493205448699,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.11714296147954252,
+            "bm25_score": 1.1825194900929432,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          }
+        ],
+        "dense": [
+          {
+            "id": "doc-3:3",
+            "score": 0.7297958591091613,
+            "bm25_score": null,
+            "dense_score": 0.45959171821832273
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.6957466090100233,
+            "bm25_score": null,
+            "dense_score": 0.3914932180200465
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.6766732551604249,
+            "bm25_score": null,
+            "dense_score": 0.3533465103208496
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.6525905233016376,
+            "bm25_score": null,
+            "dense_score": 0.3051810466032752
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.6155786263287744,
+            "bm25_score": null,
+            "dense_score": 0.23115725265754872
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.6120770494186007,
+            "bm25_score": null,
+            "dense_score": 0.2241540988372016
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.6108720319380272,
+            "bm25_score": null,
+            "dense_score": 0.22174406387605428
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.6095446488715731,
+            "bm25_score": null,
+            "dense_score": 0.21908929774314626
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.6079565584721234,
+            "bm25_score": null,
+            "dense_score": 0.21591311694424678
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.6058961325061581,
+            "bm25_score": null,
+            "dense_score": 0.21179226501231635
+          }
+        ],
+        "hybrid": [
+          {
+            "id": "doc-3:3",
+            "score": 0.8513877225100388,
+            "bm25_score": 10.094669582853722,
+            "dense_score": 0.45959171821832273
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.5795050126684876,
+            "bm25_score": 4.948187747552098,
+            "dense_score": 0.3051810466032752
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.5147295063112071,
+            "bm25_score": 4.045795494620709,
+            "dense_score": 0.21591311694424678
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.4600968268097128,
+            "bm25_score": 1.97242074054293,
+            "dense_score": 0.3533465103208496
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.4083749589570781,
+            "bm25_score": 1.685407964522024,
+            "dense_score": 0.21179226501231635
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.38935670984602455,
+            "bm25_score": 1.1825194900929432,
+            "dense_score": 0.2241540988372016
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.3883819949370185,
+            "bm25_score": 1.3556493205448699,
+            "dense_score": 0.19254503195580208
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.38266063495551284,
+            "bm25_score": 0,
+            "dense_score": 0.3914932180200465
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.3385682444808259,
+            "bm25_score": 0,
+            "dense_score": 0.23115725265754872
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.335979617565915,
+            "bm25_score": 0,
+            "dense_score": 0.22174406387605428
+          }
+        ],
+        "rrf": [
+          {
+            "id": "doc-3:3",
+            "score": 1,
+            "bm25_score": 10.094669582853722,
+            "dense_score": 0.45959171821832273
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.9684979838709676,
+            "bm25_score": 4.948187747552098,
+            "dense_score": 0.3051810466032752
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.9606894841269841,
+            "bm25_score": 1.97242074054293,
+            "dense_score": 0.3533465103208496
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.9261559696342305,
+            "bm25_score": 4.045795494620709,
+            "dense_score": 0.21591311694424678
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.9173450927182271,
+            "bm25_score": 1.1825194900929432,
+            "dense_score": 0.2241540988372016
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.9112597547380157,
+            "bm25_score": 0,
+            "dense_score": 0.23115725265754872
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.9097437030490498,
+            "bm25_score": 0,
+            "dense_score": 0.3914932180200465
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.9049450549450548,
+            "bm25_score": 1.685407964522024,
+            "dense_score": 0.21179226501231635
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.8970588235294117,
+            "bm25_score": 0,
+            "dense_score": 0.21908929774314626
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.8916986769099445,
+            "bm25_score": 1.3556493205448699,
+            "dense_score": 0.19254503195580208
+          }
+        ]
+      },
+      "evidence": {
+        "bm25": {
+          "top_score": 1,
+          "coverage": 0.833,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "dense": {
+          "top_score": 0.73,
+          "coverage": 0.667,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "hybrid": {
+          "top_score": 0.851,
+          "coverage": 0.833,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "rrf": {
+          "top_score": 1,
+          "coverage": 0.833,
+          "sufficient": true,
+          "evidence_count": 6
+        }
+      }
+    },
+    {
+      "id": "q15",
+      "question": "What should an evaluation dataset contain besides questions?",
+      "methods": {
+        "bm25": [
+          {
+            "id": "doc-3:0",
+            "score": 1,
+            "bm25_score": 7.778098284948943,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.3328866073692812,
+            "bm25_score": 2.5892247498614784,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.3312212411649832,
+            "bm25_score": 2.576271367844016,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.2025032765891333,
+            "bm25_score": 1.5750903883344791,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.20086945364937336,
+            "bm25_score": 1.562382352928822,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.1831384352643041,
+            "bm25_score": 1.4244687492375165,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.17664160468732834,
+            "bm25_score": 1.3739357624691377,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.17058993189636543,
+            "bm25_score": 1.3268652567126769,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.11638359812790318,
+            "bm25_score": 0.9052430649948306,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:3",
+            "score": 0.11116590257048783,
+            "bm25_score": 0.8646593161283127,
+            "dense_score": null
+          }
+        ],
+        "dense": [
+          {
+            "id": "doc-3:0",
+            "score": 0.7893208513307325,
+            "bm25_score": null,
+            "dense_score": 0.578641702661465
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.6653528750564394,
+            "bm25_score": null,
+            "dense_score": 0.33070575011287867
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.6581228113646519,
+            "bm25_score": null,
+            "dense_score": 0.31624562272930384
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.6508185316720292,
+            "bm25_score": null,
+            "dense_score": 0.30163706334405826
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.640579638527051,
+            "bm25_score": null,
+            "dense_score": 0.2811592770541021
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.6396733344389524,
+            "bm25_score": null,
+            "dense_score": 0.27934666887790477
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.6309368194568935,
+            "bm25_score": null,
+            "dense_score": 0.26187363891378695
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.6305022510662973,
+            "bm25_score": null,
+            "dense_score": 0.2610045021325946
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.626628966776356,
+            "bm25_score": null,
+            "dense_score": 0.2532579335527121
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.6170716213635841,
+            "bm25_score": null,
+            "dense_score": 0.2341432427271681
+          }
+        ],
+        "hybrid": [
+          {
+            "id": "doc-3:0",
+            "score": 0.8841264682319029,
+            "bm25_score": 7.778098284948943,
+            "dense_score": 0.578641702661465
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.5069997509438585,
+            "bm25_score": 2.576271367844016,
+            "dense_score": 0.30163706334405826
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.4965752114026401,
+            "bm25_score": 2.5892247498614784,
+            "dense_score": 0.2610045021325946
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.4530940207156685,
+            "bm25_score": 1.5750903883344791,
+            "dense_score": 0.31624562272930384
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.4454328033903394,
+            "bm25_score": 1.3739357624691377,
+            "dense_score": 0.33070575011287867
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.42711824689219763,
+            "bm25_score": 1.562382352928822,
+            "dense_score": 0.22446179181810783
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.4237807200546559,
+            "bm25_score": 1.3268652567126769,
+            "dense_score": 0.26187363891378695
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.4145452230389247,
+            "bm25_score": 1.4244687492375165,
+            "dense_score": 0.20775609879995582
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.4046914203474345,
+            "bm25_score": 0.9052430649948306,
+            "dense_score": 0.2811592770541021
+          },
+          {
+            "id": "doc-3:3",
+            "score": 0.38255900674595167,
+            "bm25_score": 0.8646593161283127,
+            "dense_score": 0.20921582032448052
+          }
+        ],
+        "rrf": [
+          {
+            "id": "doc-3:0",
+            "score": 1,
+            "bm25_score": 7.778098284948943,
+            "dense_score": 0.578641702661465
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.9606894841269841,
+            "bm25_score": 1.5750903883344791,
+            "dense_score": 0.31624562272930384
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.9606894841269841,
+            "bm25_score": 2.576271367844016,
+            "dense_score": 0.30163706334405826
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.9471593644679827,
+            "bm25_score": 1.3739357624691377,
+            "dense_score": 0.33070575011287867
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.9404648956356736,
+            "bm25_score": 2.5892247498614784,
+            "dense_score": 0.2610045021325946
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.9112597547380157,
+            "bm25_score": 0.9052430649948306,
+            "dense_score": 0.2811592770541021
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.9037532923617206,
+            "bm25_score": 1.3268652567126769,
+            "dense_score": 0.26187363891378695
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.8928418803418803,
+            "bm25_score": 1.562382352928822,
+            "dense_score": 0.22446179181810783
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.8742833742833743,
+            "bm25_score": 1.4244687492375165,
+            "dense_score": 0.20775609879995582
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.8687878787878789,
+            "bm25_score": 0.5077570012491899,
+            "dense_score": 0.27934666887790477
+          }
+        ]
+      },
+      "evidence": {
+        "bm25": {
+          "top_score": 1,
+          "coverage": 0.8,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "dense": {
+          "top_score": 0.789,
+          "coverage": 0.6,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "hybrid": {
+          "top_score": 0.884,
+          "coverage": 0.8,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "rrf": {
+          "top_score": 1,
+          "coverage": 0.8,
+          "sufficient": true,
+          "evidence_count": 6
+        }
+      }
+    },
+    {
+      "id": "q16",
+      "question": "How do I test whether hybrid retrieval beats dense retrieval?",
+      "methods": {
+        "bm25": [
+          {
+            "id": "doc-3:4",
+            "score": 1,
+            "bm25_score": 8.941943965744947,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.7006203692868904,
+            "bm25_score": 6.264908083422906,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.696808559102102,
+            "bm25_score": 6.230823090342473,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.46448702187567154,
+            "bm25_score": 4.153416922428002,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.33975168407052614,
+            "bm25_score": 3.038040521226125,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.3251063821119632,
+            "bm25_score": 2.9070830517512403,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.19000130345073965,
+            "bm25_score": 1.6989810088750161,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.1768147629744008,
+            "bm25_score": 1.5810677028335665,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.17594256080023274,
+            "bm25_score": 1.5732685198653547,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.1730911790612089,
+            "bm25_score": 1.5477716241300552,
+            "dense_score": null
+          }
+        ],
+        "dense": [
+          {
+            "id": "doc-2:3",
+            "score": 0.7697904192553577,
+            "bm25_score": null,
+            "dense_score": 0.5395808385107154
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.7363193877855684,
+            "bm25_score": null,
+            "dense_score": 0.4726387755711367
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.7338242134070867,
+            "bm25_score": null,
+            "dense_score": 0.4676484268141734
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.7098374526896708,
+            "bm25_score": null,
+            "dense_score": 0.41967490537934155
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.7046177952117916,
+            "bm25_score": null,
+            "dense_score": 0.40923559042358315
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.7010093323671364,
+            "bm25_score": null,
+            "dense_score": 0.4020186647342727
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.6806624119654263,
+            "bm25_score": null,
+            "dense_score": 0.36132482393085275
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.6728617953166784,
+            "bm25_score": null,
+            "dense_score": 0.3457235906333569
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.6685870647710733,
+            "bm25_score": null,
+            "dense_score": 0.3371741295421467
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.6654940418709432,
+            "bm25_score": null,
+            "dense_score": 0.3309880837418864
+          }
+        ],
+        "hybrid": [
+          {
+            "id": "doc-3:4",
+            "score": 0.8549756632820626,
+            "bm25_score": 8.941943965744947,
+            "dense_score": 0.4726387755711367
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.7369485821863927,
+            "bm25_score": 6.230823090342473,
+            "dense_score": 0.5395808385107154
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.7188824835529983,
+            "bm25_score": 6.264908083422906,
+            "dense_score": 0.4676484268141734
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.5790931472682254,
+            "bm25_score": 4.153416922428002,
+            "dense_score": 0.3457235906333569
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.5404280451982222,
+            "bm25_score": 3.038040521226125,
+            "dense_score": 0.40923559042358315
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.5318530047523085,
+            "bm25_score": 2.9070830517512403,
+            "dense_score": 0.4020186647342727
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.4759111855321518,
+            "bm25_score": 1.6989810088750161,
+            "dense_score": 0.41967490537934155
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.44689703798419506,
+            "bm25_score": 1.5732685198653547,
+            "dense_score": 0.3371741295421467
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.44558836636749916,
+            "bm25_score": 1.5810677028335665,
+            "dense_score": 0.3309880837418864
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.4435800625565528,
+            "bm25_score": 1.3753849614251747,
+            "dense_score": 0.36132482393085275
+          }
+        ],
+        "rrf": [
+          {
+            "id": "doc-3:4",
+            "score": 1,
+            "bm25_score": 8.941943965744947,
+            "dense_score": 0.4726387755711367
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.9921280165182604,
+            "bm25_score": 6.230823090342473,
+            "dense_score": 0.5395808385107154
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.9839979352174473,
+            "bm25_score": 6.264908083422906,
+            "dense_score": 0.4676484268141734
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.9460913070669168,
+            "bm25_score": 3.038040521226125,
+            "dense_score": 0.40923559042358315
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.9393618796262588,
+            "bm25_score": 1.6989810088750161,
+            "dense_score": 0.41967490537934155
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.9326129842180774,
+            "bm25_score": 4.153416922428002,
+            "dense_score": 0.3457235906333569
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.9317565902931756,
+            "bm25_score": 2.9070830517512403,
+            "dense_score": 0.4020186647342727
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.891994852258802,
+            "bm25_score": 1.3753849614251747,
+            "dense_score": 0.36132482393085275
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.8914326706292273,
+            "bm25_score": 1.5810677028335665,
+            "dense_score": 0.3309880837418864
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.8912454341934722,
+            "bm25_score": 1.5732685198653547,
+            "dense_score": 0.3371741295421467
+          }
+        ]
+      },
+      "evidence": {
+        "bm25": {
+          "top_score": 1,
+          "coverage": 0.857,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "dense": {
+          "top_score": 0.77,
+          "coverage": 0.857,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "hybrid": {
+          "top_score": 0.855,
+          "coverage": 0.857,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "rrf": {
+          "top_score": 1,
+          "coverage": 0.857,
+          "sufficient": true,
+          "evidence_count": 6
+        }
+      }
+    },
+    {
+      "id": "q17",
+      "question": "How does chunk size affect retrieval precision and recall?",
+      "methods": {
+        "bm25": [
+          {
+            "id": "doc-3:2",
+            "score": 1,
+            "bm25_score": 8.62381236436769,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.8474850480349847,
+            "bm25_score": 7.308552035860847,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.5659700614193997,
+            "bm25_score": 4.88081961353056,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:4",
+            "score": 0.39969553771537164,
+            "bm25_score": 3.4468993201324145,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.2941040440608989,
+            "bm25_score": 2.5362980915829203,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.24301757633521776,
+            "bm25_score": 2.09573797955832,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.23088686427534194,
+            "bm25_score": 1.9911249949077787,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.21859228035497508,
+            "bm25_score": 1.8850988100805628,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.19543653007640552,
+            "bm25_score": 1.685407964522024,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.12963938723350318,
+            "bm25_score": 1.1179857505333357,
+            "dense_score": null
+          }
+        ],
+        "dense": [
+          {
+            "id": "doc-1:3",
+            "score": 0.7189798878347238,
+            "bm25_score": null,
+            "dense_score": 0.4379597756694475
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.6765454912434734,
+            "bm25_score": null,
+            "dense_score": 0.35309098248694676
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.676346993396511,
+            "bm25_score": null,
+            "dense_score": 0.35269398679302205
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.6724467881212842,
+            "bm25_score": null,
+            "dense_score": 0.34489357624256844
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.6699555978839287,
+            "bm25_score": null,
+            "dense_score": 0.33991119576785744
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.6694082673039379,
+            "bm25_score": null,
+            "dense_score": 0.3388165346078758
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.6661054072889425,
+            "bm25_score": null,
+            "dense_score": 0.332210814577885
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.6631470665155254,
+            "bm25_score": null,
+            "dense_score": 0.32629413303105076
+          },
+          {
+            "id": "doc-1:4",
+            "score": 0.6602733516869342,
+            "bm25_score": null,
+            "dense_score": 0.3205467033738685
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.6531298907490303,
+            "bm25_score": null,
+            "dense_score": 0.3062597814980605
+          }
+        ],
+        "hybrid": [
+          {
+            "id": "doc-3:2",
+            "score": 0.8025534100409246,
+            "bm25_score": 8.62381236436769,
+            "dense_score": 0.28201240014881696
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.7405897115277098,
+            "bm25_score": 7.308552035860847,
+            "dense_score": 0.3062597814980605
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.6501254659478279,
+            "bm25_score": 4.88081961353056,
+            "dense_score": 0.4379597756694475
+          },
+          {
+            "id": "doc-1:4",
+            "score": 0.5430133353997311,
+            "bm25_score": 3.4468993201324145,
+            "dense_score": 0.3205467033738685
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.47920364281755434,
+            "bm25_score": 2.09573797955832,
+            "dense_score": 0.34489357624256844
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.4759605616521323,
+            "bm25_score": 2.5362980915829203,
+            "dense_score": 0.24950451572628285
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.4703573725278199,
+            "bm25_score": 1.8850988100805628,
+            "dense_score": 0.35269398679302205
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.46862997550744284,
+            "bm25_score": 1.9911249949077787,
+            "dense_score": 0.32629413303105076
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.4268133030912372,
+            "bm25_score": 1.1179857505333357,
+            "dense_score": 0.33991119576785744
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.42432549712027445,
+            "bm25_score": 1.685407964522024,
+            "dense_score": 0.22319657667597062
+          }
+        ],
+        "rrf": [
+          {
+            "id": "doc-1:3",
+            "score": 1,
+            "bm25_score": 4.88081961353056,
+            "dense_score": 0.4379597756694475
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.9538237719941348,
+            "bm25_score": 2.09573797955832,
+            "dense_score": 0.34489357624256844
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.9476992409867171,
+            "bm25_score": 1.8850988100805628,
+            "dense_score": 0.35269398679302205
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.9445706497046795,
+            "bm25_score": 8.62381236436769,
+            "dense_score": 0.28201240014881696
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.94261186264308,
+            "bm25_score": 7.308552035860847,
+            "dense_score": 0.3062597814980605
+          },
+          {
+            "id": "doc-1:4",
+            "score": 0.9334074772089761,
+            "bm25_score": 3.4468993201324145,
+            "dense_score": 0.3205467033738685
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.9195409429280396,
+            "bm25_score": 1.1179857505333357,
+            "dense_score": 0.33991119576785744
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.9186798661304384,
+            "bm25_score": 0.7905338514167832,
+            "dense_score": 0.35309098248694676
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.9183299583675548,
+            "bm25_score": 1.9911249949077787,
+            "dense_score": 0.32629413303105076
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.9013460688670586,
+            "bm25_score": 2.5362980915829203,
+            "dense_score": 0.24950451572628285
+          }
+        ]
+      },
+      "evidence": {
+        "bm25": {
+          "top_score": 1,
+          "coverage": 0.714,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "dense": {
+          "top_score": 0.719,
+          "coverage": 0.429,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "hybrid": {
+          "top_score": 0.803,
+          "coverage": 0.714,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "rrf": {
+          "top_score": 1,
+          "coverage": 0.286,
+          "sufficient": true,
+          "evidence_count": 6
+        }
+      }
+    },
+    {
+      "id": "q18",
+      "question": "How are scores from dense and BM25 retrieval blended and how is the weight tuned?",
+      "methods": {
+        "bm25": [
+          {
+            "id": "doc-2:4",
+            "score": 1,
+            "bm25_score": 15.166845528291038,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.41244072876931537,
+            "bm25_score": 6.255424822819988,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.3743938977286217,
+            "bm25_score": 5.678374413584798,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.35980311493600015,
+            "bm25_score": 5.45707826483226,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.2417841870078904,
+            "bm25_score": 3.6671034155321065,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.1475343106722572,
+            "bm25_score": 2.237630100089025,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.1264008629501357,
+            "bm25_score": 1.917102363007394,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.12564505159030692,
+            "bm25_score": 1.9056390888643433,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.0560097024033729,
+            "bm25_score": 0.8494905044375081,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.04534182664614208,
+            "bm25_score": 0.6876924807125874,
+            "dense_score": null
+          }
+        ],
+        "dense": [
+          {
+            "id": "doc-2:4",
+            "score": 0.7707431283789357,
+            "bm25_score": null,
+            "dense_score": 0.5414862567578714
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.7308729570634631,
+            "bm25_score": null,
+            "dense_score": 0.46174591412692634
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.7244814229940282,
+            "bm25_score": null,
+            "dense_score": 0.44896284598805636
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.7209338504871065,
+            "bm25_score": null,
+            "dense_score": 0.4418677009742129
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.7101812405304334,
+            "bm25_score": null,
+            "dense_score": 0.4203624810608669
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.6950889760371004,
+            "bm25_score": null,
+            "dense_score": 0.39017795207420086
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.6686233577836088,
+            "bm25_score": null,
+            "dense_score": 0.33724671556721764
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.6646134239851282,
+            "bm25_score": null,
+            "dense_score": 0.32922684797025653
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.6584164906582477,
+            "bm25_score": null,
+            "dense_score": 0.3168329813164954
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.6563137481961231,
+            "bm25_score": null,
+            "dense_score": 0.31262749639224624
+          }
+        ],
+        "hybrid": [
+          {
+            "id": "doc-2:4",
+            "score": 0.8739087206084146,
+            "bm25_score": 15.166845528291038,
+            "dense_score": 0.5414862567578714
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.5678972647665972,
+            "bm25_score": 6.255424822819988,
+            "dense_score": 0.39017795207420086
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.5669420366245953,
+            "bm25_score": 5.678374413584798,
+            "dense_score": 0.44896284598805636
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.5638915281061048,
+            "bm25_score": 5.45707826483226,
+            "dense_score": 0.46174591412692634
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.5053165019214592,
+            "bm25_score": 3.6671034155321065,
+            "dense_score": 0.4418677009742129
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.4471399555073765,
+            "bm25_score": 1.9056390888643433,
+            "dense_score": 0.4203624810608669
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.43413328658350064,
+            "bm25_score": 2.237630100089025,
+            "dense_score": 0.33724671556721764
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.4224177715193816,
+            "bm25_score": 1.917102363007394,
+            "dense_score": 0.32922684797025653
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.38617692758938554,
+            "bm25_score": 0.8494905044375081,
+            "dense_score": 0.31262749639224624
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.3825328918528002,
+            "bm25_score": 0.6876924807125874,
+            "dense_score": 0.3168329813164954
+          }
+        ],
+        "rrf": [
+          {
+            "id": "doc-2:4",
+            "score": 1,
+            "bm25_score": 15.166845528291038,
+            "dense_score": 0.5414862567578714
+          },
+          {
+            "id": "doc-2:3",
+            "score": 0.9684979838709676,
+            "bm25_score": 5.45707826483226,
+            "dense_score": 0.46174591412692634
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.9682539682539681,
+            "bm25_score": 5.678374413584798,
+            "dense_score": 0.44896284598805636
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.9540566959921798,
+            "bm25_score": 6.255424822819988,
+            "dense_score": 0.39017795207420086
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.9457932692307692,
+            "bm25_score": 3.6671034155321065,
+            "dense_score": 0.4418677009742129
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.9177601809954751,
+            "bm25_score": 1.9056390888643433,
+            "dense_score": 0.4203624810608669
+          },
+          {
+            "id": "doc-3:4",
+            "score": 0.9173450927182271,
+            "bm25_score": 2.237630100089025,
+            "dense_score": 0.33724671556721764
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.9037532923617206,
+            "bm25_score": 1.917102363007394,
+            "dense_score": 0.32922684797025653
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.8777432712215321,
+            "bm25_score": 0.6876924807125874,
+            "dense_score": 0.3168329813164954
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.8777432712215321,
+            "bm25_score": 0.8494905044375081,
+            "dense_score": 0.31262749639224624
+          }
+        ]
+      },
+      "evidence": {
+        "bm25": {
+          "top_score": 1,
+          "coverage": 1,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "dense": {
+          "top_score": 0.771,
+          "coverage": 1,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "hybrid": {
+          "top_score": 0.874,
+          "coverage": 1,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "rrf": {
+          "top_score": 1,
+          "coverage": 1,
+          "sufficient": true,
+          "evidence_count": 6
+        }
+      }
+    },
+    {
+      "id": "q19",
+      "question": "How do metadata filters and page ranges narrow what is retrieved?",
+      "methods": {
+        "bm25": [
+          {
+            "id": "doc-2:5",
+            "score": 1,
+            "bm25_score": 8.767509834323494,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:4",
+            "score": 0.7234362056190773,
+            "bm25_score": 6.342734047270934,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.3319240823959326,
+            "bm25_score": 2.9101476566551407,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.1558899035653821,
+            "bm25_score": 1.3667662625812287,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.15105661483670224,
+            "bm25_score": 1.3243903561204031,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.14742711690047985,
+            "bm25_score": 1.2925686972709165,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.10641628382419692,
+            "bm25_score": 0.9330058149608067,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.10408505488849445,
+            "bm25_score": 0.9125667423409758,
+            "dense_score": null
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.09700176192821883,
+            "bm25_score": 0.8504639016523649,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.09634609849798677,
+            "bm25_score": 0.844715366079799,
+            "dense_score": null
+          }
+        ],
+        "dense": [
+          {
+            "id": "doc-1:4",
+            "score": 0.7296107012995877,
+            "bm25_score": null,
+            "dense_score": 0.4592214025991754
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.7085448623617996,
+            "bm25_score": null,
+            "dense_score": 0.4170897247235992
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.6660295556616183,
+            "bm25_score": null,
+            "dense_score": 0.3320591113232364
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.6406449926334021,
+            "bm25_score": null,
+            "dense_score": 0.2812899852668043
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.6309224710849741,
+            "bm25_score": null,
+            "dense_score": 0.26184494216994836
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.6298738398765499,
+            "bm25_score": null,
+            "dense_score": 0.2597476797530998
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.6135940397957971,
+            "bm25_score": null,
+            "dense_score": 0.22718807959159412
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.6059084727980452,
+            "bm25_score": null,
+            "dense_score": 0.21181694559609032
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.6051972814673257,
+            "bm25_score": null,
+            "dense_score": 0.21039456293465142
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.6013058646781865,
+            "bm25_score": null,
+            "dense_score": 0.20261172935637292
+          }
+        ],
+        "hybrid": [
+          {
+            "id": "doc-2:5",
+            "score": 0.8396996742989897,
+            "bm25_score": 8.767509834323494,
+            "dense_score": 0.4170897247235992
+          },
+          {
+            "id": "doc-1:4",
+            "score": 0.726832178243358,
+            "bm25_score": 6.342734047270934,
+            "dense_score": 0.4592214025991754
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.5156820926920598,
+            "bm25_score": 2.9101476566551407,
+            "dense_score": 0.3320591113232364
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.4203302226248872,
+            "bm25_score": 1.3243903561204031,
+            "dense_score": 0.2812899852668043
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.4133495617019517,
+            "bm25_score": 1.2925686972709165,
+            "dense_score": 0.26184494216994836
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.40300896141145104,
+            "bm25_score": 1.3667662625812287,
+            "dense_score": 0.21039456293465142
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.3897863562561965,
+            "bm25_score": 0.844715366079799,
+            "dense_score": 0.2597476797530998
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.3811369877598135,
+            "bm25_score": 0.9330058149608067,
+            "dense_score": 0.21181694559609032
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.37755650027282506,
+            "bm25_score": 0.9125667423409758,
+            "dense_score": 0.20261172935637292
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.3640423863601426,
+            "bm25_score": 0.8504639016523649,
+            "dense_score": 0.16506033997252395
+          }
+        ],
+        "rrf": [
+          {
+            "id": "doc-1:4",
+            "score": 1,
+            "bm25_score": 6.342734047270934,
+            "dense_score": 0.4592214025991754
+          },
+          {
+            "id": "doc-2:5",
+            "score": 1,
+            "bm25_score": 8.767509834323494,
+            "dense_score": 0.4170897247235992
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.9761259517357077,
+            "bm25_score": 2.9101476566551407,
+            "dense_score": 0.3320591113232364
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.953482645403377,
+            "bm25_score": 1.3243903561204031,
+            "dense_score": 0.2812899852668043
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.9389239486800461,
+            "bm25_score": 1.2925686972709165,
+            "dense_score": 0.26184494216994836
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.9260597089666548,
+            "bm25_score": 1.3667662625812287,
+            "dense_score": 0.21039456293465142
+          },
+          {
+            "id": "doc-3:0",
+            "score": 0.9111008801044989,
+            "bm25_score": 0.9330058149608067,
+            "dense_score": 0.21181694559609032
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0.9051349734276561,
+            "bm25_score": 0.844715366079799,
+            "dense_score": 0.2597476797530998
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.8914326706292273,
+            "bm25_score": 0.9125667423409758,
+            "dense_score": 0.20261172935637292
+          },
+          {
+            "id": "doc-2:4",
+            "score": 0.8635034072257454,
+            "bm25_score": 0,
+            "dense_score": 0.22718807959159412
+          }
+        ]
+      },
+      "evidence": {
+        "bm25": {
+          "top_score": 1,
+          "coverage": 1,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "dense": {
+          "top_score": 0.73,
+          "coverage": 1,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "hybrid": {
+          "top_score": 0.84,
+          "coverage": 1,
+          "sufficient": true,
+          "evidence_count": 6
+        },
+        "rrf": {
+          "top_score": 1,
+          "coverage": 1,
+          "sufficient": true,
+          "evidence_count": 6
+        }
+      }
+    },
+    {
+      "id": "q20",
+      "question": "What is the capital of France?",
+      "methods": {
+        "bm25": [
+          {
+            "id": "doc-1:0",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:4",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-1:6",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0,
+            "bm25_score": 0,
+            "dense_score": null
+          }
+        ],
+        "dense": [
+          {
+            "id": "doc-3:1",
+            "score": 0.5899857918147267,
+            "bm25_score": null,
+            "dense_score": 0.17997158362945337
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.5808435765881638,
+            "bm25_score": null,
+            "dense_score": 0.16168715317632756
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.5644592366734045,
+            "bm25_score": null,
+            "dense_score": 0.12891847334680898
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.5613794862786322,
+            "bm25_score": null,
+            "dense_score": 0.12275897255726452
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.5576419165519546,
+            "bm25_score": null,
+            "dense_score": 0.11528383310390913
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.5572809217123873,
+            "bm25_score": null,
+            "dense_score": 0.11456184342477467
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.556777921891011,
+            "bm25_score": null,
+            "dense_score": 0.1135558437820222
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.5451172366245579,
+            "bm25_score": null,
+            "dense_score": 0.09023447324911574
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.5448493146252931,
+            "bm25_score": null,
+            "dense_score": 0.08969862925058614
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.5412833438510861,
+            "bm25_score": null,
+            "dense_score": 0.08256668770217214
+          }
+        ],
+        "hybrid": [
+          {
+            "id": "doc-3:1",
+            "score": 0.32449218549809966,
+            "bm25_score": 0,
+            "dense_score": 0.17997158362945337
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.3194639671234901,
+            "bm25_score": 0,
+            "dense_score": 0.16168715317632756
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.31045258017037247,
+            "bm25_score": 0,
+            "dense_score": 0.12891847334680898
+          },
+          {
+            "id": "doc-3:2",
+            "score": 0.30875871745324773,
+            "bm25_score": 0,
+            "dense_score": 0.12275897255726452
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.30670305410357507,
+            "bm25_score": 0,
+            "dense_score": 0.11528383310390913
+          },
+          {
+            "id": "doc-1:1",
+            "score": 0.306504506941813,
+            "bm25_score": 0,
+            "dense_score": 0.11456184342477467
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.3062278570400561,
+            "bm25_score": 0,
+            "dense_score": 0.1135558437820222
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.29981448014350687,
+            "bm25_score": 0,
+            "dense_score": 0.09023447324911574
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.2996671230439112,
+            "bm25_score": 0,
+            "dense_score": 0.08969862925058614
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.2977058391180974,
+            "bm25_score": 0,
+            "dense_score": 0.08256668770217214
+          }
+        ],
+        "rrf": [
+          {
+            "id": "doc-1:1",
+            "score": 1,
+            "bm25_score": 0,
+            "dense_score": 0.11456184342477467
+          },
+          {
+            "id": "doc-1:5",
+            "score": 0.9918154761904762,
+            "bm25_score": 0,
+            "dense_score": 0.12891847334680898
+          },
+          {
+            "id": "doc-1:2",
+            "score": 0.9775691526610644,
+            "bm25_score": 0,
+            "dense_score": 0.09023447324911574
+          },
+          {
+            "id": "doc-1:3",
+            "score": 0.9766572411380597,
+            "bm25_score": 0,
+            "dense_score": 0.1135558437820222
+          },
+          {
+            "id": "doc-2:2",
+            "score": 0.9723214285714284,
+            "bm25_score": 0,
+            "dense_score": 0.16168715317632756
+          },
+          {
+            "id": "doc-1:0",
+            "score": 0.9620059510442398,
+            "bm25_score": 0,
+            "dense_score": 0.07779823214002876
+          },
+          {
+            "id": "doc-3:1",
+            "score": 0.950327868852459,
+            "bm25_score": 0,
+            "dense_score": 0.17997158362945337
+          },
+          {
+            "id": "doc-2:5",
+            "score": 0.9297550052687039,
+            "bm25_score": 0,
+            "dense_score": 0.11528383310390913
+          },
+          {
+            "id": "doc-2:0",
+            "score": 0.9268251050420169,
+            "bm25_score": 0,
+            "dense_score": 0.08256668770217214
+          },
+          {
+            "id": "doc-2:1",
+            "score": 0.9266304347826088,
+            "bm25_score": 0,
+            "dense_score": 0.08969862925058614
+          }
+        ]
+      },
+      "evidence": {
+        "bm25": {
+          "top_score": 0,
+          "coverage": 0,
+          "sufficient": false,
+          "evidence_count": 6
+        },
+        "dense": {
+          "top_score": 0.59,
+          "coverage": 0,
+          "sufficient": false,
+          "evidence_count": 6
+        },
+        "hybrid": {
+          "top_score": 0.325,
+          "coverage": 0,
+          "sufficient": false,
+          "evidence_count": 6
+        },
+        "rrf": {
+          "top_score": 1,
+          "coverage": 0,
+          "sufficient": false,
+          "evidence_count": 6
+        }
+      }
+    }
+  ]
+}

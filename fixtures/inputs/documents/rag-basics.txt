@@ -1,0 +1,27 @@
+Introduction to Retrieval-Augmented Generation
+
+Retrieval-Augmented Generation, usually shortened to RAG, is a pattern where a language model answers a question using passages that were retrieved from a private collection of documents. The model does not need to memorise the documents. Instead the system finds the most relevant passages at question time and places them in the prompt as evidence.
+
+Why RAG exists:
+Language models can produce fluent answers that are wrong. This is often called hallucination. When the model is given retrieved evidence and told to answer only from it, the answer can be checked against the source. Citations make this check easy for the reader.
+
+Document processing
+Before any question can be answered the documents have to be processed. Text is extracted from PDF, DOCX and plain text files. The text is then divided into chunks. A chunk is a passage small enough to embed and to fit in a prompt, yet large enough to carry a complete idea. Each chunk is embedded and stored together with its metadata.
+
+Chunking strategies
+Fixed-size chunking cuts the text every N characters. It is fast and predictable but it can split a sentence in half. Recursive splitting tries paragraphs first, then sentences, and only then raw characters. Structure-aware chunking follows headings and numbered sections so that each chunk stays inside one topic. Comparing the three strategies on the same questions is the only reliable way to know which one suits a given set of documents.
+
+Chunk size and overlap
+A small chunk gives precise matches but may lose context. A large chunk keeps context but dilutes the match with unrelated sentences. Overlap repeats the end of one chunk at the start of the next so that an idea near a boundary is not lost. Typical values are 500 to 1000 characters with 10 to 20 percent overlap. There is no universal best value, because the right size depends on how long a typical answer is in the source documents.
+
+Metadata
+Every chunk keeps its document name, page number and section title. Metadata lets users restrict a search to one document or a page range, and it lets the answer cite exactly where the evidence came from. Workspace isolation also relies on metadata, so one user never retrieves another user's passages.
+
+Query rewriting
+Follow-up questions such as "what about its cost?" cannot be searched as they are, because the word "its" points to an earlier message. Conversational rewriting turns the follow-up into a standalone question before retrieval. Complex questions that contain several parts can also be decomposed into smaller sub-questions that are retrieved separately.
+
+Reranking
+The first retrieval step is fast but approximate. A reranker takes the top candidates and scores each query and passage pair more carefully, then reorders them. Reranking costs extra latency, so it is applied only to a short candidate list. It tends to help most when the first stage returns the right passage but not at the top.
+
+Grounded answers
+The final prompt contains the question and the numbered evidence passages. The model is instructed to cite passage numbers and to say when the evidence is insufficient instead of guessing. If retrieval returns weak evidence, the system may rewrite the query and retry a bounded number of times before it answers.

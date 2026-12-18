@@ -1,0 +1,2917 @@
+{
+  "fixture": "graph",
+  "source": "reference-js/graph.server.js (orchestrate) - imported, not copied; retrieve() scripted",
+  "notes": [
+    "Durations and timings are stripped. Node ids are the legacy node names, not generated ids.",
+    "Scripted results ignore mode and top_k; those are recorded per attempt. The answer generator is a stub."
+  ],
+  "cases": [
+    {
+      "id": "ok-refund",
+      "query": "What is the refund policy?",
+      "classification": {
+        "intent": "definition",
+        "complexity": "low",
+        "route": "single",
+        "tokens": 2,
+        "signals": []
+      },
+      "follow_up_rewrite": null,
+      "final_query": "What is the refund policy?",
+      "rewritten": false,
+      "subqueries": [],
+      "node_sequence": [
+        "rewrite_query",
+        "classify_query",
+        "decompose_query",
+        "retrieve",
+        "rerank",
+        "assess",
+        "generate",
+        "finalize"
+      ],
+      "nodes": [
+        {
+          "id": "rewrite_query",
+          "label": "Rewrite conversational query",
+          "status": "skipped",
+          "detail": "No conversation history",
+          "transition": "classify_query"
+        },
+        {
+          "id": "classify_query",
+          "label": "Classify & route query",
+          "status": "ok",
+          "detail": "definition · complexity low",
+          "transition": "retrieve"
+        },
+        {
+          "id": "decompose_query",
+          "label": "Decompose into subqueries",
+          "status": "skipped",
+          "detail": "Not required for this query shape",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve",
+          "label": "Retrieve candidates",
+          "status": "ok",
+          "detail": "2 candidates from 10 chunks · dense",
+          "transition": "assess"
+        },
+        {
+          "id": "rerank",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess"
+        },
+        {
+          "id": "assess",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 100% over 2 passages · sufficient",
+          "transition": "generate"
+        },
+        {
+          "id": "generate",
+          "label": "Generate grounded answer",
+          "status": "ok",
+          "detail": "2 citations · confidence 0.5",
+          "transition": "finalize"
+        },
+        {
+          "id": "finalize",
+          "label": "Finalize",
+          "status": "ok",
+          "detail": "Outcome: answered",
+          "transition": null
+        }
+      ],
+      "transitions": [
+        "rewrite_query -> classify_query",
+        "classify_query -> retrieve",
+        "decompose_query -> retrieve",
+        "retrieve -> assess",
+        "rerank -> assess",
+        "assess -> generate",
+        "generate -> finalize",
+        "finalize -> null"
+      ],
+      "retry_count": 0,
+      "attempts": [
+        {
+          "attempt": 0,
+          "mode": "dense",
+          "top_k": 4,
+          "queries": [
+            "What is the refund policy?"
+          ]
+        }
+      ],
+      "assessment": {
+        "top_score": 0.9,
+        "coverage": 1,
+        "sufficient": true,
+        "evidence_count": 2
+      },
+      "evidence_keys": [
+        "refund",
+        "off1"
+      ],
+      "outcome": "answered"
+    },
+    {
+      "id": "ok-password-rerank",
+      "query": "How do I reset my password?",
+      "classification": {
+        "intent": "procedural",
+        "complexity": "low",
+        "route": "single",
+        "tokens": 3,
+        "signals": [
+          "procedure cue"
+        ]
+      },
+      "follow_up_rewrite": null,
+      "final_query": "How do I reset my password?",
+      "rewritten": false,
+      "subqueries": [],
+      "node_sequence": [
+        "rewrite_query",
+        "classify_query",
+        "decompose_query",
+        "retrieve",
+        "rerank",
+        "assess",
+        "generate",
+        "finalize"
+      ],
+      "nodes": [
+        {
+          "id": "rewrite_query",
+          "label": "Rewrite conversational query",
+          "status": "skipped",
+          "detail": "No conversation history",
+          "transition": "classify_query"
+        },
+        {
+          "id": "classify_query",
+          "label": "Classify & route query",
+          "status": "ok",
+          "detail": "procedural · complexity low",
+          "transition": "retrieve"
+        },
+        {
+          "id": "decompose_query",
+          "label": "Decompose into subqueries",
+          "status": "skipped",
+          "detail": "Not required for this query shape",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve",
+          "label": "Retrieve candidates",
+          "status": "ok",
+          "detail": "2 candidates from 10 chunks · dense",
+          "transition": "rerank"
+        },
+        {
+          "id": "rerank",
+          "label": "Cross-encoder rerank",
+          "status": "ok",
+          "detail": "2 query–chunk pairs scored · 0 positions changed",
+          "transition": "assess"
+        },
+        {
+          "id": "assess",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 67% over 2 passages · sufficient",
+          "transition": "generate"
+        },
+        {
+          "id": "generate",
+          "label": "Generate grounded answer",
+          "status": "skipped",
+          "detail": "Generation disabled — retrieval-only comparison",
+          "transition": "finalize"
+        },
+        {
+          "id": "finalize",
+          "label": "Finalize",
+          "status": "ok",
+          "detail": "Outcome: retrieved",
+          "transition": null
+        }
+      ],
+      "transitions": [
+        "rewrite_query -> classify_query",
+        "classify_query -> retrieve",
+        "decompose_query -> retrieve",
+        "retrieve -> rerank",
+        "rerank -> assess",
+        "assess -> generate",
+        "generate -> finalize",
+        "finalize -> null"
+      ],
+      "retry_count": 0,
+      "attempts": [
+        {
+          "attempt": 0,
+          "mode": "dense",
+          "top_k": 4,
+          "queries": [
+            "How do I reset my password?"
+          ]
+        }
+      ],
+      "assessment": {
+        "top_score": 0.763,
+        "coverage": 0.667,
+        "sufficient": true,
+        "evidence_count": 2
+      },
+      "evidence_keys": [
+        "pass",
+        "off1"
+      ],
+      "outcome": "retrieved"
+    },
+    {
+      "id": "retry-shipping",
+      "query": "How long does express shipping delivery take?",
+      "classification": {
+        "intent": "factual",
+        "complexity": "low",
+        "route": "single",
+        "tokens": 6,
+        "signals": []
+      },
+      "follow_up_rewrite": null,
+      "final_query": "long doe express shipp delivery take",
+      "rewritten": false,
+      "subqueries": [],
+      "node_sequence": [
+        "rewrite_query",
+        "classify_query",
+        "decompose_query",
+        "retrieve",
+        "rerank",
+        "assess",
+        "rewrite_retry",
+        "retrieve_retry_1",
+        "rerank_retry_1",
+        "assess_retry_1",
+        "generate",
+        "finalize"
+      ],
+      "nodes": [
+        {
+          "id": "rewrite_query",
+          "label": "Rewrite conversational query",
+          "status": "skipped",
+          "detail": "No conversation history",
+          "transition": "classify_query"
+        },
+        {
+          "id": "classify_query",
+          "label": "Classify & route query",
+          "status": "ok",
+          "detail": "factual · complexity low",
+          "transition": "retrieve"
+        },
+        {
+          "id": "decompose_query",
+          "label": "Decompose into subqueries",
+          "status": "skipped",
+          "detail": "Not required for this query shape",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve",
+          "label": "Retrieve candidates",
+          "status": "ok",
+          "detail": "2 candidates from 10 chunks · dense",
+          "transition": "assess"
+        },
+        {
+          "id": "rerank",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess"
+        },
+        {
+          "id": "assess",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 0% over 2 passages · insufficient",
+          "transition": "rewrite_retry"
+        },
+        {
+          "id": "rewrite_retry",
+          "label": "Rewrite query for retry",
+          "status": "ok",
+          "detail": "Insufficient evidence — broadening the query and switching to hybrid retrieval",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve_retry_1",
+          "label": "Retrieve candidates (retry 1)",
+          "status": "ok",
+          "detail": "2 candidates from 10 chunks · hybrid",
+          "transition": "assess_retry_1"
+        },
+        {
+          "id": "rerank_retry_1",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess_retry_1"
+        },
+        {
+          "id": "assess_retry_1",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 67% over 2 passages · sufficient",
+          "transition": "generate"
+        },
+        {
+          "id": "generate",
+          "label": "Generate grounded answer",
+          "status": "ok",
+          "detail": "2 citations · confidence 0.5",
+          "transition": "finalize"
+        },
+        {
+          "id": "finalize",
+          "label": "Finalize",
+          "status": "ok",
+          "detail": "Outcome: answered",
+          "transition": null
+        }
+      ],
+      "transitions": [
+        "rewrite_query -> classify_query",
+        "classify_query -> retrieve",
+        "decompose_query -> retrieve",
+        "retrieve -> assess",
+        "rerank -> assess",
+        "assess -> rewrite_retry",
+        "rewrite_retry -> retrieve",
+        "retrieve_retry_1 -> assess_retry_1",
+        "rerank_retry_1 -> assess_retry_1",
+        "assess_retry_1 -> generate",
+        "generate -> finalize",
+        "finalize -> null"
+      ],
+      "retry_count": 1,
+      "attempts": [
+        {
+          "attempt": 0,
+          "mode": "dense",
+          "top_k": 4,
+          "queries": [
+            "How long does express shipping delivery take?"
+          ]
+        },
+        {
+          "attempt": 1,
+          "mode": "hybrid",
+          "top_k": 8,
+          "queries": [
+            "long doe express shipp delivery take"
+          ]
+        }
+      ],
+      "assessment": {
+        "top_score": 0.9,
+        "coverage": 0.667,
+        "sufficient": true,
+        "evidence_count": 2
+      },
+      "evidence_keys": [
+        "ship",
+        "off1"
+      ],
+      "outcome": "answered"
+    },
+    {
+      "id": "retry-warranty-rerank",
+      "query": "What does the furniture warranty cover?",
+      "classification": {
+        "intent": "definition",
+        "complexity": "low",
+        "route": "single",
+        "tokens": 4,
+        "signals": []
+      },
+      "follow_up_rewrite": null,
+      "final_query": "doe furniture warranty cover",
+      "rewritten": false,
+      "subqueries": [],
+      "node_sequence": [
+        "rewrite_query",
+        "classify_query",
+        "decompose_query",
+        "retrieve",
+        "rerank",
+        "assess",
+        "rewrite_retry",
+        "retrieve_retry_1",
+        "rerank_retry_1",
+        "assess_retry_1",
+        "generate",
+        "finalize"
+      ],
+      "nodes": [
+        {
+          "id": "rewrite_query",
+          "label": "Rewrite conversational query",
+          "status": "skipped",
+          "detail": "No conversation history",
+          "transition": "classify_query"
+        },
+        {
+          "id": "classify_query",
+          "label": "Classify & route query",
+          "status": "ok",
+          "detail": "definition · complexity low",
+          "transition": "retrieve"
+        },
+        {
+          "id": "decompose_query",
+          "label": "Decompose into subqueries",
+          "status": "skipped",
+          "detail": "Not required for this query shape",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve",
+          "label": "Retrieve candidates",
+          "status": "ok",
+          "detail": "2 candidates from 10 chunks · dense",
+          "transition": "rerank"
+        },
+        {
+          "id": "rerank",
+          "label": "Cross-encoder rerank",
+          "status": "ok",
+          "detail": "2 query–chunk pairs scored · 0 positions changed",
+          "transition": "assess"
+        },
+        {
+          "id": "assess",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 0% over 2 passages · insufficient",
+          "transition": "rewrite_retry"
+        },
+        {
+          "id": "rewrite_retry",
+          "label": "Rewrite query for retry",
+          "status": "ok",
+          "detail": "Insufficient evidence — broadening the query and switching to hybrid retrieval",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve_retry_1",
+          "label": "Retrieve candidates (retry 1)",
+          "status": "ok",
+          "detail": "2 candidates from 10 chunks · hybrid",
+          "transition": "rerank_retry_1"
+        },
+        {
+          "id": "rerank_retry_1",
+          "label": "Cross-encoder rerank",
+          "status": "ok",
+          "detail": "2 query–chunk pairs scored · 0 positions changed",
+          "transition": "assess_retry_1"
+        },
+        {
+          "id": "assess_retry_1",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 75% over 2 passages · sufficient",
+          "transition": "generate"
+        },
+        {
+          "id": "generate",
+          "label": "Generate grounded answer",
+          "status": "ok",
+          "detail": "2 citations · confidence 0.5",
+          "transition": "finalize"
+        },
+        {
+          "id": "finalize",
+          "label": "Finalize",
+          "status": "ok",
+          "detail": "Outcome: answered",
+          "transition": null
+        }
+      ],
+      "transitions": [
+        "rewrite_query -> classify_query",
+        "classify_query -> retrieve",
+        "decompose_query -> retrieve",
+        "retrieve -> rerank",
+        "rerank -> assess",
+        "assess -> rewrite_retry",
+        "rewrite_retry -> retrieve",
+        "retrieve_retry_1 -> rerank_retry_1",
+        "rerank_retry_1 -> assess_retry_1",
+        "assess_retry_1 -> generate",
+        "generate -> finalize",
+        "finalize -> null"
+      ],
+      "retry_count": 1,
+      "attempts": [
+        {
+          "attempt": 0,
+          "mode": "dense",
+          "top_k": 4,
+          "queries": [
+            "What does the furniture warranty cover?"
+          ]
+        },
+        {
+          "attempt": 1,
+          "mode": "hybrid",
+          "top_k": 8,
+          "queries": [
+            "doe furniture warranty cover"
+          ]
+        }
+      ],
+      "assessment": {
+        "top_score": 0.818,
+        "coverage": 0.75,
+        "sufficient": true,
+        "evidence_count": 2
+      },
+      "evidence_keys": [
+        "warranty",
+        "off1"
+      ],
+      "outcome": "answered"
+    },
+    {
+      "id": "retry-cancel",
+      "query": "Where can I cancel my subscription before renewal?",
+      "classification": {
+        "intent": "factual",
+        "complexity": "low",
+        "route": "single",
+        "tokens": 4,
+        "signals": []
+      },
+      "follow_up_rewrite": null,
+      "final_query": "cancel my subscription renewal",
+      "rewritten": false,
+      "subqueries": [],
+      "node_sequence": [
+        "rewrite_query",
+        "classify_query",
+        "decompose_query",
+        "retrieve",
+        "rerank",
+        "assess",
+        "rewrite_retry",
+        "retrieve_retry_1",
+        "rerank_retry_1",
+        "assess_retry_1",
+        "generate",
+        "finalize"
+      ],
+      "nodes": [
+        {
+          "id": "rewrite_query",
+          "label": "Rewrite conversational query",
+          "status": "skipped",
+          "detail": "No conversation history",
+          "transition": "classify_query"
+        },
+        {
+          "id": "classify_query",
+          "label": "Classify & route query",
+          "status": "ok",
+          "detail": "factual · complexity low",
+          "transition": "retrieve"
+        },
+        {
+          "id": "decompose_query",
+          "label": "Decompose into subqueries",
+          "status": "skipped",
+          "detail": "Not required for this query shape",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve",
+          "label": "Retrieve candidates",
+          "status": "ok",
+          "detail": "2 candidates from 10 chunks · bm25",
+          "transition": "assess"
+        },
+        {
+          "id": "rerank",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess"
+        },
+        {
+          "id": "assess",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 0% over 2 passages · insufficient",
+          "transition": "rewrite_retry"
+        },
+        {
+          "id": "rewrite_retry",
+          "label": "Rewrite query for retry",
+          "status": "ok",
+          "detail": "Insufficient evidence — broadening the query and switching to hybrid retrieval",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve_retry_1",
+          "label": "Retrieve candidates (retry 1)",
+          "status": "ok",
+          "detail": "2 candidates from 10 chunks · hybrid",
+          "transition": "assess_retry_1"
+        },
+        {
+          "id": "rerank_retry_1",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess_retry_1"
+        },
+        {
+          "id": "assess_retry_1",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 75% over 2 passages · sufficient",
+          "transition": "generate"
+        },
+        {
+          "id": "generate",
+          "label": "Generate grounded answer",
+          "status": "ok",
+          "detail": "2 citations · confidence 0.5",
+          "transition": "finalize"
+        },
+        {
+          "id": "finalize",
+          "label": "Finalize",
+          "status": "ok",
+          "detail": "Outcome: answered",
+          "transition": null
+        }
+      ],
+      "transitions": [
+        "rewrite_query -> classify_query",
+        "classify_query -> retrieve",
+        "decompose_query -> retrieve",
+        "retrieve -> assess",
+        "rerank -> assess",
+        "assess -> rewrite_retry",
+        "rewrite_retry -> retrieve",
+        "retrieve_retry_1 -> assess_retry_1",
+        "rerank_retry_1 -> assess_retry_1",
+        "assess_retry_1 -> generate",
+        "generate -> finalize",
+        "finalize -> null"
+      ],
+      "retry_count": 1,
+      "attempts": [
+        {
+          "attempt": 0,
+          "mode": "bm25",
+          "top_k": 4,
+          "queries": [
+            "Where can I cancel my subscription before renewal?"
+          ]
+        },
+        {
+          "attempt": 1,
+          "mode": "hybrid",
+          "top_k": 8,
+          "queries": [
+            "cancel my subscription renewal"
+          ]
+        }
+      ],
+      "assessment": {
+        "top_score": 0.9,
+        "coverage": 0.75,
+        "sufficient": true,
+        "evidence_count": 2
+      },
+      "evidence_keys": [
+        "cancel",
+        "off1"
+      ],
+      "outcome": "answered"
+    },
+    {
+      "id": "retry-twice-refund",
+      "query": "When will a refund arrive for an unused returned item?",
+      "classification": {
+        "intent": "factual",
+        "complexity": "low",
+        "route": "single",
+        "tokens": 5,
+        "signals": []
+      },
+      "follow_up_rewrite": null,
+      "final_query": "refund arrive unus return item",
+      "rewritten": false,
+      "subqueries": [],
+      "node_sequence": [
+        "rewrite_query",
+        "classify_query",
+        "decompose_query",
+        "retrieve",
+        "rerank",
+        "assess",
+        "rewrite_retry",
+        "retrieve_retry_1",
+        "rerank_retry_1",
+        "assess_retry_1",
+        "rewrite_retry_retry_1",
+        "retrieve_retry_2",
+        "rerank_retry_2",
+        "assess_retry_2",
+        "generate",
+        "finalize"
+      ],
+      "nodes": [
+        {
+          "id": "rewrite_query",
+          "label": "Rewrite conversational query",
+          "status": "skipped",
+          "detail": "No conversation history",
+          "transition": "classify_query"
+        },
+        {
+          "id": "classify_query",
+          "label": "Classify & route query",
+          "status": "ok",
+          "detail": "factual · complexity low",
+          "transition": "retrieve"
+        },
+        {
+          "id": "decompose_query",
+          "label": "Decompose into subqueries",
+          "status": "skipped",
+          "detail": "Not required for this query shape",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve",
+          "label": "Retrieve candidates",
+          "status": "ok",
+          "detail": "2 candidates from 10 chunks · dense",
+          "transition": "assess"
+        },
+        {
+          "id": "rerank",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess"
+        },
+        {
+          "id": "assess",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 0% over 2 passages · insufficient",
+          "transition": "rewrite_retry"
+        },
+        {
+          "id": "rewrite_retry",
+          "label": "Rewrite query for retry",
+          "status": "ok",
+          "detail": "Insufficient evidence — broadening the query and switching to hybrid retrieval",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve_retry_1",
+          "label": "Retrieve candidates (retry 1)",
+          "status": "ok",
+          "detail": "2 candidates from 10 chunks · hybrid",
+          "transition": "assess_retry_1"
+        },
+        {
+          "id": "rerank_retry_1",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess_retry_1"
+        },
+        {
+          "id": "assess_retry_1",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 0% over 2 passages · insufficient",
+          "transition": "rewrite_retry_retry_1"
+        },
+        {
+          "id": "rewrite_retry_retry_1",
+          "label": "Rewrite query for retry",
+          "status": "ok",
+          "detail": "Insufficient evidence — broadening the query and switching to hybrid retrieval",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve_retry_2",
+          "label": "Retrieve candidates (retry 2)",
+          "status": "ok",
+          "detail": "2 candidates from 10 chunks · hybrid",
+          "transition": "assess_retry_2"
+        },
+        {
+          "id": "rerank_retry_2",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess_retry_2"
+        },
+        {
+          "id": "assess_retry_2",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 80% over 2 passages · sufficient",
+          "transition": "generate"
+        },
+        {
+          "id": "generate",
+          "label": "Generate grounded answer",
+          "status": "ok",
+          "detail": "2 citations · confidence 0.5",
+          "transition": "finalize"
+        },
+        {
+          "id": "finalize",
+          "label": "Finalize",
+          "status": "ok",
+          "detail": "Outcome: answered",
+          "transition": null
+        }
+      ],
+      "transitions": [
+        "rewrite_query -> classify_query",
+        "classify_query -> retrieve",
+        "decompose_query -> retrieve",
+        "retrieve -> assess",
+        "rerank -> assess",
+        "assess -> rewrite_retry",
+        "rewrite_retry -> retrieve",
+        "retrieve_retry_1 -> assess_retry_1",
+        "rerank_retry_1 -> assess_retry_1",
+        "assess_retry_1 -> rewrite_retry_retry_1",
+        "rewrite_retry_retry_1 -> retrieve",
+        "retrieve_retry_2 -> assess_retry_2",
+        "rerank_retry_2 -> assess_retry_2",
+        "assess_retry_2 -> generate",
+        "generate -> finalize",
+        "finalize -> null"
+      ],
+      "retry_count": 2,
+      "attempts": [
+        {
+          "attempt": 0,
+          "mode": "dense",
+          "top_k": 4,
+          "queries": [
+            "When will a refund arrive for an unused returned item?"
+          ]
+        },
+        {
+          "attempt": 1,
+          "mode": "hybrid",
+          "top_k": 8,
+          "queries": [
+            "refund arrive unus return item"
+          ]
+        },
+        {
+          "attempt": 2,
+          "mode": "hybrid",
+          "top_k": 12,
+          "queries": [
+            "refund arrive unus return item"
+          ]
+        }
+      ],
+      "assessment": {
+        "top_score": 0.9,
+        "coverage": 0.8,
+        "sufficient": true,
+        "evidence_count": 2
+      },
+      "evidence_keys": [
+        "refund",
+        "off1"
+      ],
+      "outcome": "answered"
+    },
+    {
+      "id": "retry-twice-password",
+      "query": "Where is the emailed password reset code entered?",
+      "classification": {
+        "intent": "factual",
+        "complexity": "low",
+        "route": "single",
+        "tokens": 5,
+        "signals": []
+      },
+      "follow_up_rewrite": null,
+      "final_query": "email password reset code enter",
+      "rewritten": false,
+      "subqueries": [],
+      "node_sequence": [
+        "rewrite_query",
+        "classify_query",
+        "decompose_query",
+        "retrieve",
+        "rerank",
+        "assess",
+        "rewrite_retry",
+        "retrieve_retry_1",
+        "rerank_retry_1",
+        "assess_retry_1",
+        "rewrite_retry_retry_1",
+        "retrieve_retry_2",
+        "rerank_retry_2",
+        "assess_retry_2",
+        "generate",
+        "finalize"
+      ],
+      "nodes": [
+        {
+          "id": "rewrite_query",
+          "label": "Rewrite conversational query",
+          "status": "skipped",
+          "detail": "No conversation history",
+          "transition": "classify_query"
+        },
+        {
+          "id": "classify_query",
+          "label": "Classify & route query",
+          "status": "ok",
+          "detail": "factual · complexity low",
+          "transition": "retrieve"
+        },
+        {
+          "id": "decompose_query",
+          "label": "Decompose into subqueries",
+          "status": "skipped",
+          "detail": "Not required for this query shape",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve",
+          "label": "Retrieve candidates",
+          "status": "ok",
+          "detail": "2 candidates from 10 chunks · dense",
+          "transition": "assess"
+        },
+        {
+          "id": "rerank",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess"
+        },
+        {
+          "id": "assess",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 0% over 2 passages · insufficient",
+          "transition": "rewrite_retry"
+        },
+        {
+          "id": "rewrite_retry",
+          "label": "Rewrite query for retry",
+          "status": "ok",
+          "detail": "Insufficient evidence — broadening the query and switching to hybrid retrieval",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve_retry_1",
+          "label": "Retrieve candidates (retry 1)",
+          "status": "ok",
+          "detail": "2 candidates from 10 chunks · hybrid",
+          "transition": "assess_retry_1"
+        },
+        {
+          "id": "rerank_retry_1",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess_retry_1"
+        },
+        {
+          "id": "assess_retry_1",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 0% over 2 passages · insufficient",
+          "transition": "rewrite_retry_retry_1"
+        },
+        {
+          "id": "rewrite_retry_retry_1",
+          "label": "Rewrite query for retry",
+          "status": "ok",
+          "detail": "Insufficient evidence — broadening the query and switching to hybrid retrieval",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve_retry_2",
+          "label": "Retrieve candidates (retry 2)",
+          "status": "ok",
+          "detail": "2 candidates from 10 chunks · hybrid",
+          "transition": "assess_retry_2"
+        },
+        {
+          "id": "rerank_retry_2",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess_retry_2"
+        },
+        {
+          "id": "assess_retry_2",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 100% over 2 passages · sufficient",
+          "transition": "generate"
+        },
+        {
+          "id": "generate",
+          "label": "Generate grounded answer",
+          "status": "skipped",
+          "detail": "Generation disabled — retrieval-only comparison",
+          "transition": "finalize"
+        },
+        {
+          "id": "finalize",
+          "label": "Finalize",
+          "status": "ok",
+          "detail": "Outcome: retrieved",
+          "transition": null
+        }
+      ],
+      "transitions": [
+        "rewrite_query -> classify_query",
+        "classify_query -> retrieve",
+        "decompose_query -> retrieve",
+        "retrieve -> assess",
+        "rerank -> assess",
+        "assess -> rewrite_retry",
+        "rewrite_retry -> retrieve",
+        "retrieve_retry_1 -> assess_retry_1",
+        "rerank_retry_1 -> assess_retry_1",
+        "assess_retry_1 -> rewrite_retry_retry_1",
+        "rewrite_retry_retry_1 -> retrieve",
+        "retrieve_retry_2 -> assess_retry_2",
+        "rerank_retry_2 -> assess_retry_2",
+        "assess_retry_2 -> generate",
+        "generate -> finalize",
+        "finalize -> null"
+      ],
+      "retry_count": 2,
+      "attempts": [
+        {
+          "attempt": 0,
+          "mode": "dense",
+          "top_k": 4,
+          "queries": [
+            "Where is the emailed password reset code entered?"
+          ]
+        },
+        {
+          "attempt": 1,
+          "mode": "hybrid",
+          "top_k": 8,
+          "queries": [
+            "email password reset code enter"
+          ]
+        },
+        {
+          "attempt": 2,
+          "mode": "hybrid",
+          "top_k": 12,
+          "queries": [
+            "email password reset code enter"
+          ]
+        }
+      ],
+      "assessment": {
+        "top_score": 0.9,
+        "coverage": 1,
+        "sufficient": true,
+        "evidence_count": 2
+      },
+      "evidence_keys": [
+        "pass",
+        "off1"
+      ],
+      "outcome": "retrieved"
+    },
+    {
+      "id": "limit-2",
+      "query": "What is the policy on submarine leasing insurance?",
+      "classification": {
+        "intent": "definition",
+        "complexity": "low",
+        "route": "single",
+        "tokens": 4,
+        "signals": []
+      },
+      "follow_up_rewrite": null,
+      "final_query": "policy submarine leas insurance",
+      "rewritten": false,
+      "subqueries": [],
+      "node_sequence": [
+        "rewrite_query",
+        "classify_query",
+        "decompose_query",
+        "retrieve",
+        "rerank",
+        "assess",
+        "rewrite_retry",
+        "retrieve_retry_1",
+        "rerank_retry_1",
+        "assess_retry_1",
+        "rewrite_retry_retry_1",
+        "retrieve_retry_2",
+        "rerank_retry_2",
+        "assess_retry_2",
+        "generate",
+        "finalize"
+      ],
+      "nodes": [
+        {
+          "id": "rewrite_query",
+          "label": "Rewrite conversational query",
+          "status": "skipped",
+          "detail": "No conversation history",
+          "transition": "classify_query"
+        },
+        {
+          "id": "classify_query",
+          "label": "Classify & route query",
+          "status": "ok",
+          "detail": "definition · complexity low",
+          "transition": "retrieve"
+        },
+        {
+          "id": "decompose_query",
+          "label": "Decompose into subqueries",
+          "status": "skipped",
+          "detail": "Not required for this query shape",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve",
+          "label": "Retrieve candidates",
+          "status": "ok",
+          "detail": "2 candidates from 10 chunks · dense",
+          "transition": "assess"
+        },
+        {
+          "id": "rerank",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess"
+        },
+        {
+          "id": "assess",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 0% over 2 passages · insufficient",
+          "transition": "rewrite_retry"
+        },
+        {
+          "id": "rewrite_retry",
+          "label": "Rewrite query for retry",
+          "status": "ok",
+          "detail": "Insufficient evidence — broadening the query and switching to hybrid retrieval",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve_retry_1",
+          "label": "Retrieve candidates (retry 1)",
+          "status": "ok",
+          "detail": "2 candidates from 10 chunks · hybrid",
+          "transition": "assess_retry_1"
+        },
+        {
+          "id": "rerank_retry_1",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess_retry_1"
+        },
+        {
+          "id": "assess_retry_1",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 0% over 2 passages · insufficient",
+          "transition": "rewrite_retry_retry_1"
+        },
+        {
+          "id": "rewrite_retry_retry_1",
+          "label": "Rewrite query for retry",
+          "status": "ok",
+          "detail": "Insufficient evidence — broadening the query and switching to hybrid retrieval",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve_retry_2",
+          "label": "Retrieve candidates (retry 2)",
+          "status": "ok",
+          "detail": "2 candidates from 10 chunks · hybrid",
+          "transition": "assess_retry_2"
+        },
+        {
+          "id": "rerank_retry_2",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess_retry_2"
+        },
+        {
+          "id": "assess_retry_2",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 0% over 2 passages · insufficient",
+          "transition": "generate"
+        },
+        {
+          "id": "generate",
+          "label": "Generate grounded answer",
+          "status": "ok",
+          "detail": "2 citations · confidence 0.5",
+          "transition": "finalize"
+        },
+        {
+          "id": "finalize",
+          "label": "Finalize",
+          "status": "ok",
+          "detail": "Outcome: low_confidence",
+          "transition": null
+        }
+      ],
+      "transitions": [
+        "rewrite_query -> classify_query",
+        "classify_query -> retrieve",
+        "decompose_query -> retrieve",
+        "retrieve -> assess",
+        "rerank -> assess",
+        "assess -> rewrite_retry",
+        "rewrite_retry -> retrieve",
+        "retrieve_retry_1 -> assess_retry_1",
+        "rerank_retry_1 -> assess_retry_1",
+        "assess_retry_1 -> rewrite_retry_retry_1",
+        "rewrite_retry_retry_1 -> retrieve",
+        "retrieve_retry_2 -> assess_retry_2",
+        "rerank_retry_2 -> assess_retry_2",
+        "assess_retry_2 -> generate",
+        "generate -> finalize",
+        "finalize -> null"
+      ],
+      "retry_count": 2,
+      "attempts": [
+        {
+          "attempt": 0,
+          "mode": "dense",
+          "top_k": 4,
+          "queries": [
+            "What is the policy on submarine leasing insurance?"
+          ]
+        },
+        {
+          "attempt": 1,
+          "mode": "hybrid",
+          "top_k": 8,
+          "queries": [
+            "policy submarine leas insurance"
+          ]
+        },
+        {
+          "attempt": 2,
+          "mode": "hybrid",
+          "top_k": 12,
+          "queries": [
+            "policy submarine leas insurance"
+          ]
+        }
+      ],
+      "assessment": {
+        "top_score": 0.31,
+        "coverage": 0,
+        "sufficient": false,
+        "evidence_count": 2
+      },
+      "evidence_keys": [
+        "off1",
+        "off2"
+      ],
+      "outcome": "low_confidence"
+    },
+    {
+      "id": "limit-4-topk-cap",
+      "query": "Explain quantum tunnelling calibration for reactor telemetry",
+      "classification": {
+        "intent": "factual",
+        "complexity": "low",
+        "route": "single",
+        "tokens": 6,
+        "signals": []
+      },
+      "follow_up_rewrite": null,
+      "final_query": "explain quantum tunnell calibration reactor telemetry",
+      "rewritten": false,
+      "subqueries": [],
+      "node_sequence": [
+        "rewrite_query",
+        "classify_query",
+        "decompose_query",
+        "retrieve",
+        "rerank",
+        "assess",
+        "rewrite_retry",
+        "retrieve_retry_1",
+        "rerank_retry_1",
+        "assess_retry_1",
+        "rewrite_retry_retry_1",
+        "retrieve_retry_2",
+        "rerank_retry_2",
+        "assess_retry_2",
+        "rewrite_retry_retry_2",
+        "retrieve_retry_3",
+        "rerank_retry_3",
+        "assess_retry_3",
+        "rewrite_retry_retry_3",
+        "retrieve_retry_4",
+        "rerank_retry_4",
+        "assess_retry_4",
+        "generate",
+        "finalize"
+      ],
+      "nodes": [
+        {
+          "id": "rewrite_query",
+          "label": "Rewrite conversational query",
+          "status": "skipped",
+          "detail": "No conversation history",
+          "transition": "classify_query"
+        },
+        {
+          "id": "classify_query",
+          "label": "Classify & route query",
+          "status": "ok",
+          "detail": "factual · complexity low",
+          "transition": "retrieve"
+        },
+        {
+          "id": "decompose_query",
+          "label": "Decompose into subqueries",
+          "status": "skipped",
+          "detail": "Not required for this query shape",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve",
+          "label": "Retrieve candidates",
+          "status": "ok",
+          "detail": "2 candidates from 10 chunks · dense",
+          "transition": "assess"
+        },
+        {
+          "id": "rerank",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess"
+        },
+        {
+          "id": "assess",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 0% over 2 passages · insufficient",
+          "transition": "rewrite_retry"
+        },
+        {
+          "id": "rewrite_retry",
+          "label": "Rewrite query for retry",
+          "status": "ok",
+          "detail": "Insufficient evidence — broadening the query and switching to hybrid retrieval",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve_retry_1",
+          "label": "Retrieve candidates (retry 1)",
+          "status": "ok",
+          "detail": "2 candidates from 10 chunks · hybrid",
+          "transition": "assess_retry_1"
+        },
+        {
+          "id": "rerank_retry_1",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess_retry_1"
+        },
+        {
+          "id": "assess_retry_1",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 0% over 2 passages · insufficient",
+          "transition": "rewrite_retry_retry_1"
+        },
+        {
+          "id": "rewrite_retry_retry_1",
+          "label": "Rewrite query for retry",
+          "status": "ok",
+          "detail": "Insufficient evidence — broadening the query and switching to hybrid retrieval",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve_retry_2",
+          "label": "Retrieve candidates (retry 2)",
+          "status": "ok",
+          "detail": "2 candidates from 10 chunks · hybrid",
+          "transition": "assess_retry_2"
+        },
+        {
+          "id": "rerank_retry_2",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess_retry_2"
+        },
+        {
+          "id": "assess_retry_2",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 0% over 2 passages · insufficient",
+          "transition": "rewrite_retry_retry_2"
+        },
+        {
+          "id": "rewrite_retry_retry_2",
+          "label": "Rewrite query for retry",
+          "status": "ok",
+          "detail": "Insufficient evidence — broadening the query and switching to hybrid retrieval",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve_retry_3",
+          "label": "Retrieve candidates (retry 3)",
+          "status": "ok",
+          "detail": "2 candidates from 10 chunks · hybrid",
+          "transition": "assess_retry_3"
+        },
+        {
+          "id": "rerank_retry_3",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess_retry_3"
+        },
+        {
+          "id": "assess_retry_3",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 0% over 2 passages · insufficient",
+          "transition": "rewrite_retry_retry_3"
+        },
+        {
+          "id": "rewrite_retry_retry_3",
+          "label": "Rewrite query for retry",
+          "status": "ok",
+          "detail": "Insufficient evidence — broadening the query and switching to hybrid retrieval",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve_retry_4",
+          "label": "Retrieve candidates (retry 4)",
+          "status": "ok",
+          "detail": "2 candidates from 10 chunks · hybrid",
+          "transition": "assess_retry_4"
+        },
+        {
+          "id": "rerank_retry_4",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess_retry_4"
+        },
+        {
+          "id": "assess_retry_4",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 0% over 2 passages · insufficient",
+          "transition": "generate"
+        },
+        {
+          "id": "generate",
+          "label": "Generate grounded answer",
+          "status": "ok",
+          "detail": "2 citations · confidence 0.5",
+          "transition": "finalize"
+        },
+        {
+          "id": "finalize",
+          "label": "Finalize",
+          "status": "ok",
+          "detail": "Outcome: low_confidence",
+          "transition": null
+        }
+      ],
+      "transitions": [
+        "rewrite_query -> classify_query",
+        "classify_query -> retrieve",
+        "decompose_query -> retrieve",
+        "retrieve -> assess",
+        "rerank -> assess",
+        "assess -> rewrite_retry",
+        "rewrite_retry -> retrieve",
+        "retrieve_retry_1 -> assess_retry_1",
+        "rerank_retry_1 -> assess_retry_1",
+        "assess_retry_1 -> rewrite_retry_retry_1",
+        "rewrite_retry_retry_1 -> retrieve",
+        "retrieve_retry_2 -> assess_retry_2",
+        "rerank_retry_2 -> assess_retry_2",
+        "assess_retry_2 -> rewrite_retry_retry_2",
+        "rewrite_retry_retry_2 -> retrieve",
+        "retrieve_retry_3 -> assess_retry_3",
+        "rerank_retry_3 -> assess_retry_3",
+        "assess_retry_3 -> rewrite_retry_retry_3",
+        "rewrite_retry_retry_3 -> retrieve",
+        "retrieve_retry_4 -> assess_retry_4",
+        "rerank_retry_4 -> assess_retry_4",
+        "assess_retry_4 -> generate",
+        "generate -> finalize",
+        "finalize -> null"
+      ],
+      "retry_count": 4,
+      "attempts": [
+        {
+          "attempt": 0,
+          "mode": "dense",
+          "top_k": 10,
+          "queries": [
+            "Explain quantum tunnelling calibration for reactor telemetry"
+          ]
+        },
+        {
+          "attempt": 1,
+          "mode": "hybrid",
+          "top_k": 14,
+          "queries": [
+            "explain quantum tunnell calibration reactor telemetry"
+          ]
+        },
+        {
+          "attempt": 2,
+          "mode": "hybrid",
+          "top_k": 18,
+          "queries": [
+            "explain quantum tunnell calibration reactor telemetry"
+          ]
+        },
+        {
+          "attempt": 3,
+          "mode": "hybrid",
+          "top_k": 20,
+          "queries": [
+            "explain quantum tunnell calibration reactor telemetry"
+          ]
+        },
+        {
+          "attempt": 4,
+          "mode": "hybrid",
+          "top_k": 20,
+          "queries": [
+            "explain quantum tunnell calibration reactor telemetry"
+          ]
+        }
+      ],
+      "assessment": {
+        "top_score": 0.31,
+        "coverage": 0,
+        "sufficient": false,
+        "evidence_count": 2
+      },
+      "evidence_keys": [
+        "off1",
+        "off2"
+      ],
+      "outcome": "low_confidence"
+    },
+    {
+      "id": "empty-results",
+      "query": "What is the zeppelin mooring fee?",
+      "classification": {
+        "intent": "definition",
+        "complexity": "low",
+        "route": "single",
+        "tokens": 3,
+        "signals": []
+      },
+      "follow_up_rewrite": null,
+      "final_query": "What is the zeppelin mooring fee?",
+      "rewritten": false,
+      "subqueries": [],
+      "node_sequence": [
+        "rewrite_query",
+        "classify_query",
+        "decompose_query",
+        "retrieve",
+        "rerank",
+        "assess",
+        "generate",
+        "finalize"
+      ],
+      "nodes": [
+        {
+          "id": "rewrite_query",
+          "label": "Rewrite conversational query",
+          "status": "skipped",
+          "detail": "No conversation history",
+          "transition": "classify_query"
+        },
+        {
+          "id": "classify_query",
+          "label": "Classify & route query",
+          "status": "ok",
+          "detail": "definition · complexity low",
+          "transition": "retrieve"
+        },
+        {
+          "id": "decompose_query",
+          "label": "Decompose into subqueries",
+          "status": "skipped",
+          "detail": "Not required for this query shape",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve",
+          "label": "Retrieve candidates",
+          "status": "ok",
+          "detail": "0 candidates from 10 chunks · dense",
+          "transition": "assess"
+        },
+        {
+          "id": "rerank",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess"
+        },
+        {
+          "id": "assess",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 0% over 0 passages · insufficient",
+          "transition": "rewrite_retry"
+        },
+        {
+          "id": "generate",
+          "label": "Generate grounded answer",
+          "status": "ok",
+          "detail": "0 citations · confidence 0.5",
+          "transition": "finalize"
+        },
+        {
+          "id": "finalize",
+          "label": "Finalize",
+          "status": "ok",
+          "detail": "Outcome: no_evidence",
+          "transition": null
+        }
+      ],
+      "transitions": [
+        "rewrite_query -> classify_query",
+        "classify_query -> retrieve",
+        "decompose_query -> retrieve",
+        "retrieve -> assess",
+        "rerank -> assess",
+        "assess -> rewrite_retry",
+        "generate -> finalize",
+        "finalize -> null"
+      ],
+      "retry_count": 0,
+      "attempts": [
+        {
+          "attempt": 0,
+          "mode": "dense",
+          "top_k": 4,
+          "queries": [
+            "What is the zeppelin mooring fee?"
+          ]
+        }
+      ],
+      "assessment": {
+        "top_score": 0,
+        "coverage": 0,
+        "sufficient": false,
+        "evidence_count": 0
+      },
+      "evidence_keys": [],
+      "outcome": "no_evidence"
+    },
+    {
+      "id": "vs-plans",
+      "query": "Basic plan vs Premium plan",
+      "classification": {
+        "intent": "comparative",
+        "complexity": "high",
+        "route": "decompose",
+        "tokens": 5,
+        "signals": [
+          "comparison cue"
+        ]
+      },
+      "follow_up_rewrite": null,
+      "final_query": "Basic plan vs Premium plan",
+      "rewritten": false,
+      "subqueries": [
+        "Basic plan",
+        "Premium plan"
+      ],
+      "node_sequence": [
+        "rewrite_query",
+        "classify_query",
+        "decompose_query",
+        "retrieve",
+        "rerank",
+        "assess",
+        "generate",
+        "finalize"
+      ],
+      "nodes": [
+        {
+          "id": "rewrite_query",
+          "label": "Rewrite conversational query",
+          "status": "skipped",
+          "detail": "No conversation history",
+          "transition": "classify_query"
+        },
+        {
+          "id": "classify_query",
+          "label": "Classify & route query",
+          "status": "ok",
+          "detail": "comparative · complexity high",
+          "transition": "decompose_query"
+        },
+        {
+          "id": "decompose_query",
+          "label": "Decompose into subqueries",
+          "status": "ok",
+          "detail": "2 subqueries · Basic plan | Premium plan",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve",
+          "label": "Retrieve candidates",
+          "status": "ok",
+          "detail": "4 candidates from 20 chunks · dense",
+          "transition": "assess"
+        },
+        {
+          "id": "rerank",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess"
+        },
+        {
+          "id": "assess",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 80% over 4 passages · sufficient",
+          "transition": "generate"
+        },
+        {
+          "id": "generate",
+          "label": "Generate grounded answer",
+          "status": "ok",
+          "detail": "4 citations · confidence 0.5",
+          "transition": "finalize"
+        },
+        {
+          "id": "finalize",
+          "label": "Finalize",
+          "status": "ok",
+          "detail": "Outcome: answered",
+          "transition": null
+        }
+      ],
+      "transitions": [
+        "rewrite_query -> classify_query",
+        "classify_query -> decompose_query",
+        "decompose_query -> retrieve",
+        "retrieve -> assess",
+        "rerank -> assess",
+        "assess -> generate",
+        "generate -> finalize",
+        "finalize -> null"
+      ],
+      "retry_count": 0,
+      "attempts": [
+        {
+          "attempt": 0,
+          "mode": "dense",
+          "top_k": 4,
+          "queries": [
+            "Basic plan",
+            "Premium plan"
+          ]
+        }
+      ],
+      "assessment": {
+        "top_score": 0.9,
+        "coverage": 0.8,
+        "sufficient": true,
+        "evidence_count": 4
+      },
+      "evidence_keys": [
+        "basic",
+        "premium",
+        "annual",
+        "off1"
+      ],
+      "outcome": "answered"
+    },
+    {
+      "id": "vs-shipping-retry",
+      "query": "Compare standard shipping versus express shipping",
+      "classification": {
+        "intent": "comparative",
+        "complexity": "high",
+        "route": "decompose",
+        "tokens": 6,
+        "signals": [
+          "comparison cue"
+        ]
+      },
+      "follow_up_rewrite": null,
+      "final_query": "compare standard shipp versu express shipp",
+      "rewritten": false,
+      "subqueries": [
+        "standard shipping",
+        "express shipping"
+      ],
+      "node_sequence": [
+        "rewrite_query",
+        "classify_query",
+        "decompose_query",
+        "retrieve",
+        "rerank",
+        "assess",
+        "rewrite_retry",
+        "retrieve_retry_1",
+        "rerank_retry_1",
+        "assess_retry_1",
+        "generate",
+        "finalize"
+      ],
+      "nodes": [
+        {
+          "id": "rewrite_query",
+          "label": "Rewrite conversational query",
+          "status": "skipped",
+          "detail": "No conversation history",
+          "transition": "classify_query"
+        },
+        {
+          "id": "classify_query",
+          "label": "Classify & route query",
+          "status": "ok",
+          "detail": "comparative · complexity high",
+          "transition": "decompose_query"
+        },
+        {
+          "id": "decompose_query",
+          "label": "Decompose into subqueries",
+          "status": "ok",
+          "detail": "2 subqueries · standard shipping | express shipping",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve",
+          "label": "Retrieve candidates",
+          "status": "ok",
+          "detail": "2 candidates from 20 chunks · dense",
+          "transition": "assess"
+        },
+        {
+          "id": "rerank",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess"
+        },
+        {
+          "id": "assess",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 0% over 2 passages · insufficient",
+          "transition": "rewrite_retry"
+        },
+        {
+          "id": "rewrite_retry",
+          "label": "Rewrite query for retry",
+          "status": "ok",
+          "detail": "Insufficient evidence — broadening the query and switching to hybrid retrieval",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve_retry_1",
+          "label": "Retrieve candidates (retry 1)",
+          "status": "ok",
+          "detail": "2 candidates from 20 chunks · hybrid",
+          "transition": "assess_retry_1"
+        },
+        {
+          "id": "rerank_retry_1",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess_retry_1"
+        },
+        {
+          "id": "assess_retry_1",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 67% over 2 passages · sufficient",
+          "transition": "generate"
+        },
+        {
+          "id": "generate",
+          "label": "Generate grounded answer",
+          "status": "ok",
+          "detail": "2 citations · confidence 0.5",
+          "transition": "finalize"
+        },
+        {
+          "id": "finalize",
+          "label": "Finalize",
+          "status": "ok",
+          "detail": "Outcome: answered",
+          "transition": null
+        }
+      ],
+      "transitions": [
+        "rewrite_query -> classify_query",
+        "classify_query -> decompose_query",
+        "decompose_query -> retrieve",
+        "retrieve -> assess",
+        "rerank -> assess",
+        "assess -> rewrite_retry",
+        "rewrite_retry -> retrieve",
+        "retrieve_retry_1 -> assess_retry_1",
+        "rerank_retry_1 -> assess_retry_1",
+        "assess_retry_1 -> generate",
+        "generate -> finalize",
+        "finalize -> null"
+      ],
+      "retry_count": 1,
+      "attempts": [
+        {
+          "attempt": 0,
+          "mode": "dense",
+          "top_k": 4,
+          "queries": [
+            "standard shipping",
+            "express shipping"
+          ]
+        },
+        {
+          "attempt": 1,
+          "mode": "hybrid",
+          "top_k": 8,
+          "queries": [
+            "standard shipping",
+            "express shipping"
+          ]
+        }
+      ],
+      "assessment": {
+        "top_score": 0.9,
+        "coverage": 0.667,
+        "sufficient": true,
+        "evidence_count": 2
+      },
+      "evidence_keys": [
+        "ship",
+        "off1"
+      ],
+      "outcome": "answered"
+    },
+    {
+      "id": "vs-warranty-refund",
+      "query": "Compare furniture warranty vs refund policy",
+      "classification": {
+        "intent": "comparative",
+        "complexity": "high",
+        "route": "decompose",
+        "tokens": 6,
+        "signals": [
+          "comparison cue"
+        ]
+      },
+      "follow_up_rewrite": null,
+      "final_query": "Compare furniture warranty vs refund policy",
+      "rewritten": false,
+      "subqueries": [
+        "furniture warranty",
+        "refund policy"
+      ],
+      "node_sequence": [
+        "rewrite_query",
+        "classify_query",
+        "decompose_query",
+        "retrieve",
+        "rerank",
+        "assess",
+        "generate",
+        "finalize"
+      ],
+      "nodes": [
+        {
+          "id": "rewrite_query",
+          "label": "Rewrite conversational query",
+          "status": "skipped",
+          "detail": "No conversation history",
+          "transition": "classify_query"
+        },
+        {
+          "id": "classify_query",
+          "label": "Classify & route query",
+          "status": "ok",
+          "detail": "comparative · complexity high",
+          "transition": "decompose_query"
+        },
+        {
+          "id": "decompose_query",
+          "label": "Decompose into subqueries",
+          "status": "ok",
+          "detail": "2 subqueries · furniture warranty | refund policy",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve",
+          "label": "Retrieve candidates",
+          "status": "ok",
+          "detail": "3 candidates from 20 chunks · dense",
+          "transition": "rerank"
+        },
+        {
+          "id": "rerank",
+          "label": "Cross-encoder rerank",
+          "status": "ok",
+          "detail": "3 query–chunk pairs scored · 0 positions changed",
+          "transition": "assess"
+        },
+        {
+          "id": "assess",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 67% over 3 passages · sufficient",
+          "transition": "generate"
+        },
+        {
+          "id": "generate",
+          "label": "Generate grounded answer",
+          "status": "ok",
+          "detail": "3 citations · confidence 0.5",
+          "transition": "finalize"
+        },
+        {
+          "id": "finalize",
+          "label": "Finalize",
+          "status": "ok",
+          "detail": "Outcome: answered",
+          "transition": null
+        }
+      ],
+      "transitions": [
+        "rewrite_query -> classify_query",
+        "classify_query -> decompose_query",
+        "decompose_query -> retrieve",
+        "retrieve -> rerank",
+        "rerank -> assess",
+        "assess -> generate",
+        "generate -> finalize",
+        "finalize -> null"
+      ],
+      "retry_count": 0,
+      "attempts": [
+        {
+          "attempt": 0,
+          "mode": "dense",
+          "top_k": 4,
+          "queries": [
+            "furniture warranty",
+            "refund policy"
+          ]
+        }
+      ],
+      "assessment": {
+        "top_score": 0.503,
+        "coverage": 0.667,
+        "sufficient": true,
+        "evidence_count": 3
+      },
+      "evidence_keys": [
+        "warranty",
+        "refund",
+        "off1"
+      ],
+      "outcome": "answered"
+    },
+    {
+      "id": "followup-and",
+      "query": "and for annual billing?",
+      "classification": {
+        "intent": "factual",
+        "complexity": "low",
+        "route": "single",
+        "tokens": 5,
+        "signals": []
+      },
+      "follow_up_rewrite": "How much is the Premium plan — and for annual billing?",
+      "final_query": "How much is the Premium plan — and for annual billing?",
+      "rewritten": true,
+      "subqueries": [],
+      "node_sequence": [
+        "rewrite_query",
+        "classify_query",
+        "decompose_query",
+        "retrieve",
+        "rerank",
+        "assess",
+        "generate",
+        "finalize"
+      ],
+      "nodes": [
+        {
+          "id": "rewrite_query",
+          "label": "Rewrite conversational query",
+          "status": "ok",
+          "detail": "“and for annual billing?” → “How much is the Premium plan — and for annual billing?”",
+          "transition": "classify_query"
+        },
+        {
+          "id": "classify_query",
+          "label": "Classify & route query",
+          "status": "ok",
+          "detail": "factual · complexity low",
+          "transition": "retrieve"
+        },
+        {
+          "id": "decompose_query",
+          "label": "Decompose into subqueries",
+          "status": "skipped",
+          "detail": "Not required for this query shape",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve",
+          "label": "Retrieve candidates",
+          "status": "ok",
+          "detail": "2 candidates from 10 chunks · dense",
+          "transition": "assess"
+        },
+        {
+          "id": "rerank",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess"
+        },
+        {
+          "id": "assess",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 80% over 2 passages · sufficient",
+          "transition": "generate"
+        },
+        {
+          "id": "generate",
+          "label": "Generate grounded answer",
+          "status": "ok",
+          "detail": "2 citations · confidence 0.5",
+          "transition": "finalize"
+        },
+        {
+          "id": "finalize",
+          "label": "Finalize",
+          "status": "ok",
+          "detail": "Outcome: answered",
+          "transition": null
+        }
+      ],
+      "transitions": [
+        "rewrite_query -> classify_query",
+        "classify_query -> retrieve",
+        "decompose_query -> retrieve",
+        "retrieve -> assess",
+        "rerank -> assess",
+        "assess -> generate",
+        "generate -> finalize",
+        "finalize -> null"
+      ],
+      "retry_count": 0,
+      "attempts": [
+        {
+          "attempt": 0,
+          "mode": "dense",
+          "top_k": 4,
+          "queries": [
+            "How much is the Premium plan — and for annual billing?"
+          ]
+        }
+      ],
+      "assessment": {
+        "top_score": 0.9,
+        "coverage": 0.8,
+        "sufficient": true,
+        "evidence_count": 2
+      },
+      "evidence_keys": [
+        "annual",
+        "off1"
+      ],
+      "outcome": "answered"
+    },
+    {
+      "id": "followup-short",
+      "query": "express shipping?",
+      "classification": {
+        "intent": "factual",
+        "complexity": "low",
+        "route": "single",
+        "tokens": 6,
+        "signals": []
+      },
+      "follow_up_rewrite": "How long does delivery take — express shipping?",
+      "final_query": "long doe delivery take express shipp",
+      "rewritten": true,
+      "subqueries": [],
+      "node_sequence": [
+        "rewrite_query",
+        "classify_query",
+        "decompose_query",
+        "retrieve",
+        "rerank",
+        "assess",
+        "rewrite_retry",
+        "retrieve_retry_1",
+        "rerank_retry_1",
+        "assess_retry_1",
+        "generate",
+        "finalize"
+      ],
+      "nodes": [
+        {
+          "id": "rewrite_query",
+          "label": "Rewrite conversational query",
+          "status": "ok",
+          "detail": "“express shipping?” → “How long does delivery take — express shipping?”",
+          "transition": "classify_query"
+        },
+        {
+          "id": "classify_query",
+          "label": "Classify & route query",
+          "status": "ok",
+          "detail": "factual · complexity low",
+          "transition": "retrieve"
+        },
+        {
+          "id": "decompose_query",
+          "label": "Decompose into subqueries",
+          "status": "skipped",
+          "detail": "Not required for this query shape",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve",
+          "label": "Retrieve candidates",
+          "status": "ok",
+          "detail": "2 candidates from 10 chunks · dense",
+          "transition": "assess"
+        },
+        {
+          "id": "rerank",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess"
+        },
+        {
+          "id": "assess",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 0% over 2 passages · insufficient",
+          "transition": "rewrite_retry"
+        },
+        {
+          "id": "rewrite_retry",
+          "label": "Rewrite query for retry",
+          "status": "ok",
+          "detail": "Insufficient evidence — broadening the query and switching to hybrid retrieval",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve_retry_1",
+          "label": "Retrieve candidates (retry 1)",
+          "status": "ok",
+          "detail": "2 candidates from 10 chunks · hybrid",
+          "transition": "assess_retry_1"
+        },
+        {
+          "id": "rerank_retry_1",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess_retry_1"
+        },
+        {
+          "id": "assess_retry_1",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 67% over 2 passages · sufficient",
+          "transition": "generate"
+        },
+        {
+          "id": "generate",
+          "label": "Generate grounded answer",
+          "status": "ok",
+          "detail": "2 citations · confidence 0.5",
+          "transition": "finalize"
+        },
+        {
+          "id": "finalize",
+          "label": "Finalize",
+          "status": "ok",
+          "detail": "Outcome: answered",
+          "transition": null
+        }
+      ],
+      "transitions": [
+        "rewrite_query -> classify_query",
+        "classify_query -> retrieve",
+        "decompose_query -> retrieve",
+        "retrieve -> assess",
+        "rerank -> assess",
+        "assess -> rewrite_retry",
+        "rewrite_retry -> retrieve",
+        "retrieve_retry_1 -> assess_retry_1",
+        "rerank_retry_1 -> assess_retry_1",
+        "assess_retry_1 -> generate",
+        "generate -> finalize",
+        "finalize -> null"
+      ],
+      "retry_count": 1,
+      "attempts": [
+        {
+          "attempt": 0,
+          "mode": "dense",
+          "top_k": 4,
+          "queries": [
+            "How long does delivery take — express shipping?"
+          ]
+        },
+        {
+          "attempt": 1,
+          "mode": "hybrid",
+          "top_k": 8,
+          "queries": [
+            "long doe delivery take express shipp"
+          ]
+        }
+      ],
+      "assessment": {
+        "top_score": 0.9,
+        "coverage": 0.667,
+        "sufficient": true,
+        "evidence_count": 2
+      },
+      "evidence_keys": [
+        "ship",
+        "off1"
+      ],
+      "outcome": "answered"
+    },
+    {
+      "id": "followup-what-about",
+      "query": "what about the warranty?",
+      "classification": {
+        "intent": "factual",
+        "complexity": "low",
+        "route": "single",
+        "tokens": 6,
+        "signals": []
+      },
+      "follow_up_rewrite": "Tell me about the refund policy for furniture — what about the warranty?",
+      "final_query": "Tell me about the refund policy for furniture — what about the warranty?",
+      "rewritten": true,
+      "subqueries": [],
+      "node_sequence": [
+        "rewrite_query",
+        "classify_query",
+        "decompose_query",
+        "retrieve",
+        "rerank",
+        "assess",
+        "generate",
+        "finalize"
+      ],
+      "nodes": [
+        {
+          "id": "rewrite_query",
+          "label": "Rewrite conversational query",
+          "status": "ok",
+          "detail": "“what about the warranty?” → “Tell me about the refund policy for furniture — what about …”",
+          "transition": "classify_query"
+        },
+        {
+          "id": "classify_query",
+          "label": "Classify & route query",
+          "status": "ok",
+          "detail": "factual · complexity low",
+          "transition": "retrieve"
+        },
+        {
+          "id": "decompose_query",
+          "label": "Decompose into subqueries",
+          "status": "skipped",
+          "detail": "Not required for this query shape",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve",
+          "label": "Retrieve candidates",
+          "status": "ok",
+          "detail": "2 candidates from 10 chunks · dense",
+          "transition": "assess"
+        },
+        {
+          "id": "rerank",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess"
+        },
+        {
+          "id": "assess",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 33% over 2 passages · sufficient",
+          "transition": "generate"
+        },
+        {
+          "id": "generate",
+          "label": "Generate grounded answer",
+          "status": "ok",
+          "detail": "2 citations · confidence 0.5",
+          "transition": "finalize"
+        },
+        {
+          "id": "finalize",
+          "label": "Finalize",
+          "status": "ok",
+          "detail": "Outcome: answered",
+          "transition": null
+        }
+      ],
+      "transitions": [
+        "rewrite_query -> classify_query",
+        "classify_query -> retrieve",
+        "decompose_query -> retrieve",
+        "retrieve -> assess",
+        "rerank -> assess",
+        "assess -> generate",
+        "generate -> finalize",
+        "finalize -> null"
+      ],
+      "retry_count": 0,
+      "attempts": [
+        {
+          "attempt": 0,
+          "mode": "dense",
+          "top_k": 4,
+          "queries": [
+            "Tell me about the refund policy for furniture — what about the warranty?"
+          ]
+        }
+      ],
+      "assessment": {
+        "top_score": 0.9,
+        "coverage": 0.333,
+        "sufficient": true,
+        "evidence_count": 2
+      },
+      "evidence_keys": [
+        "warranty",
+        "off1"
+      ],
+      "outcome": "answered"
+    },
+    {
+      "id": "smalltalk",
+      "query": "hello there",
+      "classification": {
+        "intent": "conversational",
+        "complexity": "none",
+        "route": "direct",
+        "tokens": 1,
+        "signals": [
+          "small talk"
+        ]
+      },
+      "follow_up_rewrite": null,
+      "final_query": "hello there",
+      "rewritten": false,
+      "subqueries": [],
+      "node_sequence": [
+        "rewrite_query",
+        "classify_query",
+        "decompose_query",
+        "retrieve",
+        "generate",
+        "finalize"
+      ],
+      "nodes": [
+        {
+          "id": "rewrite_query",
+          "label": "Rewrite conversational query",
+          "status": "skipped",
+          "detail": "No conversation history",
+          "transition": "classify_query"
+        },
+        {
+          "id": "classify_query",
+          "label": "Classify & route query",
+          "status": "ok",
+          "detail": "conversational · complexity none",
+          "transition": "generate"
+        },
+        {
+          "id": "decompose_query",
+          "label": "Decompose into subqueries",
+          "status": "skipped",
+          "detail": "Not required for this query shape",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve",
+          "label": "Retrieve candidates",
+          "status": "skipped",
+          "detail": "Conversational query — retrieval skipped by the router",
+          "transition": "generate"
+        },
+        {
+          "id": "generate",
+          "label": "Generate grounded answer",
+          "status": "ok",
+          "detail": "0 citations · confidence 0.5",
+          "transition": "finalize"
+        },
+        {
+          "id": "finalize",
+          "label": "Finalize",
+          "status": "ok",
+          "detail": "Outcome: conversational",
+          "transition": null
+        }
+      ],
+      "transitions": [
+        "rewrite_query -> classify_query",
+        "classify_query -> generate",
+        "decompose_query -> retrieve",
+        "retrieve -> generate",
+        "generate -> finalize",
+        "finalize -> null"
+      ],
+      "retry_count": 0,
+      "attempts": [],
+      "assessment": null,
+      "evidence_keys": [],
+      "outcome": "conversational"
+    },
+    {
+      "id": "transforms-off",
+      "query": "Basic plan vs Premium plan",
+      "classification": {
+        "intent": "comparative",
+        "complexity": "high",
+        "route": "decompose",
+        "tokens": 5,
+        "signals": [
+          "comparison cue"
+        ]
+      },
+      "follow_up_rewrite": null,
+      "final_query": "Basic plan vs Premium plan",
+      "rewritten": false,
+      "subqueries": [],
+      "node_sequence": [
+        "rewrite_query",
+        "classify_query",
+        "decompose_query",
+        "retrieve",
+        "rerank",
+        "assess",
+        "generate",
+        "finalize"
+      ],
+      "nodes": [
+        {
+          "id": "rewrite_query",
+          "label": "Rewrite conversational query",
+          "status": "skipped",
+          "detail": "No conversation history",
+          "transition": "classify_query"
+        },
+        {
+          "id": "classify_query",
+          "label": "Classify & route query",
+          "status": "ok",
+          "detail": "comparative · complexity high",
+          "transition": "decompose_query"
+        },
+        {
+          "id": "decompose_query",
+          "label": "Decompose into subqueries",
+          "status": "skipped",
+          "detail": "Not required for this query shape",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve",
+          "label": "Retrieve candidates",
+          "status": "ok",
+          "detail": "3 candidates from 10 chunks · dense",
+          "transition": "assess"
+        },
+        {
+          "id": "rerank",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess"
+        },
+        {
+          "id": "assess",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 80% over 3 passages · sufficient",
+          "transition": "generate"
+        },
+        {
+          "id": "generate",
+          "label": "Generate grounded answer",
+          "status": "ok",
+          "detail": "3 citations · confidence 0.5",
+          "transition": "finalize"
+        },
+        {
+          "id": "finalize",
+          "label": "Finalize",
+          "status": "ok",
+          "detail": "Outcome: answered",
+          "transition": null
+        }
+      ],
+      "transitions": [
+        "rewrite_query -> classify_query",
+        "classify_query -> decompose_query",
+        "decompose_query -> retrieve",
+        "retrieve -> assess",
+        "rerank -> assess",
+        "assess -> generate",
+        "generate -> finalize",
+        "finalize -> null"
+      ],
+      "retry_count": 0,
+      "attempts": [
+        {
+          "attempt": 0,
+          "mode": "dense",
+          "top_k": 4,
+          "queries": [
+            "Basic plan vs Premium plan"
+          ]
+        }
+      ],
+      "assessment": {
+        "top_score": 0.9,
+        "coverage": 0.8,
+        "sufficient": true,
+        "evidence_count": 3
+      },
+      "evidence_keys": [
+        "basic",
+        "premium",
+        "off1"
+      ],
+      "outcome": "answered"
+    },
+    {
+      "id": "max-retries-0",
+      "query": "What is the gym membership stipend?",
+      "classification": {
+        "intent": "definition",
+        "complexity": "low",
+        "route": "single",
+        "tokens": 3,
+        "signals": []
+      },
+      "follow_up_rewrite": null,
+      "final_query": "What is the gym membership stipend?",
+      "rewritten": false,
+      "subqueries": [],
+      "node_sequence": [
+        "rewrite_query",
+        "classify_query",
+        "decompose_query",
+        "retrieve",
+        "rerank",
+        "assess",
+        "generate",
+        "finalize"
+      ],
+      "nodes": [
+        {
+          "id": "rewrite_query",
+          "label": "Rewrite conversational query",
+          "status": "skipped",
+          "detail": "No conversation history",
+          "transition": "classify_query"
+        },
+        {
+          "id": "classify_query",
+          "label": "Classify & route query",
+          "status": "ok",
+          "detail": "definition · complexity low",
+          "transition": "retrieve"
+        },
+        {
+          "id": "decompose_query",
+          "label": "Decompose into subqueries",
+          "status": "skipped",
+          "detail": "Not required for this query shape",
+          "transition": "retrieve"
+        },
+        {
+          "id": "retrieve",
+          "label": "Retrieve candidates",
+          "status": "ok",
+          "detail": "2 candidates from 10 chunks · dense",
+          "transition": "assess"
+        },
+        {
+          "id": "rerank",
+          "label": "Cross-encoder rerank",
+          "status": "skipped",
+          "detail": "Reranking disabled for this configuration",
+          "transition": "assess"
+        },
+        {
+          "id": "assess",
+          "label": "Assess evidence sufficiency",
+          "status": "ok",
+          "detail": "coverage 0% over 2 passages · insufficient",
+          "transition": "generate"
+        },
+        {
+          "id": "generate",
+          "label": "Generate grounded answer",
+          "status": "ok",
+          "detail": "2 citations · confidence 0.5",
+          "transition": "finalize"
+        },
+        {
+          "id": "finalize",
+          "label": "Finalize",
+          "status": "ok",
+          "detail": "Outcome: low_confidence",
+          "transition": null
+        }
+      ],
+      "transitions": [
+        "rewrite_query -> classify_query",
+        "classify_query -> retrieve",
+        "decompose_query -> retrieve",
+        "retrieve -> assess",
+        "rerank -> assess",
+        "assess -> generate",
+        "generate -> finalize",
+        "finalize -> null"
+      ],
+      "retry_count": 0,
+      "attempts": [
+        {
+          "attempt": 0,
+          "mode": "dense",
+          "top_k": 4,
+          "queries": [
+            "What is the gym membership stipend?"
+          ]
+        }
+      ],
+      "assessment": {
+        "top_score": 0.31,
+        "coverage": 0,
+        "sufficient": false,
+        "evidence_count": 2
+      },
+      "evidence_keys": [
+        "off1",
+        "off2"
+      ],
+      "outcome": "low_confidence"
+    },
+    {
+      "id": "max-retries-unset",
+      "query": "What is the refund policy?",
+      "classification": {
+        "intent": "definition",
+        "complexity": "low",
+        "route": "single",
+        "tokens": 2,
+        "signals": []
+      },
+      "follow_up_rewrite": null,
+      "final_query": "What is the refund policy?",
+      "rewritten": false,
+      "subqueries": [],
+      "node_sequence": [
+        "rewrite_query",
+        "classify_query",
+        "decompose_query",
+        "generate",
+        "finalize"
+      ],
+      "nodes": [
+        {
+          "id": "rewrite_query",
+          "label": "Rewrite conversational query",
+          "status": "skipped",
+          "detail": "No conversation history",
+          "transition": "classify_query"
+        },
+        {
+          "id": "classify_query",
+          "label": "Classify & route query",
+          "status": "ok",
+          "detail": "definition · complexity low",
+          "transition": "retrieve"
+        },
+        {
+          "id": "decompose_query",
+          "label": "Decompose into subqueries",
+          "status": "skipped",
+          "detail": "Not required for this query shape",
+          "transition": "retrieve"
+        },
+        {
+          "id": "generate",
+          "label": "Generate grounded answer",
+          "status": "ok",
+          "detail": "0 citations · confidence 0.5",
+          "transition": "finalize"
+        },
+        {
+          "id": "finalize",
+          "label": "Finalize",
+          "status": "ok",
+          "detail": "Outcome: no_evidence",
+          "transition": null
+        }
+      ],
+      "transitions": [
+        "rewrite_query -> classify_query",
+        "classify_query -> retrieve",
+        "decompose_query -> retrieve",
+        "generate -> finalize",
+        "finalize -> null"
+      ],
+      "retry_count": 0,
+      "attempts": [],
+      "assessment": null,
+      "evidence_keys": [],
+      "outcome": "no_evidence"
+    }
+  ]
+}

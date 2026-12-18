@@ -1,0 +1,1293 @@
+{
+  "fixture": "computeMetrics",
+  "source": "reference-js/metrics.server.js",
+  "ranking_method": "fixture-local dense cosine (embedText + cosine), model semantic-minilm, top 6; NOT the app's retrieve()/orchestrate() pipeline",
+  "notes": [
+    "synthetic_cases exercise computeMetrics edge cases directly (including its rounding to 4 decimals).",
+    "question_cases feed computeMetrics with a ranking produced by this fixture script, labelled the way api/evaluation.js labels (document-name substring match).",
+    "Because labels are document-level, several top-K chunks of one document can all count as relevant; recall is capped at 1 inside computeMetrics.",
+    "'score' is the raw cosine double, un-rounded; a port should compare it with a small tolerance (e.g. 1e-9), not string equality."
+  ],
+  "synthetic_cases": [
+    {
+      "id": "perfect",
+      "input": {
+        "relevance": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "total_relevant": 3,
+        "k": 6
+      },
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1,
+        "map": 1,
+        "mrr": 1,
+        "ndcg_at_k": 1
+      }
+    },
+    {
+      "id": "none-relevant",
+      "input": {
+        "relevance": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "total_relevant": 2,
+        "k": 6
+      },
+      "metrics": {
+        "precision_at_k": 0,
+        "recall_at_k": 0,
+        "map": 0,
+        "mrr": 0,
+        "ndcg_at_k": 0
+      }
+    },
+    {
+      "id": "first-hit-third",
+      "input": {
+        "relevance": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "total_relevant": 1,
+        "k": 6
+      },
+      "metrics": {
+        "precision_at_k": 0.1667,
+        "recall_at_k": 1,
+        "map": 0.3333,
+        "mrr": 0.3333,
+        "ndcg_at_k": 0.5
+      }
+    },
+    {
+      "id": "mixed",
+      "input": {
+        "relevance": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "total_relevant": 4,
+        "k": 6
+      },
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 0.75,
+        "map": 0.5667,
+        "mrr": 1,
+        "ndcg_at_k": 0.7366
+      }
+    },
+    {
+      "id": "k-larger-than-list",
+      "input": {
+        "relevance": [
+          true,
+          false
+        ],
+        "total_relevant": 1,
+        "k": 10
+      },
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1,
+        "map": 1,
+        "mrr": 1,
+        "ndcg_at_k": 1
+      }
+    },
+    {
+      "id": "k-equals-1-hit",
+      "input": {
+        "relevance": [
+          true,
+          true,
+          true
+        ],
+        "total_relevant": 1,
+        "k": 1
+      },
+      "metrics": {
+        "precision_at_k": 1,
+        "recall_at_k": 1,
+        "map": 1,
+        "mrr": 1,
+        "ndcg_at_k": 1
+      }
+    },
+    {
+      "id": "k-equals-1-miss",
+      "input": {
+        "relevance": [
+          false,
+          true,
+          true
+        ],
+        "total_relevant": 2,
+        "k": 1
+      },
+      "metrics": {
+        "precision_at_k": 0,
+        "recall_at_k": 0,
+        "map": 0.5833,
+        "mrr": 0.5,
+        "ndcg_at_k": 0
+      }
+    },
+    {
+      "id": "total-relevant-zero",
+      "input": {
+        "relevance": [
+          true,
+          false,
+          true
+        ],
+        "total_relevant": 0,
+        "k": 6
+      },
+      "metrics": {
+        "precision_at_k": 0.6667,
+        "recall_at_k": 0,
+        "map": 0,
+        "mrr": 1,
+        "ndcg_at_k": 0
+      }
+    },
+    {
+      "id": "empty-relevance",
+      "input": {
+        "relevance": [],
+        "total_relevant": 2,
+        "k": 6
+      },
+      "metrics": {
+        "precision_at_k": 0,
+        "recall_at_k": 0,
+        "map": 0,
+        "mrr": 0,
+        "ndcg_at_k": 0
+      }
+    },
+    {
+      "id": "more-hits-than-labels",
+      "input": {
+        "relevance": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "total_relevant": 1,
+        "k": 6
+      },
+      "metrics": {
+        "precision_at_k": 1,
+        "recall_at_k": 1,
+        "map": 1,
+        "mrr": 1,
+        "ndcg_at_k": 3.3047
+      }
+    },
+    {
+      "id": "truthy-non-boolean",
+      "input": {
+        "relevance": [
+          1,
+          0,
+          "yes",
+          null,
+          null,
+          2
+        ],
+        "total_relevant": 3,
+        "k": 6
+      },
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1,
+        "map": 0.7222,
+        "mrr": 1,
+        "ndcg_at_k": 0.8711
+      }
+    }
+  ],
+  "question_cases": [
+    {
+      "id": "q01",
+      "question": "What is retrieval-augmented generation and why is it used?",
+      "relevant_documents": [
+        "rag-basics"
+      ],
+      "k": 6,
+      "retrieved": [
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 0,
+          "score": 0.43410520526965646,
+          "relevant": true
+        },
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 4,
+          "score": 0.328705574681969,
+          "relevant": false
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 2,
+          "score": 0.3183163330363181,
+          "relevant": false
+        },
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 0,
+          "score": 0.3023005237921729,
+          "relevant": false
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 1,
+          "score": 0.2601622478611877,
+          "relevant": false
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 3,
+          "score": 0.252413089613448,
+          "relevant": false
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.1667,
+        "recall_at_k": 1,
+        "map": 1,
+        "mrr": 1,
+        "ndcg_at_k": 1
+      }
+    },
+    {
+      "id": "q02",
+      "question": "Why do we split documents into chunks before embedding them?",
+      "relevant_documents": [
+        "rag-basics"
+      ],
+      "k": 6,
+      "retrieved": [
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 2,
+          "score": 0.49277257425732407,
+          "relevant": true
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 1,
+          "score": 0.4751567977377994,
+          "relevant": true
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 3,
+          "score": 0.4288511587190656,
+          "relevant": true
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 4,
+          "score": 0.3051934495643695,
+          "relevant": true
+        },
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 4,
+          "score": 0.24602078788918877,
+          "relevant": false
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 6,
+          "score": 0.2042508400421432,
+          "relevant": true
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.8333,
+        "recall_at_k": 1,
+        "map": 1,
+        "mrr": 1,
+        "ndcg_at_k": 2.9178
+      }
+    },
+    {
+      "id": "q03",
+      "question": "What is chunk overlap and what values are typical?",
+      "relevant_documents": [
+        "rag-basics"
+      ],
+      "k": 6,
+      "retrieved": [
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 3,
+          "score": 0.4675044121233031,
+          "relevant": true
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 2,
+          "score": 0.2914531096251244,
+          "relevant": true
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 4,
+          "score": 0.23726677741940602,
+          "relevant": true
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 1,
+          "score": 0.22611109363270682,
+          "relevant": true
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 1,
+          "score": 0.211604080765549,
+          "relevant": false
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 2,
+          "score": 0.15583469503867364,
+          "relevant": false
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.6667,
+        "recall_at_k": 1,
+        "map": 1,
+        "mrr": 1,
+        "ndcg_at_k": 2.5616
+      }
+    },
+    {
+      "id": "q04",
+      "question": "How does a reranker improve the ordering of retrieved passages?",
+      "relevant_documents": [
+        "rag-basics"
+      ],
+      "k": 6,
+      "retrieved": [
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 0,
+          "score": 0.3405931310418768,
+          "relevant": true
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 6,
+          "score": 0.286348682453015,
+          "relevant": true
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 2,
+          "score": 0.27487763671055226,
+          "relevant": false
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 5,
+          "score": 0.2520864080333775,
+          "relevant": true
+        },
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 4,
+          "score": 0.21223706043724538,
+          "relevant": false
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 3,
+          "score": 0.21113687819253704,
+          "relevant": false
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1,
+        "map": 1,
+        "mrr": 1,
+        "ndcg_at_k": 2.0616
+      }
+    },
+    {
+      "id": "q05",
+      "question": "How are follow-up questions rewritten before retrieval?",
+      "relevant_documents": [
+        "rag-basics"
+      ],
+      "k": 6,
+      "retrieved": [
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 5,
+          "score": 0.5190628237731678,
+          "relevant": true
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 3,
+          "score": 0.41876121813422595,
+          "relevant": false
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 6,
+          "score": 0.3951207465774556,
+          "relevant": true
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 0,
+          "score": 0.3893873190883274,
+          "relevant": false
+        },
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 1,
+          "score": 0.3766276242344237,
+          "relevant": false
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 4,
+          "score": 0.37077388661161886,
+          "relevant": false
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333,
+        "recall_at_k": 1,
+        "map": 1,
+        "mrr": 1,
+        "ndcg_at_k": 1.5
+      }
+    },
+    {
+      "id": "q06",
+      "question": "How does cosine similarity compare a query vector with chunk vectors?",
+      "relevant_documents": [
+        "vector-search"
+      ],
+      "k": 6,
+      "retrieved": [
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 1,
+          "score": 0.5155914641341254,
+          "relevant": true
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 2,
+          "score": 0.4259625439581962,
+          "relevant": false
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 0,
+          "score": 0.40207901489600734,
+          "relevant": true
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 2,
+          "score": 0.3606679748793166,
+          "relevant": true
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 1,
+          "score": 0.3596729517311918,
+          "relevant": false
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 6,
+          "score": 0.32356366185502733,
+          "relevant": false
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1,
+        "map": 1,
+        "mrr": 1,
+        "ndcg_at_k": 1.9307
+      }
+    },
+    {
+      "id": "q07",
+      "question": "How does BM25 score a passage and what do k1 and b control?",
+      "relevant_documents": [
+        "vector-search"
+      ],
+      "k": 6,
+      "retrieved": [
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 6,
+          "score": 0.30913745209446836,
+          "relevant": false
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 2,
+          "score": 0.2813730713877151,
+          "relevant": false
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 2,
+          "score": 0.2805209947572994,
+          "relevant": true
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 1,
+          "score": 0.2752820377552271,
+          "relevant": false
+        },
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 3,
+          "score": 0.2551843498672026,
+          "relevant": false
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 4,
+          "score": 0.23098350582221333,
+          "relevant": true
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333,
+        "recall_at_k": 1,
+        "map": 0.6667,
+        "mrr": 0.3333,
+        "ndcg_at_k": 0.8562
+      }
+    },
+    {
+      "id": "q08",
+      "question": "What is the difference between dense retrieval and keyword retrieval?",
+      "relevant_documents": [
+        "vector-search"
+      ],
+      "k": 6,
+      "retrieved": [
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 3,
+          "score": 0.5612194628142827,
+          "relevant": true
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 2,
+          "score": 0.4542518031160346,
+          "relevant": true
+        },
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 4,
+          "score": 0.437376654741793,
+          "relevant": false
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 1,
+          "score": 0.4352304954953485,
+          "relevant": true
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 5,
+          "score": 0.3802478712173124,
+          "relevant": false
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 0,
+          "score": 0.3683845370230048,
+          "relevant": true
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.6667,
+        "recall_at_k": 1,
+        "map": 1,
+        "mrr": 1,
+        "ndcg_at_k": 2.4178
+      }
+    },
+    {
+      "id": "q09",
+      "question": "How does Reciprocal Rank Fusion combine two rankings?",
+      "relevant_documents": [
+        "vector-search"
+      ],
+      "k": 6,
+      "retrieved": [
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 5,
+          "score": 0.4691080212160897,
+          "relevant": true
+        },
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 3,
+          "score": 0.3927556079621004,
+          "relevant": false
+        },
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 2,
+          "score": 0.37125651067856585,
+          "relevant": false
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 6,
+          "score": 0.29302550315413656,
+          "relevant": false
+        },
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 4,
+          "score": 0.27802218337462153,
+          "relevant": false
+        },
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 1,
+          "score": 0.22623026152193848,
+          "relevant": false
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.1667,
+        "recall_at_k": 1,
+        "map": 1,
+        "mrr": 1,
+        "ndcg_at_k": 1
+      }
+    },
+    {
+      "id": "q10",
+      "question": "Why is a hashed embedding unable to relate cost and price?",
+      "relevant_documents": [
+        "vector-search"
+      ],
+      "k": 6,
+      "retrieved": [
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 0,
+          "score": 0.30607604830675633,
+          "relevant": true
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 1,
+          "score": 0.22716087404117016,
+          "relevant": true
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 5,
+          "score": 0.2159075213509575,
+          "relevant": false
+        },
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 0,
+          "score": 0.17786747692784313,
+          "relevant": false
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 1,
+          "score": 0.1654368206736639,
+          "relevant": false
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 0,
+          "score": 0.15231778325553988,
+          "relevant": false
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.3333,
+        "recall_at_k": 1,
+        "map": 1,
+        "mrr": 1,
+        "ndcg_at_k": 1.6309
+      }
+    },
+    {
+      "id": "q11",
+      "question": "What does precision at K measure?",
+      "relevant_documents": [
+        "evaluation-guide"
+      ],
+      "k": 6,
+      "retrieved": [
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 1,
+          "score": 0.30248690294250624,
+          "relevant": true
+        },
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 2,
+          "score": 0.28822387236289637,
+          "relevant": true
+        },
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 0,
+          "score": 0.21216622581364616,
+          "relevant": true
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 3,
+          "score": 0.19909260046625613,
+          "relevant": false
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 1,
+          "score": 0.191363429674119,
+          "relevant": false
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 0,
+          "score": 0.17478870633873417,
+          "relevant": false
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1,
+        "map": 1,
+        "mrr": 1,
+        "ndcg_at_k": 2.1309
+      }
+    },
+    {
+      "id": "q12",
+      "question": "How is recall at K calculated when a question has two relevant documents?",
+      "relevant_documents": [
+        "evaluation-guide"
+      ],
+      "k": 6,
+      "retrieved": [
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 1,
+          "score": 0.44399264416108164,
+          "relevant": true
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 0,
+          "score": 0.4159654070056817,
+          "relevant": false
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 3,
+          "score": 0.4081483573615114,
+          "relevant": false
+        },
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 2,
+          "score": 0.3836251865271099,
+          "relevant": true
+        },
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 4,
+          "score": 0.3673279025602736,
+          "relevant": true
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 4,
+          "score": 0.3192201132486194,
+          "relevant": false
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1,
+        "map": 1,
+        "mrr": 1,
+        "ndcg_at_k": 1.8175
+      }
+    },
+    {
+      "id": "q13",
+      "question": "What is Mean Reciprocal Rank and when does it suit a task?",
+      "relevant_documents": [
+        "evaluation-guide"
+      ],
+      "k": 6,
+      "retrieved": [
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 3,
+          "score": 0.514108805003084,
+          "relevant": true
+        },
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 2,
+          "score": 0.3988427932428578,
+          "relevant": true
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 5,
+          "score": 0.32407816882312357,
+          "relevant": false
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 6,
+          "score": 0.3094320278552849,
+          "relevant": false
+        },
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 4,
+          "score": 0.2947299152862535,
+          "relevant": true
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 4,
+          "score": 0.27019005660793066,
+          "relevant": false
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1,
+        "map": 1,
+        "mrr": 1,
+        "ndcg_at_k": 2.0178
+      }
+    },
+    {
+      "id": "q14",
+      "question": "How does nDCG discount results lower in the ranking?",
+      "relevant_documents": [
+        "evaluation-guide"
+      ],
+      "k": 6,
+      "retrieved": [
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 3,
+          "score": 0.45959171821832273,
+          "relevant": true
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 6,
+          "score": 0.3914932180200465,
+          "relevant": false
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 5,
+          "score": 0.3533465103208496,
+          "relevant": false
+        },
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 2,
+          "score": 0.3051810466032752,
+          "relevant": true
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 2,
+          "score": 0.23115725265754872,
+          "relevant": false
+        },
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 4,
+          "score": 0.2241540988372016,
+          "relevant": true
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1,
+        "map": 1,
+        "mrr": 1,
+        "ndcg_at_k": 1.7869
+      }
+    },
+    {
+      "id": "q15",
+      "question": "What should an evaluation dataset contain besides questions?",
+      "relevant_documents": [
+        "evaluation-guide"
+      ],
+      "k": 6,
+      "retrieved": [
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 0,
+          "score": 0.578641702661465,
+          "relevant": true
+        },
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 4,
+          "score": 0.33070575011287867,
+          "relevant": true
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 4,
+          "score": 0.31624562272930384,
+          "relevant": false
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 5,
+          "score": 0.30163706334405826,
+          "relevant": false
+        },
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 1,
+          "score": 0.2811592770541021,
+          "relevant": true
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 3,
+          "score": 0.27934666887790477,
+          "relevant": false
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1,
+        "map": 1,
+        "mrr": 1,
+        "ndcg_at_k": 2.0178
+      }
+    },
+    {
+      "id": "q16",
+      "question": "How do I test whether hybrid retrieval beats dense retrieval?",
+      "relevant_documents": [
+        "vector-search",
+        "evaluation-guide"
+      ],
+      "k": 6,
+      "retrieved": [
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 3,
+          "score": 0.5395808385107154,
+          "relevant": true
+        },
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 4,
+          "score": 0.4726387755711367,
+          "relevant": true
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 4,
+          "score": 0.4676484268141734,
+          "relevant": true
+        },
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 0,
+          "score": 0.41967490537934155,
+          "relevant": true
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 1,
+          "score": 0.40923559042358315,
+          "relevant": true
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 2,
+          "score": 0.4020186647342727,
+          "relevant": true
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 1,
+        "recall_at_k": 1,
+        "map": 1,
+        "mrr": 1,
+        "ndcg_at_k": 2.0262
+      }
+    },
+    {
+      "id": "q17",
+      "question": "How does chunk size affect retrieval precision and recall?",
+      "relevant_documents": [
+        "rag-basics",
+        "evaluation-guide"
+      ],
+      "k": 6,
+      "retrieved": [
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 3,
+          "score": 0.4379597756694475,
+          "relevant": true
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 6,
+          "score": 0.35309098248694676,
+          "relevant": true
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 1,
+          "score": 0.35269398679302205,
+          "relevant": true
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 2,
+          "score": 0.34489357624256844,
+          "relevant": true
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 3,
+          "score": 0.33991119576785744,
+          "relevant": false
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 5,
+          "score": 0.3388165346078758,
+          "relevant": true
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 0.8333,
+        "recall_at_k": 1,
+        "map": 1,
+        "mrr": 1,
+        "ndcg_at_k": 1.789
+      }
+    },
+    {
+      "id": "q18",
+      "question": "How are scores from dense and BM25 retrieval blended and how is the weight tuned?",
+      "relevant_documents": [
+        "vector-search",
+        "evaluation-guide"
+      ],
+      "k": 6,
+      "retrieved": [
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 4,
+          "score": 0.5414862567578714,
+          "relevant": true
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 3,
+          "score": 0.46174591412692634,
+          "relevant": true
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 2,
+          "score": 0.44896284598805636,
+          "relevant": true
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 1,
+          "score": 0.4418677009742129,
+          "relevant": true
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 0,
+          "score": 0.4203624810608669,
+          "relevant": true
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 5,
+          "score": 0.39017795207420086,
+          "relevant": true
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 1,
+        "recall_at_k": 1,
+        "map": 1,
+        "mrr": 1,
+        "ndcg_at_k": 2.0262
+      }
+    },
+    {
+      "id": "q19",
+      "question": "How do metadata filters and page ranges narrow what is retrieved?",
+      "relevant_documents": [
+        "rag-basics",
+        "vector-search"
+      ],
+      "k": 6,
+      "retrieved": [
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 4,
+          "score": 0.4592214025991754,
+          "relevant": true
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 5,
+          "score": 0.4170897247235992,
+          "relevant": true
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 5,
+          "score": 0.3320591113232364,
+          "relevant": true
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 0,
+          "score": 0.2812899852668043,
+          "relevant": true
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 2,
+          "score": 0.26184494216994836,
+          "relevant": true
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 6,
+          "score": 0.2597476797530998,
+          "relevant": true
+        }
+      ],
+      "metrics": {
+        "precision_at_k": 1,
+        "recall_at_k": 1,
+        "map": 1,
+        "mrr": 1,
+        "ndcg_at_k": 2.0262
+      }
+    },
+    {
+      "id": "q20",
+      "question": "What is the capital of France?",
+      "relevant_documents": [],
+      "k": 6,
+      "retrieved": [
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 1,
+          "score": 0.17997158362945337,
+          "relevant": false
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 2,
+          "score": 0.16168715317632756,
+          "relevant": false
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 5,
+          "score": 0.12891847334680898,
+          "relevant": false
+        },
+        {
+          "document_name": "evaluation-guide.docx",
+          "chunk_index": 2,
+          "score": 0.12275897255726452,
+          "relevant": false
+        },
+        {
+          "document_name": "vector-search.md",
+          "chunk_index": 5,
+          "score": 0.11528383310390913,
+          "relevant": false
+        },
+        {
+          "document_name": "rag-basics.txt",
+          "chunk_index": 1,
+          "score": 0.11456184342477467,
+          "relevant": false
+        }
+      ],
+      "metrics": null
+    }
+  ]
+}

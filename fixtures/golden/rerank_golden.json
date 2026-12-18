@@ -1,0 +1,460 @@
+{
+  "fixture": "rerank",
+  "source": "reference-js/retrieval.server.js (rerankCandidates, crossEncoderScore) - imported, not copied",
+  "chunking_config_used_for_chunks": {
+    "chunking_strategy": "recursive",
+    "chunk_size": 800,
+    "chunk_overlap": 120
+  },
+  "params": {
+    "top_k": 10,
+    "questions": 5
+  },
+  "notes": [
+    "Input order = bm25 top-10 from retrieval_golden.json; original_rank = 1-based position in that order.",
+    "rerank_score is the legacy lexical heuristic (token overlap, trigram, proximity, sentence locality, length fit), NOT a neural cross-encoder.",
+    "Ties keep input order (stable sort)."
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "question": "What is retrieval-augmented generation and why is it used?",
+      "input_order": [
+        "doc-1:0",
+        "doc-1:1",
+        "doc-1:2",
+        "doc-1:3",
+        "doc-1:4",
+        "doc-1:5",
+        "doc-1:6",
+        "doc-2:0",
+        "doc-2:1",
+        "doc-2:2"
+      ],
+      "reranked": [
+        {
+          "id": "doc-1:0",
+          "original_rank": 1,
+          "rerank_rank": 1,
+          "rank_delta": 0,
+          "rerank_score": 0.7791
+        },
+        {
+          "id": "doc-1:6",
+          "original_rank": 7,
+          "rerank_rank": 2,
+          "rank_delta": 5,
+          "rerank_score": 0.1453
+        },
+        {
+          "id": "doc-1:5",
+          "original_rank": 6,
+          "rerank_rank": 3,
+          "rank_delta": 3,
+          "rerank_score": 0.1437
+        },
+        {
+          "id": "doc-1:4",
+          "original_rank": 5,
+          "rerank_rank": 4,
+          "rank_delta": 1,
+          "rerank_score": 0.1386
+        },
+        {
+          "id": "doc-2:0",
+          "original_rank": 8,
+          "rerank_rank": 5,
+          "rank_delta": 3,
+          "rerank_score": 0.1328
+        },
+        {
+          "id": "doc-2:1",
+          "original_rank": 9,
+          "rerank_rank": 6,
+          "rank_delta": 3,
+          "rerank_score": 0.1278
+        },
+        {
+          "id": "doc-2:2",
+          "original_rank": 10,
+          "rerank_rank": 7,
+          "rank_delta": 3,
+          "rerank_score": 0.1231
+        },
+        {
+          "id": "doc-1:3",
+          "original_rank": 4,
+          "rerank_rank": 8,
+          "rank_delta": -4,
+          "rerank_score": 0.1096
+        },
+        {
+          "id": "doc-1:2",
+          "original_rank": 3,
+          "rerank_rank": 9,
+          "rank_delta": -6,
+          "rerank_score": 0.0958
+        },
+        {
+          "id": "doc-1:1",
+          "original_rank": 2,
+          "rerank_rank": 10,
+          "rank_delta": -8,
+          "rerank_score": 0.094
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "question": "Why do we split documents into chunks before embedding them?",
+      "input_order": [
+        "doc-1:2",
+        "doc-1:1",
+        "doc-3:4",
+        "doc-1:3",
+        "doc-2:0",
+        "doc-1:4",
+        "doc-2:1",
+        "doc-1:0",
+        "doc-3:1",
+        "doc-3:0"
+      ],
+      "reranked": [
+        {
+          "id": "doc-1:2",
+          "original_rank": 1,
+          "rerank_rank": 1,
+          "rank_delta": 0,
+          "rerank_score": 0.8463
+        },
+        {
+          "id": "doc-3:4",
+          "original_rank": 3,
+          "rerank_rank": 2,
+          "rank_delta": 1,
+          "rerank_score": 0.7407
+        },
+        {
+          "id": "doc-1:1",
+          "original_rank": 2,
+          "rerank_rank": 3,
+          "rank_delta": -1,
+          "rerank_score": 0.7179
+        },
+        {
+          "id": "doc-1:4",
+          "original_rank": 6,
+          "rerank_rank": 4,
+          "rank_delta": 2,
+          "rerank_score": 0.6317
+        },
+        {
+          "id": "doc-1:3",
+          "original_rank": 4,
+          "rerank_rank": 5,
+          "rank_delta": -1,
+          "rerank_score": 0.5848
+        },
+        {
+          "id": "doc-3:0",
+          "original_rank": 10,
+          "rerank_rank": 6,
+          "rank_delta": 4,
+          "rerank_score": 0.353
+        },
+        {
+          "id": "doc-3:1",
+          "original_rank": 9,
+          "rerank_rank": 7,
+          "rank_delta": 2,
+          "rerank_score": 0.3338
+        },
+        {
+          "id": "doc-1:0",
+          "original_rank": 8,
+          "rerank_rank": 8,
+          "rank_delta": 0,
+          "rerank_score": 0.3332
+        },
+        {
+          "id": "doc-2:0",
+          "original_rank": 5,
+          "rerank_rank": 9,
+          "rank_delta": -4,
+          "rerank_score": 0.3167
+        },
+        {
+          "id": "doc-2:1",
+          "original_rank": 7,
+          "rerank_rank": 10,
+          "rank_delta": -3,
+          "rerank_score": 0.3018
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "question": "What is chunk overlap and what values are typical?",
+      "input_order": [
+        "doc-1:3",
+        "doc-2:1",
+        "doc-1:4",
+        "doc-1:2",
+        "doc-1:1",
+        "doc-2:0",
+        "doc-3:4",
+        "doc-1:0",
+        "doc-1:5",
+        "doc-1:6"
+      ],
+      "reranked": [
+        {
+          "id": "doc-1:3",
+          "original_rank": 1,
+          "rerank_rank": 1,
+          "rank_delta": 0,
+          "rerank_score": 0.9448
+        },
+        {
+          "id": "doc-2:1",
+          "original_rank": 2,
+          "rerank_rank": 2,
+          "rank_delta": 0,
+          "rerank_score": 0.6422
+        },
+        {
+          "id": "doc-1:4",
+          "original_rank": 3,
+          "rerank_rank": 3,
+          "rank_delta": 0,
+          "rerank_score": 0.6091
+        },
+        {
+          "id": "doc-2:0",
+          "original_rank": 6,
+          "rerank_rank": 4,
+          "rank_delta": 2,
+          "rerank_score": 0.3514
+        },
+        {
+          "id": "doc-3:4",
+          "original_rank": 7,
+          "rerank_rank": 5,
+          "rank_delta": 2,
+          "rerank_score": 0.3388
+        },
+        {
+          "id": "doc-1:2",
+          "original_rank": 4,
+          "rerank_rank": 6,
+          "rank_delta": -2,
+          "rerank_score": 0.3251
+        },
+        {
+          "id": "doc-1:1",
+          "original_rank": 5,
+          "rerank_rank": 7,
+          "rank_delta": -2,
+          "rerank_score": 0.302
+        },
+        {
+          "id": "doc-1:6",
+          "original_rank": 10,
+          "rerank_rank": 8,
+          "rank_delta": 2,
+          "rerank_score": 0.0898
+        },
+        {
+          "id": "doc-1:0",
+          "original_rank": 8,
+          "rerank_rank": 9,
+          "rank_delta": -1,
+          "rerank_score": 0.0866
+        },
+        {
+          "id": "doc-1:5",
+          "original_rank": 9,
+          "rerank_rank": 10,
+          "rank_delta": -1,
+          "rerank_score": 0.0818
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "question": "How does a reranker improve the ordering of retrieved passages?",
+      "input_order": [
+        "doc-1:0",
+        "doc-1:6",
+        "doc-3:1",
+        "doc-3:2",
+        "doc-1:5",
+        "doc-1:4",
+        "doc-3:0",
+        "doc-2:3",
+        "doc-2:2",
+        "doc-2:0"
+      ],
+      "reranked": [
+        {
+          "id": "doc-3:2",
+          "original_rank": 4,
+          "rerank_rank": 1,
+          "rank_delta": 3,
+          "rerank_score": 0.6049
+        },
+        {
+          "id": "doc-1:0",
+          "original_rank": 1,
+          "rerank_rank": 2,
+          "rank_delta": -1,
+          "rerank_score": 0.5952
+        },
+        {
+          "id": "doc-3:1",
+          "original_rank": 3,
+          "rerank_rank": 3,
+          "rank_delta": 0,
+          "rerank_score": 0.5758
+        },
+        {
+          "id": "doc-1:6",
+          "original_rank": 2,
+          "rerank_rank": 4,
+          "rank_delta": -2,
+          "rerank_score": 0.53
+        },
+        {
+          "id": "doc-3:0",
+          "original_rank": 7,
+          "rerank_rank": 5,
+          "rank_delta": 2,
+          "rerank_score": 0.5183
+        },
+        {
+          "id": "doc-1:5",
+          "original_rank": 5,
+          "rerank_rank": 6,
+          "rank_delta": -1,
+          "rerank_score": 0.5072
+        },
+        {
+          "id": "doc-1:4",
+          "original_rank": 6,
+          "rerank_rank": 7,
+          "rank_delta": -1,
+          "rerank_score": 0.5018
+        },
+        {
+          "id": "doc-2:0",
+          "original_rank": 10,
+          "rerank_rank": 8,
+          "rank_delta": 2,
+          "rerank_score": 0.3084
+        },
+        {
+          "id": "doc-2:2",
+          "original_rank": 9,
+          "rerank_rank": 9,
+          "rank_delta": 0,
+          "rerank_score": 0.3052
+        },
+        {
+          "id": "doc-2:3",
+          "original_rank": 8,
+          "rerank_rank": 10,
+          "rank_delta": -2,
+          "rerank_score": 0.2955
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "question": "How are follow-up questions rewritten before retrieval?",
+      "input_order": [
+        "doc-1:5",
+        "doc-3:0",
+        "doc-1:6",
+        "doc-2:0",
+        "doc-2:3",
+        "doc-3:4",
+        "doc-3:1",
+        "doc-2:4",
+        "doc-2:1",
+        "doc-3:3"
+      ],
+      "reranked": [
+        {
+          "id": "doc-1:5",
+          "original_rank": 1,
+          "rerank_rank": 1,
+          "rank_delta": 0,
+          "rerank_score": 0.8177
+        },
+        {
+          "id": "doc-2:0",
+          "original_rank": 4,
+          "rerank_rank": 2,
+          "rank_delta": 2,
+          "rerank_score": 0.6217
+        },
+        {
+          "id": "doc-1:6",
+          "original_rank": 3,
+          "rerank_rank": 3,
+          "rank_delta": 0,
+          "rerank_score": 0.6052
+        },
+        {
+          "id": "doc-3:0",
+          "original_rank": 2,
+          "rerank_rank": 4,
+          "rank_delta": -2,
+          "rerank_score": 0.5229
+        },
+        {
+          "id": "doc-3:1",
+          "original_rank": 7,
+          "rerank_rank": 5,
+          "rank_delta": 2,
+          "rerank_score": 0.3508
+        },
+        {
+          "id": "doc-2:1",
+          "original_rank": 9,
+          "rerank_rank": 6,
+          "rank_delta": 3,
+          "rerank_score": 0.3429
+        },
+        {
+          "id": "doc-3:3",
+          "original_rank": 10,
+          "rerank_rank": 7,
+          "rank_delta": 3,
+          "rerank_score": 0.3365
+        },
+        {
+          "id": "doc-2:4",
+          "original_rank": 8,
+          "rerank_rank": 8,
+          "rank_delta": 0,
+          "rerank_score": 0.3354
+        },
+        {
+          "id": "doc-3:4",
+          "original_rank": 6,
+          "rerank_rank": 9,
+          "rank_delta": -3,
+          "rerank_score": 0.334
+        },
+        {
+          "id": "doc-2:3",
+          "original_rank": 5,
+          "rerank_rank": 10,
+          "rank_delta": -5,
+          "rerank_score": 0.3298
+        }
+      ]
+    }
+  ]
+}

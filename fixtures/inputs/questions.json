@@ -1,0 +1,22 @@
+[
+  { "id": "q01", "question": "What is retrieval-augmented generation and why is it used?", "relevant_documents": ["rag-basics"] },
+  { "id": "q02", "question": "Why do we split documents into chunks before embedding them?", "relevant_documents": ["rag-basics"] },
+  { "id": "q03", "question": "What is chunk overlap and what values are typical?", "relevant_documents": ["rag-basics"] },
+  { "id": "q04", "question": "How does a reranker improve the ordering of retrieved passages?", "relevant_documents": ["rag-basics"] },
+  { "id": "q05", "question": "How are follow-up questions rewritten before retrieval?", "relevant_documents": ["rag-basics"] },
+  { "id": "q06", "question": "How does cosine similarity compare a query vector with chunk vectors?", "relevant_documents": ["vector-search"] },
+  { "id": "q07", "question": "How does BM25 score a passage and what do k1 and b control?", "relevant_documents": ["vector-search"] },
+  { "id": "q08", "question": "What is the difference between dense retrieval and keyword retrieval?", "relevant_documents": ["vector-search"] },
+  { "id": "q09", "question": "How does Reciprocal Rank Fusion combine two rankings?", "relevant_documents": ["vector-search"] },
+  { "id": "q10", "question": "Why is a hashed embedding unable to relate cost and price?", "relevant_documents": ["vector-search"] },
+  { "id": "q11", "question": "What does precision at K measure?", "relevant_documents": ["evaluation-guide"] },
+  { "id": "q12", "question": "How is recall at K calculated when a question has two relevant documents?", "relevant_documents": ["evaluation-guide"] },
+  { "id": "q13", "question": "What is Mean Reciprocal Rank and when does it suit a task?", "relevant_documents": ["evaluation-guide"] },
+  { "id": "q14", "question": "How does nDCG discount results lower in the ranking?", "relevant_documents": ["evaluation-guide"] },
+  { "id": "q15", "question": "What should an evaluation dataset contain besides questions?", "relevant_documents": ["evaluation-guide"] },
+  { "id": "q16", "question": "How do I test whether hybrid retrieval beats dense retrieval?", "relevant_documents": ["vector-search", "evaluation-guide"] },
+  { "id": "q17", "question": "How does chunk size affect retrieval precision and recall?", "relevant_documents": ["rag-basics", "evaluation-guide"] },
+  { "id": "q18", "question": "How are scores from dense and BM25 retrieval blended and how is the weight tuned?", "relevant_documents": ["vector-search", "evaluation-guide"] },
+  { "id": "q19", "question": "How do metadata filters and page ranges narrow what is retrieved?", "relevant_documents": ["rag-basics", "vector-search"] },
+  { "id": "q20", "question": "What is the capital of France?", "relevant_documents": [] }
+]

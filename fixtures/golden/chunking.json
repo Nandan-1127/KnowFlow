@@ -1,0 +1,2485 @@
+{
+  "fixture": "chunkDocument",
+  "source": "reference-js/chunking.server.js",
+  "notes": [
+    "Chunks are the exact return value of chunkDocument (text, page, section, chunk_index, char_count, token_count).",
+    "Page numbers only exceed 1 where the input contains a form feed; PDF extraction (the usual source of form feeds) is NOT covered by the 3 sample documents.",
+    "The docx sample is hand-written text shaped like the extractor output; the real DOCX extractor was not run."
+  ],
+  "documents": [
+    {
+      "document": "rag-basics.txt",
+      "input_sha256": "c29ac1d467b26cae846469a1c27467418af9a9057f5fce9488dd4cb422ec39eb",
+      "config_label": "kb-default",
+      "config": {
+        "chunking_strategy": "fixed",
+        "chunk_size": 800,
+        "chunk_overlap": 120
+      },
+      "stats": {
+        "count": 5,
+        "avg_chars": 759,
+        "avg_tokens": 163,
+        "sections": 0,
+        "pages": 1
+      },
+      "chunks": [
+        {
+          "text": "Introduction to Retrieval-Augmented Generation\nRetrieval-Augmented Generation, usually shortened to RAG, is a pattern where a language model answers a question using passages that were retrieved from a private collection of documents. The model does not need to memorise the documents. Instead the system finds the most relevant passages at question time and places them in the prompt as evidence.\nWhy RAG exists:\nLanguage models can produce fluent answers that are wrong. This is often called hallucination. When the model is given retrieved evidence and told to answer only from it, the answer can be checked against the source. Citations make this check easy for the reader.\nDocument processing\nBefore any question can be answered the documents have to be processed. Text is extracted from PDF,",
+          "page": 1,
+          "section": "",
+          "chunk_index": 0,
+          "char_count": 800,
+          "token_count": 163
+        },
+        {
+          "text": "Document processing\nBefore any question can be answered the documents have to be processed. Text is extracted from PDF, DOCX and plain text files. The text is then divided into chunks. A chunk is a passage small enough to embed and to fit in a prompt, yet large enough to carry a complete idea. Each chunk is embedded and stored together with its metadata.\nChunking strategies\nFixed-size chunking cuts the text every N characters. It is fast and predictable but it can split a sentence in half. Recursive splitting tries paragraphs first, then sentences, and only then raw characters. Structure-aware chunking follows headings and numbered sections so that each chunk stays inside one topic. Comparing the three strategies on the same questions is the only reliable way to know which one suits a gi",
+          "page": 1,
+          "section": "",
+          "chunk_index": 1,
+          "char_count": 799,
+          "token_count": 174
+        },
+        {
+          "text": "de one topic. Comparing the three strategies on the same questions is the only reliable way to know which one suits a given set of documents.\nChunk size and overlap\nA small chunk gives precise matches but may lose context. A large chunk keeps context but dilutes the match with unrelated sentences. Overlap repeats the end of one chunk at the start of the next so that an idea near a boundary is not lost. Typical values are 500 to 1000 characters with 10 to 20 percent overlap. There is no universal best value, because the right size depends on how long a typical answer is in the source documents.\nMetadata\nEvery chunk keeps its document name, page number and section title. Metadata lets users restrict a search to one document or a page range, and it lets the answer cite exactly where the evi",
+          "page": 1,
+          "section": "",
+          "chunk_index": 2,
+          "char_count": 800,
+          "token_count": 189
+        },
+        {
+          "text": "Metadata lets users restrict a search to one document or a page range, and it lets the answer cite exactly where the evidence came from. Workspace isolation also relies on metadata, so one user never retrieves another user's passages.\nQuery rewriting\nFollow-up questions such as \"what about its cost?\" cannot be searched as they are, because the word \"its\" points to an earlier message. Conversational rewriting turns the follow-up into a standalone question before retrieval. Complex questions that contain several parts can also be decomposed into smaller sub-questions that are retrieved separately.\nReranking\nThe first retrieval step is fast but approximate. A reranker takes the top candidates and scores each query and passage pair more carefully, then reorders them. Reranking costs extra la",
+          "page": 1,
+          "section": "",
+          "chunk_index": 3,
+          "char_count": 800,
+          "token_count": 160
+        },
+        {
+          "text": "s the top candidates and scores each query and passage pair more carefully, then reorders them. Reranking costs extra latency, so it is applied only to a short candidate list. It tends to help most when the first stage returns the right passage but not at the top.\nGrounded answers\nThe final prompt contains the question and the numbered evidence passages. The model is instructed to cite passage numbers and to say when the evidence is insufficient instead of guessing. If retrieval returns weak evidence, the system may rewrite the query and retry a bounded number of times before it answers.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 4,
+          "char_count": 595,
+          "token_count": 131
+        }
+      ]
+    },
+    {
+      "document": "rag-basics.txt",
+      "input_sha256": "c29ac1d467b26cae846469a1c27467418af9a9057f5fce9488dd4cb422ec39eb",
+      "config_label": "kb-default",
+      "config": {
+        "chunking_strategy": "recursive",
+        "chunk_size": 800,
+        "chunk_overlap": 120
+      },
+      "stats": {
+        "count": 7,
+        "avg_chars": 576,
+        "avg_tokens": 124,
+        "sections": 0,
+        "pages": 1
+      },
+      "chunks": [
+        {
+          "text": "Introduction to Retrieval-Augmented Generation\nRetrieval-Augmented Generation, usually shortened to RAG, is a pattern where a language model answers a question using passages that were retrieved from a private collection of documents. The model does not need to memorise the documents. Instead the system finds the most relevant passages at question time and places them in the prompt as evidence.\nWhy RAG exists:\nLanguage models can produce fluent answers that are wrong. This is often called hallucination. When the model is given retrieved evidence and told to answer only from it, the answer can be checked against the source. Citations make this check easy for the reader.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 0,
+          "char_count": 679,
+          "token_count": 138
+        },
+        {
+          "text": "old to answer only from it, the answer can be checked against the source. Citations make this check easy for the reader.\nDocument processing\nBefore any question can be answered the documents have to be processed. Text is extracted from PDF, DOCX and plain text files. The text is then divided into chunks. A chunk is a passage small enough to embed and to fit in a prompt, yet large enough to carry a complete idea. Each chunk is embedded and stored together with its metadata.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 1,
+          "char_count": 478,
+          "token_count": 112
+        },
+        {
+          "text": "it in a prompt, yet large enough to carry a complete idea. Each chunk is embedded and stored together with its metadata.\nChunking strategies\nFixed-size chunking cuts the text every N characters. It is fast and predictable but it can split a sentence in half. Recursive splitting tries paragraphs first, then sentences, and only then raw characters. Structure-aware chunking follows headings and numbered sections so that each chunk stays inside one topic. Comparing the three strategies on the same questions is the only reliable way to know which one suits a given set of documents.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 2,
+          "char_count": 584,
+          "token_count": 124
+        },
+        {
+          "text": "ng the three strategies on the same questions is the only reliable way to know which one suits a given set of documents.\nChunk size and overlap\nA small chunk gives precise matches but may lose context. A large chunk keeps context but dilutes the match with unrelated sentences. Overlap repeats the end of one chunk at the start of the next so that an idea near a boundary is not lost. Typical values are 500 to 1000 characters with 10 to 20 percent overlap. There is no universal best value, because the right size depends on how long a typical answer is in the source documents.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 3,
+          "char_count": 580,
+          "token_count": 139
+        },
+        {
+          "text": "here is no universal best value, because the right size depends on how long a typical answer is in the source documents.\nMetadata\nEvery chunk keeps its document name, page number and section title. Metadata lets users restrict a search to one document or a page range, and it lets the answer cite exactly where the evidence came from. Workspace isolation also relies on metadata, so one user never retrieves another user's passages.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 4,
+          "char_count": 433,
+          "token_count": 95
+        },
+        {
+          "text": "he evidence came from. Workspace isolation also relies on metadata, so one user never retrieves another user's passages.\nQuery rewriting\nFollow-up questions such as \"what about its cost?\" cannot be searched as they are, because the word \"its\" points to an earlier message. Conversational rewriting turns the follow-up into a standalone question before retrieval. Complex questions that contain several parts can also be decomposed into smaller sub-questions that are retrieved separately.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 5,
+          "char_count": 489,
+          "token_count": 92
+        },
+        {
+          "text": "ex questions that contain several parts can also be decomposed into smaller sub-questions that are retrieved separately.\nReranking\nThe first retrieval step is fast but approximate. A reranker takes the top candidates and scores each query and passage pair more carefully, then reorders them. Reranking costs extra latency, so it is applied only to a short candidate list. It tends to help most when the first stage returns the right passage but not at the top.\nGrounded answers\nThe final prompt contains the question and the numbered evidence passages. The model is instructed to cite passage numbers and to say when the evidence is insufficient instead of guessing. If retrieval returns weak evidence, the system may rewrite the query and retry a bounded number of times before it answers.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 6,
+          "char_count": 792,
+          "token_count": 168
+        }
+      ]
+    },
+    {
+      "document": "rag-basics.txt",
+      "input_sha256": "c29ac1d467b26cae846469a1c27467418af9a9057f5fce9488dd4cb422ec39eb",
+      "config_label": "kb-default",
+      "config": {
+        "chunking_strategy": "structure",
+        "chunk_size": 800,
+        "chunk_overlap": 120
+      },
+      "stats": {
+        "count": 9,
+        "avg_chars": 367,
+        "avg_tokens": 78,
+        "sections": 9,
+        "pages": 1
+      },
+      "chunks": [
+        {
+          "text": "Introduction to Retrieval-Augmented Generation\nRetrieval-Augmented Generation, usually shortened to RAG, is a pattern where a language model answers a question using passages that were retrieved from a private collection of documents. The model does not need to memorise the documents. Instead the system finds the most relevant passages at question time and places them in the prompt as evidence.",
+          "page": 1,
+          "section": "Introduction to Retrieval-Augmented Generation",
+          "chunk_index": 0,
+          "char_count": 398,
+          "token_count": 77
+        },
+        {
+          "text": "Why RAG exists\nLanguage models can produce fluent answers that are wrong. This is often called hallucination. When the model is given retrieved evidence and told to answer only from it, the answer can be checked against the source. Citations make this check easy for the reader.",
+          "page": 1,
+          "section": "Why RAG exists",
+          "chunk_index": 1,
+          "char_count": 279,
+          "token_count": 61
+        },
+        {
+          "text": "Document processing\nBefore any question can be answered the documents have to be processed. Text is extracted from PDF, DOCX and plain text files. The text is then divided into chunks. A chunk is a passage small enough to embed and to fit in a prompt, yet large enough to carry a complete idea. Each chunk is embedded and stored together with its metadata.",
+          "page": 1,
+          "section": "Document processing",
+          "chunk_index": 2,
+          "char_count": 357,
+          "token_count": 83
+        },
+        {
+          "text": "Chunking strategies\nFixed-size chunking cuts the text every N characters. It is fast and predictable but it can split a sentence in half. Recursive splitting tries paragraphs first, then sentences, and only then raw characters. Structure-aware chunking follows headings and numbered sections so that each chunk stays inside one topic. Comparing the three strategies on the same questions is the only reliable way to know which one suits a given set of documents.",
+          "page": 1,
+          "section": "Chunking strategies",
+          "chunk_index": 3,
+          "char_count": 463,
+          "token_count": 95
+        },
+        {
+          "text": "Chunk size and overlap\nA small chunk gives precise matches but may lose context. A large chunk keeps context but dilutes the match with unrelated sentences. Overlap repeats the end of one chunk at the start of the next so that an idea near a boundary is not lost. Typical values are 500 to 1000 characters with 10 to 20 percent overlap. There is no universal best value, because the right size depends on how long a typical answer is in the source documents.",
+          "page": 1,
+          "section": "Chunk size and overlap",
+          "chunk_index": 4,
+          "char_count": 459,
+          "token_count": 109
+        },
+        {
+          "text": "Metadata\nEvery chunk keeps its document name, page number and section title. Metadata lets users restrict a search to one document or a page range, and it lets the answer cite exactly where the evidence came from. Workspace isolation also relies on metadata, so one user never retrieves another user's passages.",
+          "page": 1,
+          "section": "Metadata",
+          "chunk_index": 5,
+          "char_count": 312,
+          "token_count": 66
+        },
+        {
+          "text": "Query rewriting\nFollow-up questions such as \"what about its cost?\" cannot be searched as they are, because the word \"its\" points to an earlier message. Conversational rewriting turns the follow-up into a standalone question before retrieval. Complex questions that contain several parts can also be decomposed into smaller sub-questions that are retrieved separately.",
+          "page": 1,
+          "section": "Query rewriting",
+          "chunk_index": 6,
+          "char_count": 368,
+          "token_count": 69
+        },
+        {
+          "text": "Reranking\nThe first retrieval step is fast but approximate. A reranker takes the top candidates and scores each query and passage pair more carefully, then reorders them. Reranking costs extra latency, so it is applied only to a short candidate list. It tends to help most when the first stage returns the right passage but not at the top.",
+          "page": 1,
+          "section": "Reranking",
+          "chunk_index": 7,
+          "char_count": 340,
+          "token_count": 77
+        },
+        {
+          "text": "Grounded answers\nThe final prompt contains the question and the numbered evidence passages. The model is instructed to cite passage numbers and to say when the evidence is insufficient instead of guessing. If retrieval returns weak evidence, the system may rewrite the query and retry a bounded number of times before it answers.",
+          "page": 1,
+          "section": "Grounded answers",
+          "chunk_index": 8,
+          "char_count": 330,
+          "token_count": 69
+        }
+      ]
+    },
+    {
+      "document": "rag-basics.txt",
+      "input_sha256": "c29ac1d467b26cae846469a1c27467418af9a9057f5fce9488dd4cb422ec39eb",
+      "config_label": "small-300-50",
+      "config": {
+        "chunking_strategy": "fixed",
+        "chunk_size": 300,
+        "chunk_overlap": 50
+      },
+      "stats": {
+        "count": 14,
+        "avg_chars": 283,
+        "avg_tokens": 61,
+        "sections": 0,
+        "pages": 1
+      },
+      "chunks": [
+        {
+          "text": "Introduction to Retrieval-Augmented Generation\nRetrieval-Augmented Generation, usually shortened to RAG, is a pattern where a language model answers a question using passages that were retrieved from a private collection of documents. The model does not need to memorise the documents. Instead the s",
+          "page": 1,
+          "section": "",
+          "chunk_index": 0,
+          "char_count": 300,
+          "token_count": 56
+        },
+        {
+          "text": "not need to memorise the documents. Instead the system finds the most relevant passages at question time and places them in the prompt as evidence.\nWhy RAG exists:\nLanguage models can produce fluent answers that are wrong. This is often called hallucination. When the model is given retrieved evide",
+          "page": 1,
+          "section": "",
+          "chunk_index": 1,
+          "char_count": 299,
+          "token_count": 64
+        },
+        {
+          "text": "ucination. When the model is given retrieved evidence and told to answer only from it, the answer can be checked against the source. Citations make this check easy for the reader.\nDocument processing\nBefore any question can be answered the documents have to be processed. Text is extracted from PDF,",
+          "page": 1,
+          "section": "",
+          "chunk_index": 2,
+          "char_count": 300,
+          "token_count": 65
+        },
+        {
+          "text": "have to be processed. Text is extracted from PDF, DOCX and plain text files. The text is then divided into chunks. A chunk is a passage small enough to embed and to fit in a prompt, yet large enough to carry a complete idea. Each chunk is embedded and stored together with its metadata.\nChunking st",
+          "page": 1,
+          "section": "",
+          "chunk_index": 3,
+          "char_count": 299,
+          "token_count": 73
+        },
+        {
+          "text": "nd stored together with its metadata.\nChunking strategies\nFixed-size chunking cuts the text every N characters. It is fast and predictable but it can split a sentence in half. Recursive splitting tries paragraphs first, then sentences, and only then raw characters. Structure-aware chunking follows",
+          "page": 1,
+          "section": "",
+          "chunk_index": 4,
+          "char_count": 299,
+          "token_count": 57
+        },
+        {
+          "text": "raw characters. Structure-aware chunking follows headings and numbered sections so that each chunk stays inside one topic. Comparing the three strategies on the same questions is the only reliable way to know which one suits a given set of documents.\nChunk size and overlap\nA small chunk gives prec",
+          "page": 1,
+          "section": "",
+          "chunk_index": 5,
+          "char_count": 299,
+          "token_count": 64
+        },
+        {
+          "text": ".\nChunk size and overlap\nA small chunk gives precise matches but may lose context. A large chunk keeps context but dilutes the match with unrelated sentences. Overlap repeats the end of one chunk at the start of the next so that an idea near a boundary is not lost. Typical values are 500 to 1000 ch",
+          "page": 1,
+          "section": "",
+          "chunk_index": 6,
+          "char_count": 300,
+          "token_count": 74
+        },
+        {
+          "text": "ary is not lost. Typical values are 500 to 1000 characters with 10 to 20 percent overlap. There is no universal best value, because the right size depends on how long a typical answer is in the source documents.\nMetadata\nEvery chunk keeps its document name, page number and section title. Metadata l",
+          "page": 1,
+          "section": "",
+          "chunk_index": 7,
+          "char_count": 300,
+          "token_count": 69
+        },
+        {
+          "text": "nt name, page number and section title. Metadata lets users restrict a search to one document or a page range, and it lets the answer cite exactly where the evidence came from. Workspace isolation also relies on metadata, so one user never retrieves another user's passages.\nQuery rewriting\nFollow-u",
+          "page": 1,
+          "section": "",
+          "chunk_index": 8,
+          "char_count": 300,
+          "token_count": 64
+        },
+        {
+          "text": "another user's passages.\nQuery rewriting\nFollow-up questions such as \"what about its cost?\" cannot be searched as they are, because the word \"its\" points to an earlier message. Conversational rewriting turns the follow-up into a standalone question before retrieval. Complex questions that contain s",
+          "page": 1,
+          "section": "",
+          "chunk_index": 9,
+          "char_count": 300,
+          "token_count": 57
+        },
+        {
+          "text": "before retrieval. Complex questions that contain several parts can also be decomposed into smaller sub-questions that are retrieved separately.\nReranking\nThe first retrieval step is fast but approximate. A reranker takes the top candidates and scores each query and passage pair more carefully, then",
+          "page": 1,
+          "section": "",
+          "chunk_index": 10,
+          "char_count": 300,
+          "token_count": 57
+        },
+        {
+          "text": "s each query and passage pair more carefully, then reorders them. Reranking costs extra latency, so it is applied only to a short candidate list. It tends to help most when the first stage returns the right passage but not at the top.\nGrounded answers\nThe final prompt contains the question and the",
+          "page": 1,
+          "section": "",
+          "chunk_index": 11,
+          "char_count": 299,
+          "token_count": 69
+        },
+        {
+          "text": "rs\nThe final prompt contains the question and the numbered evidence passages. The model is instructed to cite passage numbers and to say when the evidence is insufficient instead of guessing. If retrieval returns weak evidence, the system may rewrite the query and retry a bounded number of times bef",
+          "page": 1,
+          "section": "",
+          "chunk_index": 12,
+          "char_count": 300,
+          "token_count": 65
+        },
+        {
+          "text": "the query and retry a bounded number of times before it answers.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 13,
+          "char_count": 64,
+          "token_count": 16
+        }
+      ]
+    },
+    {
+      "document": "rag-basics.txt",
+      "input_sha256": "c29ac1d467b26cae846469a1c27467418af9a9057f5fce9488dd4cb422ec39eb",
+      "config_label": "small-300-50",
+      "config": {
+        "chunking_strategy": "recursive",
+        "chunk_size": 300,
+        "chunk_overlap": 50
+      },
+      "stats": {
+        "count": 17,
+        "avg_chars": 266,
+        "avg_tokens": 58,
+        "sections": 0,
+        "pages": 1
+      },
+      "chunks": [
+        {
+          "text": "Introduction to Retrieval-Augmented Generation\nRetrieval-Augmented Generation, usually shortened to RAG, is a pattern where a language model answers a question using passages that were retrieved from a private collection of documents. The model does not need to memorise the documents.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 0,
+          "char_count": 286,
+          "token_count": 52
+        },
+        {
+          "text": "The model does not need to memorise the documents.\nThe model does not need to memorise the documents. Instead the system finds the most relevant passages at question time and places them in the prompt as evidence.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 1,
+          "char_count": 214,
+          "token_count": 48
+        },
+        {
+          "text": "on time and places them in the prompt as evidence.\nWhy RAG exists:\nLanguage models can produce fluent answers that are wrong. This is often called hallucination. When the model is given retrieved evidence and told to answer only from it, the answer can be checked against the source. Citations make this check easy for the reader.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 2,
+          "char_count": 331,
+          "token_count": 74
+        },
+        {
+          "text": "ce. Citations make this check easy for the reader.\nDocument processing Before any question can be answered the documents have to be processed. Text is extracted from PDF, DOCX and plain text files. The text is then divided into chunks. A chunk is a passage small enough to embed and to fit in a prompt, yet large enough to carry a complete idea.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 3,
+          "char_count": 346,
+          "token_count": 82
+        },
+        {
+          "text": "prompt, yet large enough to carry a complete idea.\nprompt, yet large enough to carry a complete idea. Each chunk is embedded and stored together with its metadata.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 4,
+          "char_count": 164,
+          "token_count": 36
+        },
+        {
+          "text": "is embedded and stored together with its metadata.\nChunking strategies Fixed-size chunking cuts the text every N characters. It is fast and predictable but it can split a sentence in half. Recursive splitting tries paragraphs first, then sentences, and only then raw characters.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 5,
+          "char_count": 279,
+          "token_count": 56
+        },
+        {
+          "text": "rst, then sentences, and only then raw characters.\nrst, then sentences, and only then raw characters. Structure-aware chunking follows headings and numbered sections so that each chunk stays inside one topic. Comparing the three strategies on the same questions is the only reliable way to know which one suits a given set of documents.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 6,
+          "char_count": 337,
+          "token_count": 70
+        },
+        {
+          "text": "to know which one suits a given set of documents.\nChunk size and overlap A small chunk gives precise matches but may lose context. A large chunk keeps context but dilutes the match with unrelated sentences. Overlap repeats the end of one chunk at the start of the next so that an idea near a boundary is not lost.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 7,
+          "char_count": 314,
+          "token_count": 77
+        },
+        {
+          "text": "next so that an idea near a boundary is not lost.\nnext so that an idea near a boundary is not lost. Typical values are 500 to 1000 characters with 10 to 20 percent overlap. There is no universal best value, because the right size depends on how long a typical answer is in the source documents.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 8,
+          "char_count": 295,
+          "token_count": 74
+        },
+        {
+          "text": "long a typical answer is in the source documents.\nMetadata Every chunk keeps its document name, page number and section title. Metadata lets users restrict a search to one document or a page range, and it lets the answer cite exactly where the evidence came from.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 9,
+          "char_count": 264,
+          "token_count": 60
+        },
+        {
+          "text": "answer cite exactly where the evidence came from.\nanswer cite exactly where the evidence came from. Workspace isolation also relies on metadata, so one user never retrieves another user's passages.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 10,
+          "char_count": 198,
+          "token_count": 39
+        },
+        {
+          "text": "one user never retrieves another user's passages.\nQuery rewriting Follow-up questions such as \"what about its cost?\" cannot be searched as they are, because the word \"its\" points to an earlier message. Conversational rewriting turns the follow-up into a standalone question before retrieval.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 11,
+          "char_count": 292,
+          "token_count": 56
+        },
+        {
+          "text": "ow-up into a standalone question before retrieval.\now-up into a standalone question before retrieval. Complex questions that contain several parts can also be decomposed into smaller sub-questions that are retrieved separately.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 12,
+          "char_count": 228,
+          "token_count": 40
+        },
+        {
+          "text": "aller sub-questions that are retrieved separately.\nReranking The first retrieval step is fast but approximate. A reranker takes the top candidates and scores each query and passage pair more carefully, then reorders them. Reranking costs extra latency, so it is applied only to a short candidate list.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 13,
+          "char_count": 302,
+          "token_count": 61
+        },
+        {
+          "text": ", so it is applied only to a short candidate list.\n, so it is applied only to a short candidate list. It tends to help most when the first stage returns the right passage but not at the top.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 14,
+          "char_count": 191,
+          "token_count": 52
+        },
+        {
+          "text": "tage returns the right passage but not at the top.\nGrounded answers The final prompt contains the question and the numbered evidence passages. The model is instructed to cite passage numbers and to say when the evidence is insufficient instead of guessing.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 15,
+          "char_count": 257,
+          "token_count": 55
+        },
+        {
+          "text": "the evidence is insufficient instead of guessing.\nthe evidence is insufficient instead of guessing. If retrieval returns weak evidence, the system may rewrite the query and retry a bounded number of times before it answers.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 16,
+          "char_count": 224,
+          "token_count": 46
+        }
+      ]
+    },
+    {
+      "document": "rag-basics.txt",
+      "input_sha256": "c29ac1d467b26cae846469a1c27467418af9a9057f5fce9488dd4cb422ec39eb",
+      "config_label": "small-300-50",
+      "config": {
+        "chunking_strategy": "structure",
+        "chunk_size": 300,
+        "chunk_overlap": 50
+      },
+      "stats": {
+        "count": 18,
+        "avg_chars": 245,
+        "avg_tokens": 52,
+        "sections": 9,
+        "pages": 1
+      },
+      "chunks": [
+        {
+          "text": "Introduction to Retrieval-Augmented Generation\nRetrieval-Augmented Generation, usually shortened to RAG, is a pattern where a language model answers a question using passages that were retrieved from a private collection of documents. The model does not need to memorise the documents.",
+          "page": 1,
+          "section": "Introduction to Retrieval-Augmented Generation",
+          "chunk_index": 0,
+          "char_count": 286,
+          "token_count": 52
+        },
+        {
+          "text": "Introduction to Retrieval-Augmented Generation\nThe model does not need to memorise the documents.\nThe model does not need to memorise the documents. Instead the system finds the most relevant passages at question time and places them in the prompt as evidence.",
+          "page": 1,
+          "section": "Introduction to Retrieval-Augmented Generation",
+          "chunk_index": 1,
+          "char_count": 262,
+          "token_count": 53
+        },
+        {
+          "text": "Why RAG exists\nLanguage models can produce fluent answers that are wrong. This is often called hallucination. When the model is given retrieved evidence and told to answer only from it, the answer can be checked against the source. Citations make this check easy for the reader.",
+          "page": 1,
+          "section": "Why RAG exists",
+          "chunk_index": 2,
+          "char_count": 279,
+          "token_count": 61
+        },
+        {
+          "text": "Document processing\nBefore any question can be answered the documents have to be processed. Text is extracted from PDF, DOCX and plain text files. The text is then divided into chunks. A chunk is a passage small enough to embed and to fit in a prompt, yet large enough to carry a complete idea.",
+          "page": 1,
+          "section": "Document processing",
+          "chunk_index": 3,
+          "char_count": 295,
+          "token_count": 70
+        },
+        {
+          "text": "Document processing\nprompt, yet large enough to carry a complete idea.\nprompt, yet large enough to carry a complete idea. Each chunk is embedded and stored together with its metadata.",
+          "page": 1,
+          "section": "Document processing",
+          "chunk_index": 4,
+          "char_count": 185,
+          "token_count": 39
+        },
+        {
+          "text": "Chunking strategies\nFixed-size chunking cuts the text every N characters. It is fast and predictable but it can split a sentence in half. Recursive splitting tries paragraphs first, then sentences, and only then raw characters.",
+          "page": 1,
+          "section": "Chunking strategies",
+          "chunk_index": 5,
+          "char_count": 228,
+          "token_count": 46
+        },
+        {
+          "text": "Chunking strategies\nrst, then sentences, and only then raw characters.\nrst, then sentences, and only then raw characters. Structure-aware chunking follows headings and numbered sections so that each chunk stays inside one topic.",
+          "page": 1,
+          "section": "Chunking strategies",
+          "chunk_index": 6,
+          "char_count": 230,
+          "token_count": 43
+        },
+        {
+          "text": "Chunking strategies\nections so that each chunk stays inside one topic.\nections so that each chunk stays inside one topic. Comparing the three strategies on the same questions is the only reliable way to know which one suits a given set of documents.",
+          "page": 1,
+          "section": "Chunking strategies",
+          "chunk_index": 7,
+          "char_count": 251,
+          "token_count": 56
+        },
+        {
+          "text": "Chunk size and overlap\nA small chunk gives precise matches but may lose context. A large chunk keeps context but dilutes the match with unrelated sentences. Overlap repeats the end of one chunk at the start of the next so that an idea near a boundary is not lost.",
+          "page": 1,
+          "section": "Chunk size and overlap",
+          "chunk_index": 8,
+          "char_count": 264,
+          "token_count": 64
+        },
+        {
+          "text": "Chunk size and overlap\nnext so that an idea near a boundary is not lost.\nnext so that an idea near a boundary is not lost. Typical values are 500 to 1000 characters with 10 to 20 percent overlap. There is no universal best value, because the right size depends on how long a typical answer is in the source documents.",
+          "page": 1,
+          "section": "Chunk size and overlap",
+          "chunk_index": 9,
+          "char_count": 319,
+          "token_count": 79
+        },
+        {
+          "text": "Metadata\nEvery chunk keeps its document name, page number and section title. Metadata lets users restrict a search to one document or a page range, and it lets the answer cite exactly where the evidence came from.",
+          "page": 1,
+          "section": "Metadata",
+          "chunk_index": 10,
+          "char_count": 214,
+          "token_count": 48
+        },
+        {
+          "text": "Metadata\nanswer cite exactly where the evidence came from.\nanswer cite exactly where the evidence came from. Workspace isolation also relies on metadata, so one user never retrieves another user's passages.",
+          "page": 1,
+          "section": "Metadata",
+          "chunk_index": 11,
+          "char_count": 208,
+          "token_count": 40
+        },
+        {
+          "text": "Query rewriting\nFollow-up questions such as \"what about its cost?\" cannot be searched as they are, because the word \"its\" points to an earlier message. Conversational rewriting turns the follow-up into a standalone question before retrieval.",
+          "page": 1,
+          "section": "Query rewriting",
+          "chunk_index": 12,
+          "char_count": 242,
+          "token_count": 47
+        },
+        {
+          "text": "Query rewriting\now-up into a standalone question before retrieval.\now-up into a standalone question before retrieval. Complex questions that contain several parts can also be decomposed into smaller sub-questions that are retrieved separately.",
+          "page": 1,
+          "section": "Query rewriting",
+          "chunk_index": 13,
+          "char_count": 245,
+          "token_count": 43
+        },
+        {
+          "text": "Reranking\nThe first retrieval step is fast but approximate. A reranker takes the top candidates and scores each query and passage pair more carefully, then reorders them. Reranking costs extra latency, so it is applied only to a short candidate list.",
+          "page": 1,
+          "section": "Reranking",
+          "chunk_index": 14,
+          "char_count": 251,
+          "token_count": 53
+        },
+        {
+          "text": "Reranking\n, so it is applied only to a short candidate list.\n, so it is applied only to a short candidate list. It tends to help most when the first stage returns the right passage but not at the top.",
+          "page": 1,
+          "section": "Reranking",
+          "chunk_index": 15,
+          "char_count": 202,
+          "token_count": 53
+        },
+        {
+          "text": "Grounded answers\nThe final prompt contains the question and the numbered evidence passages. The model is instructed to cite passage numbers and to say when the evidence is insufficient instead of guessing.",
+          "page": 1,
+          "section": "Grounded answers",
+          "chunk_index": 16,
+          "char_count": 206,
+          "token_count": 42
+        },
+        {
+          "text": "Grounded answers\nthe evidence is insufficient instead of guessing.\nthe evidence is insufficient instead of guessing. If retrieval returns weak evidence, the system may rewrite the query and retry a bounded number of times before it answers.",
+          "page": 1,
+          "section": "Grounded answers",
+          "chunk_index": 17,
+          "char_count": 242,
+          "token_count": 48
+        }
+      ]
+    },
+    {
+      "document": "vector-search.md",
+      "input_sha256": "fbdd00c1f605382fca022a6041c0afadcd9e53df03cfd984111d03c583fc57ea",
+      "config_label": "kb-default",
+      "config": {
+        "chunking_strategy": "fixed",
+        "chunk_size": 800,
+        "chunk_overlap": 120
+      },
+      "stats": {
+        "count": 5,
+        "avg_chars": 695,
+        "avg_tokens": 149,
+        "sections": 0,
+        "pages": 1
+      },
+      "chunks": [
+        {
+          "text": "# Vector Search and Retrieval Methods\nThis note explains how a retrieval engine finds passages that match a question. It covers embeddings, cosine similarity, keyword scoring, and the ways the two families of methods are combined.\n## Embeddings\nAn embedding turns a piece of text into a list of numbers called a vector. Texts with similar meaning should end up close together in vector space. A trained neural encoder learns this from large amounts of text. A cheaper alternative is a hashed embedding, which maps each word to a fixed position in the vector with a hash function. A hashed embedding is fast and deterministic, but it only captures word overlap and cannot understand that \"cost\" and \"price\" are related.\n## Cosine similarity\nDense retrieval compares the query vector with every ch",
+          "page": 1,
+          "section": "",
+          "chunk_index": 0,
+          "char_count": 800,
+          "token_count": 172
+        },
+        {
+          "text": "tand that \"cost\" and \"price\" are related.\n## Cosine similarity\nDense retrieval compares the query vector with every chunk vector using cosine similarity. Cosine similarity measures the angle between two vectors, so it ignores their length. A score of 1 means the vectors point in the same direction, 0 means they are unrelated, and negative values mean they point apart. When vectors are normalised to unit length, cosine similarity is simply the dot product.\n## BM25 keyword retrieval\nBM25 scores a passage by the query words it contains. Rare words count for more than common words, which is the idea behind inverse document frequency. The term frequency component rewards repeated words, but with diminishing returns controlled by a parameter usually called k1. A second parameter, b, normalis",
+          "page": 1,
+          "section": "",
+          "chunk_index": 1,
+          "char_count": 800,
+          "token_count": 165
+        },
+        {
+          "text": "epeated words, but with diminishing returns controlled by a parameter usually called k1. A second parameter, b, normalises for passage length so that long passages are not favoured only for being long. BM25 is excellent at exact names, codes and technical terms.\n## Dense versus keyword retrieval\nDense retrieval finds passages that mean the same thing even when they use different words. Keyword retrieval finds passages that contain the exact words of the query. Each fails where the other succeeds. A dense method can miss a rare identifier, and BM25 can miss a paraphrase. For that reason production systems rarely rely on only one of them.\n## Hybrid retrieval\nHybrid retrieval blends the dense score and the BM25 score into one number. Both scores are first scaled to a common range, then co",
+          "page": 1,
+          "section": "",
+          "chunk_index": 2,
+          "char_count": 800,
+          "token_count": 173
+        },
+        {
+          "text": "ieval blends the dense score and the BM25 score into one number. Both scores are first scaled to a common range, then combined with a weight. A weight of 0.5 treats both methods equally, and moving the weight towards dense favours meaning over exact words. Tuning this weight on a labelled dataset is better than guessing it.\n## Reciprocal Rank Fusion\nReciprocal Rank Fusion, or RRF, combines rankings instead of scores. Each passage receives 1 divided by the sum of a constant k and its rank in each list, and the contributions are added up. The constant is commonly 60. Because RRF only looks at positions, it needs no score normalisation, and it is robust when the two methods produce scores on very different scales.\n## Metadata filters\nBefore scoring, the candidate pool can be narrowed by d",
+          "page": 1,
+          "section": "",
+          "chunk_index": 3,
+          "char_count": 800,
+          "token_count": 179
+        },
+        {
+          "text": "s produce scores on very different scales.\n## Metadata filters\nBefore scoring, the candidate pool can be narrowed by document, section or page range. Filtering first makes retrieval faster and keeps the evidence inside the part of the knowledge base the user cares about.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 4,
+          "char_count": 273,
+          "token_count": 57
+        }
+      ]
+    },
+    {
+      "document": "vector-search.md",
+      "input_sha256": "fbdd00c1f605382fca022a6041c0afadcd9e53df03cfd984111d03c583fc57ea",
+      "config_label": "kb-default",
+      "config": {
+        "chunking_strategy": "recursive",
+        "chunk_size": 800,
+        "chunk_overlap": 120
+      },
+      "stats": {
+        "count": 6,
+        "avg_chars": 599,
+        "avg_tokens": 129,
+        "sections": 0,
+        "pages": 1
+      },
+      "chunks": [
+        {
+          "text": "# Vector Search and Retrieval Methods\nThis note explains how a retrieval engine finds passages that match a question. It covers embeddings, cosine similarity, keyword scoring, and the ways the two families of methods are combined.\n## Embeddings\nAn embedding turns a piece of text into a list of numbers called a vector. Texts with similar meaning should end up close together in vector space. A trained neural encoder learns this from large amounts of text. A cheaper alternative is a hashed embedding, which maps each word to a fixed position in the vector with a hash function. A hashed embedding is fast and deterministic, but it only captures word overlap and cannot understand that \"cost\" and \"price\" are related.\n## Cosine similarity",
+          "page": 1,
+          "section": "",
+          "chunk_index": 0,
+          "char_count": 743,
+          "token_count": 160
+        },
+        {
+          "text": "stic, but it only captures word overlap and cannot understand that \"cost\" and \"price\" are related.\n## Cosine similarity\nDense retrieval compares the query vector with every chunk vector using cosine similarity. Cosine similarity measures the angle between two vectors, so it ignores their length. A score of 1 means the vectors point in the same direction, 0 means they are unrelated, and negative values mean they point apart. When vectors are normalised to unit length, cosine similarity is simply the dot product.\n## BM25 keyword retrieval",
+          "page": 1,
+          "section": "",
+          "chunk_index": 1,
+          "char_count": 545,
+          "token_count": 113
+        },
+        {
+          "text": "art. When vectors are normalised to unit length, cosine similarity is simply the dot product.\n## BM25 keyword retrieval\nBM25 scores a passage by the query words it contains. Rare words count for more than common words, which is the idea behind inverse document frequency. The term frequency component rewards repeated words, but with diminishing returns controlled by a parameter usually called k1. A second parameter, b, normalises for passage length so that long passages are not favoured only for being long. BM25 is excellent at exact names, codes and technical terms.\n## Dense versus keyword retrieval",
+          "page": 1,
+          "section": "",
+          "chunk_index": 2,
+          "char_count": 609,
+          "token_count": 126
+        },
+        {
+          "text": "red only for being long. BM25 is excellent at exact names, codes and technical terms.\n## Dense versus keyword retrieval\nDense retrieval finds passages that mean the same thing even when they use different words. Keyword retrieval finds passages that contain the exact words of the query. Each fails where the other succeeds. A dense method can miss a rare identifier, and BM25 can miss a paraphrase. For that reason production systems rarely rely on only one of them.\n## Hybrid retrieval",
+          "page": 1,
+          "section": "",
+          "chunk_index": 3,
+          "char_count": 490,
+          "token_count": 107
+        },
+        {
+          "text": "and BM25 can miss a paraphrase. For that reason production systems rarely rely on only one of them.\n## Hybrid retrieval\nHybrid retrieval blends the dense score and the BM25 score into one number. Both scores are first scaled to a common range, then combined with a weight. A weight of 0.5 treats both methods equally, and moving the weight towards dense favours meaning over exact words. Tuning this weight on a labelled dataset is better than guessing it.\n## Reciprocal Rank Fusion",
+          "page": 1,
+          "section": "",
+          "chunk_index": 4,
+          "char_count": 485,
+          "token_count": 108
+        },
+        {
+          "text": "eaning over exact words. Tuning this weight on a labelled dataset is better than guessing it.\n## Reciprocal Rank Fusion\nReciprocal Rank Fusion, or RRF, combines rankings instead of scores. Each passage receives 1 divided by the sum of a constant k and its rank in each list, and the contributions are added up. The constant is commonly 60. Because RRF only looks at positions, it needs no score normalisation, and it is robust when the two methods produce scores on very different scales.\n## Metadata filters\nBefore scoring, the candidate pool can be narrowed by document, section or page range. Filtering first makes retrieval faster and keeps the evidence inside the part of the knowledge base the user cares about.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 5,
+          "char_count": 721,
+          "token_count": 157
+        }
+      ]
+    },
+    {
+      "document": "vector-search.md",
+      "input_sha256": "fbdd00c1f605382fca022a6041c0afadcd9e53df03cfd984111d03c583fc57ea",
+      "config_label": "kb-default",
+      "config": {
+        "chunking_strategy": "structure",
+        "chunk_size": 800,
+        "chunk_overlap": 120
+      },
+      "stats": {
+        "count": 8,
+        "avg_chars": 370,
+        "avg_tokens": 79,
+        "sections": 8,
+        "pages": 1
+      },
+      "chunks": [
+        {
+          "text": "Vector Search and Retrieval Methods\nThis note explains how a retrieval engine finds passages that match a question. It covers embeddings, cosine similarity, keyword scoring, and the ways the two families of methods are combined.",
+          "page": 1,
+          "section": "Vector Search and Retrieval Methods",
+          "chunk_index": 0,
+          "char_count": 229,
+          "token_count": 46
+        },
+        {
+          "text": "Embeddings\nAn embedding turns a piece of text into a list of numbers called a vector. Texts with similar meaning should end up close together in vector space. A trained neural encoder learns this from large amounts of text. A cheaper alternative is a hashed embedding, which maps each word to a fixed position in the vector with a hash function. A hashed embedding is fast and deterministic, but it only captures word overlap and cannot understand that \"cost\" and \"price\" are related.",
+          "page": 1,
+          "section": "Embeddings",
+          "chunk_index": 1,
+          "char_count": 485,
+          "token_count": 108
+        },
+        {
+          "text": "Cosine similarity\nDense retrieval compares the query vector with every chunk vector using cosine similarity. Cosine similarity measures the angle between two vectors, so it ignores their length. A score of 1 means the vectors point in the same direction, 0 means they are unrelated, and negative values mean they point apart. When vectors are normalised to unit length, cosine similarity is simply the dot product.",
+          "page": 1,
+          "section": "Cosine similarity",
+          "chunk_index": 2,
+          "char_count": 415,
+          "token_count": 86
+        },
+        {
+          "text": "BM25 keyword retrieval\nBM25 scores a passage by the query words it contains. Rare words count for more than common words, which is the idea behind inverse document frequency. The term frequency component rewards repeated words, but with diminishing returns controlled by a parameter usually called k1. A second parameter, b, normalises for passage length so that long passages are not favoured only for being long. BM25 is excellent at exact names, codes and technical terms.",
+          "page": 1,
+          "section": "BM25 keyword retrieval",
+          "chunk_index": 3,
+          "char_count": 476,
+          "token_count": 99
+        },
+        {
+          "text": "Dense versus keyword retrieval\nDense retrieval finds passages that mean the same thing even when they use different words. Keyword retrieval finds passages that contain the exact words of the query. Each fails where the other succeeds. A dense method can miss a rare identifier, and BM25 can miss a paraphrase. For that reason production systems rarely rely on only one of them.",
+          "page": 1,
+          "section": "Dense versus keyword retrieval",
+          "chunk_index": 4,
+          "char_count": 379,
+          "token_count": 82
+        },
+        {
+          "text": "Hybrid retrieval\nHybrid retrieval blends the dense score and the BM25 score into one number. Both scores are first scaled to a common range, then combined with a weight. A weight of 0.5 treats both methods equally, and moving the weight towards dense favours meaning over exact words. Tuning this weight on a labelled dataset is better than guessing it.",
+          "page": 1,
+          "section": "Hybrid retrieval",
+          "chunk_index": 5,
+          "char_count": 354,
+          "token_count": 78
+        },
+        {
+          "text": "Reciprocal Rank Fusion\nReciprocal Rank Fusion, or RRF, combines rankings instead of scores. Each passage receives 1 divided by the sum of a constant k and its rank in each list, and the contributions are added up. The constant is commonly 60. Because RRF only looks at positions, it needs no score normalisation, and it is robust when the two methods produce scores on very different scales.",
+          "page": 1,
+          "section": "Reciprocal Rank Fusion",
+          "chunk_index": 6,
+          "char_count": 392,
+          "token_count": 87
+        },
+        {
+          "text": "Metadata filters\nBefore scoring, the candidate pool can be narrowed by document, section or page range. Filtering first makes retrieval faster and keeps the evidence inside the part of the knowledge base the user cares about.",
+          "page": 1,
+          "section": "Metadata filters",
+          "chunk_index": 7,
+          "char_count": 226,
+          "token_count": 47
+        }
+      ]
+    },
+    {
+      "document": "vector-search.md",
+      "input_sha256": "fbdd00c1f605382fca022a6041c0afadcd9e53df03cfd984111d03c583fc57ea",
+      "config_label": "small-300-50",
+      "config": {
+        "chunking_strategy": "fixed",
+        "chunk_size": 300,
+        "chunk_overlap": 50
+      },
+      "stats": {
+        "count": 12,
+        "avg_chars": 295,
+        "avg_tokens": 64,
+        "sections": 0,
+        "pages": 1
+      },
+      "chunks": [
+        {
+          "text": "# Vector Search and Retrieval Methods\nThis note explains how a retrieval engine finds passages that match a question. It covers embeddings, cosine similarity, keyword scoring, and the ways the two families of methods are combined.\n## Embeddings\nAn embedding turns a piece of text into a list of nu",
+          "page": 1,
+          "section": "",
+          "chunk_index": 0,
+          "char_count": 300,
+          "token_count": 65
+        },
+        {
+          "text": "embedding turns a piece of text into a list of numbers called a vector. Texts with similar meaning should end up close together in vector space. A trained neural encoder learns this from large amounts of text. A cheaper alternative is a hashed embedding, which maps each word to a fixed position in",
+          "page": 1,
+          "section": "",
+          "chunk_index": 1,
+          "char_count": 298,
+          "token_count": 69
+        },
+        {
+          "text": "ding, which maps each word to a fixed position in the vector with a hash function. A hashed embedding is fast and deterministic, but it only captures word overlap and cannot understand that \"cost\" and \"price\" are related.\n## Cosine similarity\nDense retrieval compares the query vector with every ch",
+          "page": 1,
+          "section": "",
+          "chunk_index": 2,
+          "char_count": 300,
+          "token_count": 65
+        },
+        {
+          "text": "retrieval compares the query vector with every chunk vector using cosine similarity. Cosine similarity measures the angle between two vectors, so it ignores their length. A score of 1 means the vectors point in the same direction, 0 means they are unrelated, and negative values mean they point apar",
+          "page": 1,
+          "section": "",
+          "chunk_index": 3,
+          "char_count": 299,
+          "token_count": 64
+        },
+        {
+          "text": "nrelated, and negative values mean they point apart. When vectors are normalised to unit length, cosine similarity is simply the dot product.\n## BM25 keyword retrieval\nBM25 scores a passage by the query words it contains. Rare words count for more than common words, which is the idea behind invers",
+          "page": 1,
+          "section": "",
+          "chunk_index": 4,
+          "char_count": 300,
+          "token_count": 65
+        },
+        {
+          "text": "than common words, which is the idea behind inverse document frequency. The term frequency component rewards repeated words, but with diminishing returns controlled by a parameter usually called k1. A second parameter, b, normalises for passage length so that long passages are not favoured only for",
+          "page": 1,
+          "section": "",
+          "chunk_index": 5,
+          "char_count": 299,
+          "token_count": 60
+        },
+        {
+          "text": "h so that long passages are not favoured only for being long. BM25 is excellent at exact names, codes and technical terms.\n## Dense versus keyword retrieval\nDense retrieval finds passages that mean the same thing even when they use different words. Keyword retrieval finds passages that contain the",
+          "page": 1,
+          "section": "",
+          "chunk_index": 6,
+          "char_count": 300,
+          "token_count": 64
+        },
+        {
+          "text": "Keyword retrieval finds passages that contain the exact words of the query. Each fails where the other succeeds. A dense method can miss a rare identifier, and BM25 can miss a paraphrase. For that reason production systems rarely rely on only one of them.\n## Hybrid retrieval\nHybrid retrieval blen",
+          "page": 1,
+          "section": "",
+          "chunk_index": 7,
+          "char_count": 299,
+          "token_count": 65
+        },
+        {
+          "text": "them.\n## Hybrid retrieval\nHybrid retrieval blends the dense score and the BM25 score into one number. Both scores are first scaled to a common range, then combined with a weight. A weight of 0.5 treats both methods equally, and moving the weight towards dense favours meaning over exact words. Tun",
+          "page": 1,
+          "section": "",
+          "chunk_index": 8,
+          "char_count": 299,
+          "token_count": 66
+        },
+        {
+          "text": "owards dense favours meaning over exact words. Tuning this weight on a labelled dataset is better than guessing it.\n## Reciprocal Rank Fusion\nReciprocal Rank Fusion, or RRF, combines rankings instead of scores. Each passage receives 1 divided by the sum of a constant k and its rank in each list, a",
+          "page": 1,
+          "section": "",
+          "chunk_index": 9,
+          "char_count": 300,
+          "token_count": 68
+        },
+        {
+          "text": "e sum of a constant k and its rank in each list, and the contributions are added up. The constant is commonly 60. Because RRF only looks at positions, it needs no score normalisation, and it is robust when the two methods produce scores on very different scales.\n## Metadata filters\nBefore scoring,",
+          "page": 1,
+          "section": "",
+          "chunk_index": 10,
+          "char_count": 300,
+          "token_count": 69
+        },
+        {
+          "text": "rent scales.\n## Metadata filters\nBefore scoring, the candidate pool can be narrowed by document, section or page range. Filtering first makes retrieval faster and keeps the evidence inside the part of the knowledge base the user cares about.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 11,
+          "char_count": 243,
+          "token_count": 51
+        }
+      ]
+    },
+    {
+      "document": "vector-search.md",
+      "input_sha256": "fbdd00c1f605382fca022a6041c0afadcd9e53df03cfd984111d03c583fc57ea",
+      "config_label": "small-300-50",
+      "config": {
+        "chunking_strategy": "recursive",
+        "chunk_size": 300,
+        "chunk_overlap": 50
+      },
+      "stats": {
+        "count": 17,
+        "avg_chars": 245,
+        "avg_tokens": 53,
+        "sections": 0,
+        "pages": 1
+      },
+      "chunks": [
+        {
+          "text": "# Vector Search and Retrieval Methods\nThis note explains how a retrieval engine finds passages that match a question. It covers embeddings, cosine similarity, keyword scoring, and the ways the two families of methods are combined.\n## Embeddings",
+          "page": 1,
+          "section": "",
+          "chunk_index": 0,
+          "char_count": 246,
+          "token_count": 49
+        },
+        {
+          "text": "o families of methods are combined.\n## Embeddings\nAn embedding turns a piece of text into a list of numbers called a vector. Texts with similar meaning should end up close together in vector space. A trained neural encoder learns this from large amounts of text.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 1,
+          "char_count": 264,
+          "token_count": 60
+        },
+        {
+          "text": "al encoder learns this from large amounts of text.\nal encoder learns this from large amounts of text. A cheaper alternative is a hashed embedding, which maps each word to a fixed position in the vector with a hash function.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 2,
+          "char_count": 224,
+          "token_count": 52
+        },
+        {
+          "text": "fixed position in the vector with a hash function.\nfixed position in the vector with a hash function. A hashed embedding is fast and deterministic, but it only captures word overlap and cannot understand that \"cost\" and \"price\" are related.\n## Cosine similarity",
+          "page": 1,
+          "section": "",
+          "chunk_index": 3,
+          "char_count": 263,
+          "token_count": 56
+        },
+        {
+          "text": "st\" and \"price\" are related.\n## Cosine similarity\nDense retrieval compares the query vector with every chunk vector using cosine similarity. Cosine similarity measures the angle between two vectors, so it ignores their length.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 4,
+          "char_count": 228,
+          "token_count": 44
+        },
+        {
+          "text": "e between two vectors, so it ignores their length.\ne between two vectors, so it ignores their length. A score of 1 means the vectors point in the same direction, 0 means they are unrelated, and negative values mean they point apart. When vectors are normalised to unit length, cosine similarity is simply the dot product.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 5,
+          "char_count": 322,
+          "token_count": 73
+        },
+        {
+          "text": "ngth, cosine similarity is simply the dot product.\n## BM25 keyword retrieval",
+          "page": 1,
+          "section": "",
+          "chunk_index": 6,
+          "char_count": 77,
+          "token_count": 16
+        },
+        {
+          "text": "simply the dot product.\n## BM25 keyword retrieval\nBM25 scores a passage by the query words it contains. Rare words count for more than common words, which is the idea behind inverse document frequency. The term frequency component rewards repeated words, but with diminishing returns controlled by a parameter usually called k1.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 7,
+          "char_count": 330,
+          "token_count": 68
+        },
+        {
+          "text": "turns controlled by a parameter usually called k1.\nturns controlled by a parameter usually called k1. A second parameter, b, normalises for passage length so that long passages are not favoured only for being long. BM25 is excellent at exact names, codes and technical terms.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 8,
+          "char_count": 276,
+          "token_count": 59
+        },
+        {
+          "text": "cellent at exact names, codes and technical terms.\n## Dense versus keyword retrieval",
+          "page": 1,
+          "section": "",
+          "chunk_index": 9,
+          "char_count": 85,
+          "token_count": 17
+        },
+        {
+          "text": "echnical terms.\n## Dense versus keyword retrieval\nDense retrieval finds passages that mean the same thing even when they use different words. Keyword retrieval finds passages that contain the exact words of the query. Each fails where the other succeeds. A dense method can miss a rare identifier, and BM25 can miss a paraphrase.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 10,
+          "char_count": 331,
+          "token_count": 70
+        },
+        {
+          "text": "a rare identifier, and BM25 can miss a paraphrase.\na rare identifier, and BM25 can miss a paraphrase. For that reason production systems rarely rely on only one of them.\n## Hybrid retrieval",
+          "page": 1,
+          "section": "",
+          "chunk_index": 11,
+          "char_count": 191,
+          "token_count": 43
+        },
+        {
+          "text": "ely rely on only one of them.\n## Hybrid retrieval\nHybrid retrieval blends the dense score and the BM25 score into one number. Both scores are first scaled to a common range, then combined with a weight. A weight of 0.5 treats both methods equally, and moving the weight towards dense favours meaning over exact words.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 12,
+          "char_count": 319,
+          "token_count": 73
+        },
+        {
+          "text": "ht towards dense favours meaning over exact words.\nht towards dense favours meaning over exact words. Tuning this weight on a labelled dataset is better than guessing it.\n## Reciprocal Rank Fusion",
+          "page": 1,
+          "section": "",
+          "chunk_index": 13,
+          "char_count": 198,
+          "token_count": 42
+        },
+        {
+          "text": "etter than guessing it.\n## Reciprocal Rank Fusion\nReciprocal Rank Fusion, or RRF, combines rankings instead of scores. Each passage receives 1 divided by the sum of a constant k and its rank in each list, and the contributions are added up. The constant is commonly 60.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 14,
+          "char_count": 271,
+          "token_count": 61
+        },
+        {
+          "text": "butions are added up. The constant is commonly 60.\nbutions are added up. The constant is commonly 60. Because RRF only looks at positions, it needs no score normalisation, and it is robust when the two methods produce scores on very different scales.\n## Metadata filters",
+          "page": 1,
+          "section": "",
+          "chunk_index": 15,
+          "char_count": 272,
+          "token_count": 60
+        },
+        {
+          "text": "res on very different scales.\n## Metadata filters\nBefore scoring, the candidate pool can be narrowed by document, section or page range. Filtering first makes retrieval faster and keeps the evidence inside the part of the knowledge base the user cares about.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 16,
+          "char_count": 260,
+          "token_count": 55
+        }
+      ]
+    },
+    {
+      "document": "vector-search.md",
+      "input_sha256": "fbdd00c1f605382fca022a6041c0afadcd9e53df03cfd984111d03c583fc57ea",
+      "config_label": "small-300-50",
+      "config": {
+        "chunking_strategy": "structure",
+        "chunk_size": 300,
+        "chunk_overlap": 50
+      },
+      "stats": {
+        "count": 16,
+        "avg_chars": 246,
+        "avg_tokens": 52,
+        "sections": 8,
+        "pages": 1
+      },
+      "chunks": [
+        {
+          "text": "Vector Search and Retrieval Methods\nThis note explains how a retrieval engine finds passages that match a question. It covers embeddings, cosine similarity, keyword scoring, and the ways the two families of methods are combined.",
+          "page": 1,
+          "section": "Vector Search and Retrieval Methods",
+          "chunk_index": 0,
+          "char_count": 229,
+          "token_count": 46
+        },
+        {
+          "text": "Embeddings\nAn embedding turns a piece of text into a list of numbers called a vector. Texts with similar meaning should end up close together in vector space. A trained neural encoder learns this from large amounts of text.",
+          "page": 1,
+          "section": "Embeddings",
+          "chunk_index": 1,
+          "char_count": 224,
+          "token_count": 51
+        },
+        {
+          "text": "Embeddings\nal encoder learns this from large amounts of text.\nal encoder learns this from large amounts of text. A cheaper alternative is a hashed embedding, which maps each word to a fixed position in the vector with a hash function.",
+          "page": 1,
+          "section": "Embeddings",
+          "chunk_index": 2,
+          "char_count": 236,
+          "token_count": 53
+        },
+        {
+          "text": "Embeddings\nfixed position in the vector with a hash function.\nfixed position in the vector with a hash function. A hashed embedding is fast and deterministic, but it only captures word overlap and cannot understand that \"cost\" and \"price\" are related.",
+          "page": 1,
+          "section": "Embeddings",
+          "chunk_index": 3,
+          "char_count": 253,
+          "token_count": 53
+        },
+        {
+          "text": "Cosine similarity\nDense retrieval compares the query vector with every chunk vector using cosine similarity. Cosine similarity measures the angle between two vectors, so it ignores their length.",
+          "page": 1,
+          "section": "Cosine similarity",
+          "chunk_index": 4,
+          "char_count": 195,
+          "token_count": 36
+        },
+        {
+          "text": "Cosine similarity\ne between two vectors, so it ignores their length.\ne between two vectors, so it ignores their length. A score of 1 means the vectors point in the same direction, 0 means they are unrelated, and negative values mean they point apart. When vectors are normalised to unit length, cosine similarity is simply the dot product.",
+          "page": 1,
+          "section": "Cosine similarity",
+          "chunk_index": 5,
+          "char_count": 341,
+          "token_count": 75
+        },
+        {
+          "text": "BM25 keyword retrieval\nBM25 scores a passage by the query words it contains. Rare words count for more than common words, which is the idea behind inverse document frequency.",
+          "page": 1,
+          "section": "BM25 keyword retrieval",
+          "chunk_index": 6,
+          "char_count": 175,
+          "token_count": 38
+        },
+        {
+          "text": "BM25 keyword retrieval\nich is the idea behind inverse document frequency.\nich is the idea behind inverse document frequency. The term frequency component rewards repeated words, but with diminishing returns controlled by a parameter usually called k1.",
+          "page": 1,
+          "section": "BM25 keyword retrieval",
+          "chunk_index": 7,
+          "char_count": 253,
+          "token_count": 48
+        },
+        {
+          "text": "BM25 keyword retrieval\nturns controlled by a parameter usually called k1.\nturns controlled by a parameter usually called k1. A second parameter, b, normalises for passage length so that long passages are not favoured only for being long. BM25 is excellent at exact names, codes and technical terms.",
+          "page": 1,
+          "section": "BM25 keyword retrieval",
+          "chunk_index": 8,
+          "char_count": 300,
+          "token_count": 62
+        },
+        {
+          "text": "Dense versus keyword retrieval\nDense retrieval finds passages that mean the same thing even when they use different words. Keyword retrieval finds passages that contain the exact words of the query. Each fails where the other succeeds.",
+          "page": 1,
+          "section": "Dense versus keyword retrieval",
+          "chunk_index": 9,
+          "char_count": 236,
+          "token_count": 48
+        },
+        {
+          "text": "Dense versus keyword retrieval\nof the query. Each fails where the other succeeds.\nof the query. Each fails where the other succeeds. A dense method can miss a rare identifier, and BM25 can miss a paraphrase. For that reason production systems rarely rely on only one of them.",
+          "page": 1,
+          "section": "Dense versus keyword retrieval",
+          "chunk_index": 10,
+          "char_count": 277,
+          "token_count": 62
+        },
+        {
+          "text": "Hybrid retrieval\nHybrid retrieval blends the dense score and the BM25 score into one number. Both scores are first scaled to a common range, then combined with a weight. A weight of 0.5 treats both methods equally, and moving the weight towards dense favours meaning over exact words.",
+          "page": 1,
+          "section": "Hybrid retrieval",
+          "chunk_index": 11,
+          "char_count": 285,
+          "token_count": 62
+        },
+        {
+          "text": "Hybrid retrieval\nht towards dense favours meaning over exact words.\nht towards dense favours meaning over exact words. Tuning this weight on a labelled dataset is better than guessing it.",
+          "page": 1,
+          "section": "Hybrid retrieval",
+          "chunk_index": 12,
+          "char_count": 189,
+          "token_count": 39
+        },
+        {
+          "text": "Reciprocal Rank Fusion\nReciprocal Rank Fusion, or RRF, combines rankings instead of scores. Each passage receives 1 divided by the sum of a constant k and its rank in each list, and the contributions are added up. The constant is commonly 60.",
+          "page": 1,
+          "section": "Reciprocal Rank Fusion",
+          "chunk_index": 13,
+          "char_count": 243,
+          "token_count": 55
+        },
+        {
+          "text": "Reciprocal Rank Fusion\nbutions are added up. The constant is commonly 60.\nbutions are added up. The constant is commonly 60. Because RRF only looks at positions, it needs no score normalisation, and it is robust when the two methods produce scores on very different scales.",
+          "page": 1,
+          "section": "Reciprocal Rank Fusion",
+          "chunk_index": 14,
+          "char_count": 275,
+          "token_count": 60
+        },
+        {
+          "text": "Metadata filters\nBefore scoring, the candidate pool can be narrowed by document, section or page range. Filtering first makes retrieval faster and keeps the evidence inside the part of the knowledge base the user cares about.",
+          "page": 1,
+          "section": "Metadata filters",
+          "chunk_index": 15,
+          "char_count": 226,
+          "token_count": 47
+        }
+      ]
+    },
+    {
+      "document": "evaluation-guide.docx",
+      "input_sha256": "25c9d2da039a7363768223240997b6fd55e74c4c0adadaaec85e8f949749ebfa",
+      "config_label": "kb-default",
+      "config": {
+        "chunking_strategy": "fixed",
+        "chunk_size": 800,
+        "chunk_overlap": 120
+      },
+      "stats": {
+        "count": 5,
+        "avg_chars": 720,
+        "avg_tokens": 154,
+        "sections": 0,
+        "pages": 1
+      },
+      "chunks": [
+        {
+          "text": "Evaluating Retrieval Quality\n1. Introduction\nA retrieval system should be judged by numbers, not by impressions. This guide describes how to build a small evaluation dataset and which metrics to compute from it. All metrics are computed per question and then averaged across the dataset.\n2. Building an evaluation dataset\nAn evaluation dataset is a list of questions. Each question is paired with the documents or passages that should be retrieved for it, called the relevance labels. An optional expected answer can be stored for answer-quality checks. Twenty well-chosen questions are enough to see large differences between configurations, but they are too few to detect small ones.\nQuestions should reflect real use. Include easy lookups, questions that need two documents, and at least one",
+          "page": 1,
+          "section": "",
+          "chunk_index": 0,
+          "char_count": 799,
+          "token_count": 161
+        },
+        {
+          "text": "all ones.\nQuestions should reflect real use. Include easy lookups, questions that need two documents, and at least one question that the documents cannot answer, so that the system is also tested on knowing when to say that the evidence is insufficient.\n3. Precision at K\nPrecision at K is the fraction of the top K retrieved passages that are relevant. If five of the top six results are relevant, precision at six is 0.83. Precision rewards a clean result list and penalises noise, but it does not care whether all of the relevant passages were found.\n4. Recall at K\nRecall at K is the fraction of all relevant items that appear in the top K results. If a question has two relevant documents and only one is retrieved, recall is 0.5. Recall matters when the answer needs several pieces of evid",
+          "page": 1,
+          "section": "",
+          "chunk_index": 1,
+          "char_count": 800,
+          "token_count": 186
+        },
+        {
+          "text": "relevant documents and only one is retrieved, recall is 0.5. Recall matters when the answer needs several pieces of evidence, because a missing piece leads to an incomplete answer.\n5. Mean Average Precision\nAverage precision looks at every position where a relevant item appears and averages the precision at those positions. Mean Average Precision, or MAP, is the mean of this value over all questions. It rewards systems that place relevant items early and that find many of them.\n6. Mean Reciprocal Rank\nThe reciprocal rank of a question is 1 divided by the position of the first relevant result. If the first relevant passage is third, the reciprocal rank is one third. Mean Reciprocal Rank, or MRR, averages this over all questions. It suits tasks where one good passage is enough.\n7. Norma",
+          "page": 1,
+          "section": "",
+          "chunk_index": 2,
+          "char_count": 800,
+          "token_count": 174
+        },
+        {
+          "text": "an Reciprocal Rank, or MRR, averages this over all questions. It suits tasks where one good passage is enough.\n7. Normalised Discounted Cumulative Gain\nnDCG gives each relevant result a gain that shrinks with its position, using a logarithmic discount. The total is divided by the best possible total for the same question, so the score always lies between 0 and 1. A value of 1 means every relevant item was ranked ahead of all irrelevant ones.\n8. Comparing configurations\nTo decide whether hybrid retrieval beats dense retrieval, run both on the same dataset and compare the same metrics. Change one setting at a time, such as the chunking strategy, the embedding model, or the use of reranking, so that any difference can be attributed to that setting. Record the configuration with every run,",
+          "page": 1,
+          "section": "",
+          "chunk_index": 3,
+          "char_count": 800,
+          "token_count": 174
+        },
+        {
+          "text": "the use of reranking, so that any difference can be attributed to that setting. Record the configuration with every run, because a score without its configuration cannot be reproduced.\nA known limitation is label granularity. When relevance labels name whole documents, every chunk of that document counts as relevant, so the metrics describe document-level retrieval and not passage-level retrieval.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 4,
+          "char_count": 401,
+          "token_count": 77
+        }
+      ]
+    },
+    {
+      "document": "evaluation-guide.docx",
+      "input_sha256": "25c9d2da039a7363768223240997b6fd55e74c4c0adadaaec85e8f949749ebfa",
+      "config_label": "kb-default",
+      "config": {
+        "chunking_strategy": "recursive",
+        "chunk_size": 800,
+        "chunk_overlap": 120
+      },
+      "stats": {
+        "count": 5,
+        "avg_chars": 720,
+        "avg_tokens": 156,
+        "sections": 0,
+        "pages": 1
+      },
+      "chunks": [
+        {
+          "text": "Evaluating Retrieval Quality\n1. Introduction\nA retrieval system should be judged by numbers, not by impressions. This guide describes how to build a small evaluation dataset and which metrics to compute from it. All metrics are computed per question and then averaged across the dataset.\n2. Building an evaluation dataset\nAn evaluation dataset is a list of questions. Each question is paired with the documents or passages that should be retrieved for it, called the relevance labels. An optional expected answer can be stored for answer-quality checks. Twenty well-chosen questions are enough to see large differences between configurations, but they are too few to detect small ones.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 0,
+          "char_count": 689,
+          "token_count": 139
+        },
+        {
+          "text": "-chosen questions are enough to see large differences between configurations, but they are too few to detect small ones.\nQuestions should reflect real use. Include easy lookups, questions that need two documents, and at least one question that the documents cannot answer, so that the system is also tested on knowing when to say that the evidence is insufficient.\n3. Precision at K\nPrecision at K is the fraction of the top K retrieved passages that are relevant. If five of the top six results are relevant, precision at six is 0.83. Precision rewards a clean result list and penalises noise, but it does not care whether all of the relevant passages were found.\n4. Recall at K",
+          "page": 1,
+          "section": "",
+          "chunk_index": 1,
+          "char_count": 683,
+          "token_count": 153
+        },
+        {
+          "text": "n result list and penalises noise, but it does not care whether all of the relevant passages were found.\n4. Recall at K\nRecall at K is the fraction of all relevant items that appear in the top K results. If a question has two relevant documents and only one is retrieved, recall is 0.5. Recall matters when the answer needs several pieces of evidence, because a missing piece leads to an incomplete answer.\n5. Mean Average Precision\nAverage precision looks at every position where a relevant item appears and averages the precision at those positions. Mean Average Precision, or MAP, is the mean of this value over all questions. It rewards systems that place relevant items early and that find many of them.\n6. Mean Reciprocal Rank",
+          "page": 1,
+          "section": "",
+          "chunk_index": 2,
+          "char_count": 737,
+          "token_count": 166
+        },
+        {
+          "text": "r all questions. It rewards systems that place relevant items early and that find many of them.\n6. Mean Reciprocal Rank\nThe reciprocal rank of a question is 1 divided by the position of the first relevant result. If the first relevant passage is third, the reciprocal rank is one third. Mean Reciprocal Rank, or MRR, averages this over all questions. It suits tasks where one good passage is enough.\n7. Normalised Discounted Cumulative Gain\nnDCG gives each relevant result a gain that shrinks with its position, using a logarithmic discount. The total is divided by the best possible total for the same question, so the score always lies between 0 and 1. A value of 1 means every relevant item was ranked ahead of all irrelevant ones.\n8. Comparing configurations",
+          "page": 1,
+          "section": "",
+          "chunk_index": 3,
+          "char_count": 767,
+          "token_count": 170
+        },
+        {
+          "text": "en 0 and 1. A value of 1 means every relevant item was ranked ahead of all irrelevant ones.\n8. Comparing configurations\nTo decide whether hybrid retrieval beats dense retrieval, run both on the same dataset and compare the same metrics. Change one setting at a time, such as the chunking strategy, the embedding model, or the use of reranking, so that any difference can be attributed to that setting. Record the configuration with every run, because a score without its configuration cannot be reproduced.\nA known limitation is label granularity. When relevance labels name whole documents, every chunk of that document counts as relevant, so the metrics describe document-level retrieval and not passage-level retrieval.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 4,
+          "char_count": 725,
+          "token_count": 150
+        }
+      ]
+    },
+    {
+      "document": "evaluation-guide.docx",
+      "input_sha256": "25c9d2da039a7363768223240997b6fd55e74c4c0adadaaec85e8f949749ebfa",
+      "config_label": "kb-default",
+      "config": {
+        "chunking_strategy": "structure",
+        "chunk_size": 800,
+        "chunk_overlap": 120
+      },
+      "stats": {
+        "count": 8,
+        "avg_chars": 382,
+        "avg_tokens": 82,
+        "sections": 8,
+        "pages": 1
+      },
+      "chunks": [
+        {
+          "text": "Introduction\nA retrieval system should be judged by numbers, not by impressions. This guide describes how to build a small evaluation dataset and which metrics to compute from it. All metrics are computed per question and then averaged across the dataset.",
+          "page": 1,
+          "section": "Introduction",
+          "chunk_index": 0,
+          "char_count": 256,
+          "token_count": 53
+        },
+        {
+          "text": "Building an evaluation dataset\nAn evaluation dataset is a list of questions. Each question is paired with the documents or passages that should be retrieved for it, called the relevance labels. An optional expected answer can be stored for answer-quality checks. Twenty well-chosen questions are enough to see large differences between configurations, but they are too few to detect small ones.\nQuestions should reflect real use. Include easy lookups, questions that need two documents, and at least one question that the documents cannot answer, so that the system is also tested on knowing when to say that the evidence is insufficient.",
+          "page": 1,
+          "section": "Building an evaluation dataset",
+          "chunk_index": 1,
+          "char_count": 640,
+          "token_count": 131
+        },
+        {
+          "text": "Precision at K\nPrecision at K is the fraction of the top K retrieved passages that are relevant. If five of the top six results are relevant, precision at six is 0.83. Precision rewards a clean result list and penalises noise, but it does not care whether all of the relevant passages were found.",
+          "page": 1,
+          "section": "Precision at K",
+          "chunk_index": 2,
+          "char_count": 297,
+          "token_count": 70
+        },
+        {
+          "text": "Recall at K\nRecall at K is the fraction of all relevant items that appear in the top K results. If a question has two relevant documents and only one is retrieved, recall is 0.5. Recall matters when the answer needs several pieces of evidence, because a missing piece leads to an incomplete answer.",
+          "page": 1,
+          "section": "Recall at K",
+          "chunk_index": 3,
+          "char_count": 299,
+          "token_count": 70
+        },
+        {
+          "text": "Mean Average Precision\nAverage precision looks at every position where a relevant item appears and averages the precision at those positions. Mean Average Precision, or MAP, is the mean of this value over all questions. It rewards systems that place relevant items early and that find many of them.",
+          "page": 1,
+          "section": "Mean Average Precision",
+          "chunk_index": 4,
+          "char_count": 299,
+          "token_count": 64
+        },
+        {
+          "text": "Mean Reciprocal Rank\nThe reciprocal rank of a question is 1 divided by the position of the first relevant result. If the first relevant passage is third, the reciprocal rank is one third. Mean Reciprocal Rank, or MRR, averages this over all questions. It suits tasks where one good passage is enough.",
+          "page": 1,
+          "section": "Mean Reciprocal Rank",
+          "chunk_index": 5,
+          "char_count": 301,
+          "token_count": 68
+        },
+        {
+          "text": "Normalised Discounted Cumulative Gain\nnDCG gives each relevant result a gain that shrinks with its position, using a logarithmic discount. The total is divided by the best possible total for the same question, so the score always lies between 0 and 1. A value of 1 means every relevant item was ranked ahead of all irrelevant ones.",
+          "page": 1,
+          "section": "Normalised Discounted Cumulative Gain",
+          "chunk_index": 6,
+          "char_count": 332,
+          "token_count": 74
+        },
+        {
+          "text": "Comparing configurations\nTo decide whether hybrid retrieval beats dense retrieval, run both on the same dataset and compare the same metrics. Change one setting at a time, such as the chunking strategy, the embedding model, or the use of reranking, so that any difference can be attributed to that setting. Record the configuration with every run, because a score without its configuration cannot be reproduced.\nA known limitation is label granularity. When relevance labels name whole documents, every chunk of that document counts as relevant, so the metrics describe document-level retrieval and not passage-level retrieval.",
+          "page": 1,
+          "section": "Comparing configurations",
+          "chunk_index": 7,
+          "char_count": 629,
+          "token_count": 124
+        }
+      ]
+    },
+    {
+      "document": "evaluation-guide.docx",
+      "input_sha256": "25c9d2da039a7363768223240997b6fd55e74c4c0adadaaec85e8f949749ebfa",
+      "config_label": "small-300-50",
+      "config": {
+        "chunking_strategy": "fixed",
+        "chunk_size": 300,
+        "chunk_overlap": 50
+      },
+      "stats": {
+        "count": 13,
+        "avg_chars": 286,
+        "avg_tokens": 62,
+        "sections": 0,
+        "pages": 1
+      },
+      "chunks": [
+        {
+          "text": "Evaluating Retrieval Quality\n1. Introduction\nA retrieval system should be judged by numbers, not by impressions. This guide describes how to build a small evaluation dataset and which metrics to compute from it. All metrics are computed per question and then averaged across the dataset.\n2. Buildi",
+          "page": 1,
+          "section": "",
+          "chunk_index": 0,
+          "char_count": 300,
+          "token_count": 61
+        },
+        {
+          "text": "n and then averaged across the dataset.\n2. Building an evaluation dataset\nAn evaluation dataset is a list of questions. Each question is paired with the documents or passages that should be retrieved for it, called the relevance labels. An optional expected answer can be stored for answer-quality",
+          "page": 1,
+          "section": "",
+          "chunk_index": 1,
+          "char_count": 299,
+          "token_count": 62
+        },
+        {
+          "text": "expected answer can be stored for answer-quality checks. Twenty well-chosen questions are enough to see large differences between configurations, but they are too few to detect small ones.\nQuestions should reflect real use. Include easy lookups, questions that need two documents, and at least one",
+          "page": 1,
+          "section": "",
+          "chunk_index": 2,
+          "char_count": 298,
+          "token_count": 59
+        },
+        {
+          "text": "estions that need two documents, and at least one question that the documents cannot answer, so that the system is also tested on knowing when to say that the evidence is insufficient.\n3. Precision at K\nPrecision at K is the fraction of the top K retrieved passages that are relevant. If five of th",
+          "page": 1,
+          "section": "",
+          "chunk_index": 3,
+          "char_count": 300,
+          "token_count": 72
+        },
+        {
+          "text": "etrieved passages that are relevant. If five of the top six results are relevant, precision at six is 0.83. Precision rewards a clean result list and penalises noise, but it does not care whether all of the relevant passages were found.\n4. Recall at K\nRecall at K is the fraction of all relevant it",
+          "page": 1,
+          "section": "",
+          "chunk_index": 4,
+          "char_count": 300,
+          "token_count": 72
+        },
+        {
+          "text": "K\nRecall at K is the fraction of all relevant items that appear in the top K results. If a question has two relevant documents and only one is retrieved, recall is 0.5. Recall matters when the answer needs several pieces of evidence, because a missing piece leads to an incomplete answer.\n5. Mean",
+          "page": 1,
+          "section": "",
+          "chunk_index": 5,
+          "char_count": 298,
+          "token_count": 70
+        },
+        {
+          "text": "ing piece leads to an incomplete answer.\n5. Mean Average Precision\nAverage precision looks at every position where a relevant item appears and averages the precision at those positions. Mean Average Precision, or MAP, is the mean of this value over all questions. It rewards systems that place rele",
+          "page": 1,
+          "section": "",
+          "chunk_index": 6,
+          "char_count": 300,
+          "token_count": 64
+        },
+        {
+          "text": "all questions. It rewards systems that place relevant items early and that find many of them.\n6. Mean Reciprocal Rank\nThe reciprocal rank of a question is 1 divided by the position of the first relevant result. If the first relevant passage is third, the reciprocal rank is one third. Mean Recipro",
+          "page": 1,
+          "section": "",
+          "chunk_index": 7,
+          "char_count": 299,
+          "token_count": 68
+        },
+        {
+          "text": "rd, the reciprocal rank is one third. Mean Reciprocal Rank, or MRR, averages this over all questions. It suits tasks where one good passage is enough.\n7. Normalised Discounted Cumulative Gain\nnDCG gives each relevant result a gain that shrinks with its position, using a logarithmic discount. The t",
+          "page": 1,
+          "section": "",
+          "chunk_index": 8,
+          "char_count": 300,
+          "token_count": 64
+        },
+        {
+          "text": "its position, using a logarithmic discount. The total is divided by the best possible total for the same question, so the score always lies between 0 and 1. A value of 1 means every relevant item was ranked ahead of all irrelevant ones.\n8. Comparing configurations\nTo decide whether hybrid retriev",
+          "page": 1,
+          "section": "",
+          "chunk_index": 9,
+          "char_count": 299,
+          "token_count": 66
+        },
+        {
+          "text": "g configurations\nTo decide whether hybrid retrieval beats dense retrieval, run both on the same dataset and compare the same metrics. Change one setting at a time, such as the chunking strategy, the embedding model, or the use of reranking, so that any difference can be attributed to that setting.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 10,
+          "char_count": 299,
+          "token_count": 65
+        },
+        {
+          "text": "any difference can be attributed to that setting. Record the configuration with every run, because a score without its configuration cannot be reproduced.\nA known limitation is label granularity. When relevance labels name whole documents, every chunk of that document counts as relevant, so the met",
+          "page": 1,
+          "section": "",
+          "chunk_index": 11,
+          "char_count": 300,
+          "token_count": 60
+        },
+        {
+          "text": "nk of that document counts as relevant, so the metrics describe document-level retrieval and not passage-level retrieval.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 12,
+          "char_count": 121,
+          "token_count": 22
+        }
+      ]
+    },
+    {
+      "document": "evaluation-guide.docx",
+      "input_sha256": "25c9d2da039a7363768223240997b6fd55e74c4c0adadaaec85e8f949749ebfa",
+      "config_label": "small-300-50",
+      "config": {
+        "chunking_strategy": "recursive",
+        "chunk_size": 300,
+        "chunk_overlap": 50
+      },
+      "stats": {
+        "count": 19,
+        "avg_chars": 217,
+        "avg_tokens": 47,
+        "sections": 0,
+        "pages": 1
+      },
+      "chunks": [
+        {
+          "text": "Evaluating Retrieval Quality\n1. Introduction\nA retrieval system should be judged by numbers, not by impressions. This guide describes how to build a small evaluation dataset and which metrics to compute from it. All metrics are computed per question and then averaged across the dataset.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 0,
+          "char_count": 289,
+          "token_count": 59
+        },
+        {
+          "text": "per question and then averaged across the dataset.\n2. Building an evaluation dataset",
+          "page": 1,
+          "section": "",
+          "chunk_index": 1,
+          "char_count": 85,
+          "token_count": 17
+        },
+        {
+          "text": "ss the dataset.\n2. Building an evaluation dataset\nAn evaluation dataset is a list of questions. Each question is paired with the documents or passages that should be retrieved for it, called the relevance labels. An optional expected answer can be stored for answer-quality checks.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 2,
+          "char_count": 283,
+          "token_count": 59
+        },
+        {
+          "text": "ed answer can be stored for answer-quality checks.\ned answer can be stored for answer-quality checks. Twenty well-chosen questions are enough to see large differences between configurations, but they are too few to detect small ones.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 3,
+          "char_count": 234,
+          "token_count": 47
+        },
+        {
+          "text": "ations, but they are too few to detect small ones.\nQuestions should reflect real use. Include easy lookups, questions that need two documents, and at least one question that the documents cannot answer, so that the system is also tested on knowing when to say that the evidence is insufficient.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 4,
+          "char_count": 295,
+          "token_count": 65
+        },
+        {
+          "text": "ing when to say that the evidence is insufficient.\n3. Precision at K",
+          "page": 1,
+          "section": "",
+          "chunk_index": 5,
+          "char_count": 69,
+          "token_count": 17
+        },
+        {
+          "text": "t the evidence is insufficient.\n3. Precision at K\nPrecision at K is the fraction of the top K retrieved passages that are relevant. If five of the top six results are relevant, precision at six is 0.83. Precision rewards a clean result list and penalises noise, but it does not care whether all of the relevant passages were found.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 6,
+          "char_count": 333,
+          "token_count": 78
+        },
+        {
+          "text": "e whether all of the relevant passages were found.\n4. Recall at K",
+          "page": 1,
+          "section": "",
+          "chunk_index": 7,
+          "char_count": 66,
+          "token_count": 17
+        },
+        {
+          "text": "the relevant passages were found.\n4. Recall at K\nRecall at K is the fraction of all relevant items that appear in the top K results. If a question has two relevant documents and only one is retrieved, recall is 0.5. Recall matters when the answer needs several pieces of evidence, because a missing piece leads to an incomplete answer.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 8,
+          "char_count": 337,
+          "token_count": 78
+        },
+        {
+          "text": "use a missing piece leads to an incomplete answer.\n5. Mean Average Precision",
+          "page": 1,
+          "section": "",
+          "chunk_index": 9,
+          "char_count": 77,
+          "token_count": 17
+        },
+        {
+          "text": "o an incomplete answer.\n5. Mean Average Precision\nAverage precision looks at every position where a relevant item appears and averages the precision at those positions. Mean Average Precision, or MAP, is the mean of this value over all questions. It rewards systems that place relevant items early and that find many of them.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 10,
+          "char_count": 327,
+          "token_count": 70
+        },
+        {
+          "text": "e relevant items early and that find many of them.\n6. Mean Reciprocal Rank",
+          "page": 1,
+          "section": "",
+          "chunk_index": 11,
+          "char_count": 75,
+          "token_count": 18
+        },
+        {
+          "text": "d that find many of them.\n6. Mean Reciprocal Rank\nThe reciprocal rank of a question is 1 divided by the position of the first relevant result. If the first relevant passage is third, the reciprocal rank is one third. Mean Reciprocal Rank, or MRR, averages this over all questions. It suits tasks where one good passage is enough.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 12,
+          "char_count": 331,
+          "token_count": 77
+        },
+        {
+          "text": ". It suits tasks where one good passage is enough.\n7. Normalised Discounted Cumulative Gain",
+          "page": 1,
+          "section": "",
+          "chunk_index": 13,
+          "char_count": 92,
+          "token_count": 20
+        },
+        {
+          "text": "enough.\n7. Normalised Discounted Cumulative Gain\nnDCG gives each relevant result a gain that shrinks with its position, using a logarithmic discount. The total is divided by the best possible total for the same question, so the score always lies between 0 and 1. A value of 1 means every relevant item was ranked ahead of all irrelevant ones.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 14,
+          "char_count": 344,
+          "token_count": 77
+        },
+        {
+          "text": "vant item was ranked ahead of all irrelevant ones.\n8. Comparing configurations",
+          "page": 1,
+          "section": "",
+          "chunk_index": 15,
+          "char_count": 79,
+          "token_count": 16
+        },
+        {
+          "text": "all irrelevant ones.\n8. Comparing configurations\nTo decide whether hybrid retrieval beats dense retrieval, run both on the same dataset and compare the same metrics. Change one setting at a time, such as the chunking strategy, the embedding model, or the use of reranking, so that any difference can be attributed to that setting.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 16,
+          "char_count": 332,
+          "token_count": 70
+        },
+        {
+          "text": "any difference can be attributed to that setting.\nany difference can be attributed to that setting. Record the configuration with every run, because a score without its configuration cannot be reproduced.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 17,
+          "char_count": 205,
+          "token_count": 40
+        },
+        {
+          "text": "re without its configuration cannot be reproduced.\nA known limitation is label granularity. When relevance labels name whole documents, every chunk of that document counts as relevant, so the metrics describe document-level retrieval and not passage-level retrieval.",
+          "page": 1,
+          "section": "",
+          "chunk_index": 18,
+          "char_count": 267,
+          "token_count": 48
+        }
+      ]
+    },
+    {
+      "document": "evaluation-guide.docx",
+      "input_sha256": "25c9d2da039a7363768223240997b6fd55e74c4c0adadaaec85e8f949749ebfa",
+      "config_label": "small-300-50",
+      "config": {
+        "chunking_strategy": "structure",
+        "chunk_size": 300,
+        "chunk_overlap": 50
+      },
+      "stats": {
+        "count": 17,
+        "avg_chars": 241,
+        "avg_tokens": 52,
+        "sections": 8,
+        "pages": 1
+      },
+      "chunks": [
+        {
+          "text": "Introduction\nA retrieval system should be judged by numbers, not by impressions. This guide describes how to build a small evaluation dataset and which metrics to compute from it. All metrics are computed per question and then averaged across the dataset.",
+          "page": 1,
+          "section": "Introduction",
+          "chunk_index": 0,
+          "char_count": 256,
+          "token_count": 53
+        },
+        {
+          "text": "Building an evaluation dataset\nAn evaluation dataset is a list of questions. Each question is paired with the documents or passages that should be retrieved for it, called the relevance labels. An optional expected answer can be stored for answer-quality checks.",
+          "page": 1,
+          "section": "Building an evaluation dataset",
+          "chunk_index": 1,
+          "char_count": 263,
+          "token_count": 53
+        },
+        {
+          "text": "Building an evaluation dataset\ned answer can be stored for answer-quality checks.\ned answer can be stored for answer-quality checks. Twenty well-chosen questions are enough to see large differences between configurations, but they are too few to detect small ones.",
+          "page": 1,
+          "section": "Building an evaluation dataset",
+          "chunk_index": 2,
+          "char_count": 266,
+          "token_count": 52
+        },
+        {
+          "text": "Building an evaluation dataset\nations, but they are too few to detect small ones.\nQuestions should reflect real use. Include easy lookups, questions that need two documents, and at least one question that the documents cannot answer, so that the system is also tested on knowing when to say that the evidence is insufficient.",
+          "page": 1,
+          "section": "Building an evaluation dataset",
+          "chunk_index": 3,
+          "char_count": 327,
+          "token_count": 70
+        },
+        {
+          "text": "Precision at K\nPrecision at K is the fraction of the top K retrieved passages that are relevant. If five of the top six results are relevant, precision at six is 0.83. Precision rewards a clean result list and penalises noise, but it does not care whether all of the relevant passages were found.",
+          "page": 1,
+          "section": "Precision at K",
+          "chunk_index": 4,
+          "char_count": 297,
+          "token_count": 70
+        },
+        {
+          "text": "Recall at K\nRecall at K is the fraction of all relevant items that appear in the top K results. If a question has two relevant documents and only one is retrieved, recall is 0.5.",
+          "page": 1,
+          "section": "Recall at K",
+          "chunk_index": 5,
+          "char_count": 179,
+          "token_count": 46
+        },
+        {
+          "text": "Recall at K\nocuments and only one is retrieved, recall is 0.5.\nocuments and only one is retrieved, recall is 0.5. Recall matters when the answer needs several pieces of evidence, because a missing piece leads to an incomplete answer.",
+          "page": 1,
+          "section": "Recall at K",
+          "chunk_index": 6,
+          "char_count": 235,
+          "token_count": 52
+        },
+        {
+          "text": "Mean Average Precision\nAverage precision looks at every position where a relevant item appears and averages the precision at those positions. Mean Average Precision, or MAP, is the mean of this value over all questions.",
+          "page": 1,
+          "section": "Mean Average Precision",
+          "chunk_index": 7,
+          "char_count": 220,
+          "token_count": 46
+        },
+        {
+          "text": "Mean Average Precision\nMAP, is the mean of this value over all questions.\nMAP, is the mean of this value over all questions. It rewards systems that place relevant items early and that find many of them.",
+          "page": 1,
+          "section": "Mean Average Precision",
+          "chunk_index": 8,
+          "char_count": 205,
+          "token_count": 48
+        },
+        {
+          "text": "Mean Reciprocal Rank\nThe reciprocal rank of a question is 1 divided by the position of the first relevant result. If the first relevant passage is third, the reciprocal rank is one third. Mean Reciprocal Rank, or MRR, averages this over all questions.",
+          "page": 1,
+          "section": "Mean Reciprocal Rank",
+          "chunk_index": 9,
+          "char_count": 252,
+          "token_count": 56
+        },
+        {
+          "text": "Mean Reciprocal Rank\nal Rank, or MRR, averages this over all questions.\nal Rank, or MRR, averages this over all questions. It suits tasks where one good passage is enough.",
+          "page": 1,
+          "section": "Mean Reciprocal Rank",
+          "chunk_index": 10,
+          "char_count": 173,
+          "token_count": 39
+        },
+        {
+          "text": "Normalised Discounted Cumulative Gain\nnDCG gives each relevant result a gain that shrinks with its position, using a logarithmic discount. The total is divided by the best possible total for the same question, so the score always lies between 0 and 1.",
+          "page": 1,
+          "section": "Normalised Discounted Cumulative Gain",
+          "chunk_index": 11,
+          "char_count": 252,
+          "token_count": 55
+        },
+        {
+          "text": "Normalised Discounted Cumulative Gain\nuestion, so the score always lies between 0 and 1.\nuestion, so the score always lies between 0 and 1. A value of 1 means every relevant item was ranked ahead of all irrelevant ones.",
+          "page": 1,
+          "section": "Normalised Discounted Cumulative Gain",
+          "chunk_index": 12,
+          "char_count": 221,
+          "token_count": 51
+        },
+        {
+          "text": "Comparing configurations\nTo decide whether hybrid retrieval beats dense retrieval, run both on the same dataset and compare the same metrics.",
+          "page": 1,
+          "section": "Comparing configurations",
+          "chunk_index": 13,
+          "char_count": 142,
+          "token_count": 27
+        },
+        {
+          "text": "Comparing configurations\non the same dataset and compare the same metrics.\non the same dataset and compare the same metrics. Change one setting at a time, such as the chunking strategy, the embedding model, or the use of reranking, so that any difference can be attributed to that setting.",
+          "page": 1,
+          "section": "Comparing configurations",
+          "chunk_index": 14,
+          "char_count": 291,
+          "token_count": 64
+        },
+        {
+          "text": "Comparing configurations\nany difference can be attributed to that setting.\nany difference can be attributed to that setting. Record the configuration with every run, because a score without its configuration cannot be reproduced.",
+          "page": 1,
+          "section": "Comparing configurations",
+          "chunk_index": 15,
+          "char_count": 231,
+          "token_count": 43
+        },
+        {
+          "text": "Comparing configurations\nre without its configuration cannot be reproduced.\nA known limitation is label granularity. When relevance labels name whole documents, every chunk of that document counts as relevant, so the metrics describe document-level retrieval and not passage-level retrieval.",
+          "page": 1,
+          "section": "Comparing configurations",
+          "chunk_index": 16,
+          "char_count": 293,
+          "token_count": 51
+        }
+      ]
+    }
+  ],
+  "edge_cases": [
+    {
+      "id": "empty",
+      "input_text": "",
+      "runs": [
+        {
+          "config": {
+            "chunking_strategy": "fixed",
+            "chunk_size": 300,
+            "chunk_overlap": 50
+          },
+          "chunks": []
+        },
+        {
+          "config": {
+            "chunking_strategy": "recursive",
+            "chunk_size": 300,
+            "chunk_overlap": 50
+          },
+          "chunks": []
+        },
+        {
+          "config": {
+            "chunking_strategy": "structure",
+            "chunk_size": 300,
+            "chunk_overlap": 50
+          },
+          "chunks": []
+        }
+      ]
+    },
+    {
+      "id": "whitespace-only",
+      "input_text": "   \n\n  \t ",
+      "runs": [
+        {
+          "config": {
+            "chunking_strategy": "fixed",
+            "chunk_size": 300,
+            "chunk_overlap": 50
+          },
+          "chunks": []
+        },
+        {
+          "config": {
+            "chunking_strategy": "recursive",
+            "chunk_size": 300,
+            "chunk_overlap": 50
+          },
+          "chunks": []
+        },
+        {
+          "config": {
+            "chunking_strategy": "structure",
+            "chunk_size": 300,
+            "chunk_overlap": 50
+          },
+          "chunks": []
+        }
+      ]
+    },
+    {
+      "id": "crlf-two-paragraphs",
+      "input_text": "First paragraph line one.\r\nSecond line of the first paragraph.\r\n\r\nSecond paragraph is here and it ends with a full stop.",
+      "runs": [
+        {
+          "config": {
+            "chunking_strategy": "fixed",
+            "chunk_size": 300,
+            "chunk_overlap": 50
+          },
+          "chunks": [
+            {
+              "text": "First paragraph line one.\nSecond line of the first paragraph.\nSecond paragraph is here and it ends with a full stop.",
+              "page": 1,
+              "section": "",
+              "chunk_index": 0,
+              "char_count": 117,
+              "token_count": 27
+            }
+          ]
+        },
+        {
+          "config": {
+            "chunking_strategy": "recursive",
+            "chunk_size": 300,
+            "chunk_overlap": 50
+          },
+          "chunks": [
+            {
+              "text": "First paragraph line one.\nSecond line of the first paragraph.\nSecond paragraph is here and it ends with a full stop.",
+              "page": 1,
+              "section": "",
+              "chunk_index": 0,
+              "char_count": 117,
+              "token_count": 27
+            }
+          ]
+        },
+        {
+          "config": {
+            "chunking_strategy": "structure",
+            "chunk_size": 300,
+            "chunk_overlap": 50
+          },
+          "chunks": [
+            {
+              "text": "Section 1\nFirst paragraph line one.\nSecond line of the first paragraph.\nSecond paragraph is here and it ends with a full stop.",
+              "page": 1,
+              "section": "Section 1",
+              "chunk_index": 0,
+              "char_count": 128,
+              "token_count": 30
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "form-feed-pages",
+      "input_text": "Alpha page text that sits on the first page of the document.\fBeta page text that sits on the second page.\f\fGamma text arrives after an empty page.",
+      "runs": [
+        {
+          "config": {
+            "chunking_strategy": "fixed",
+            "chunk_size": 300,
+            "chunk_overlap": 50
+          },
+          "chunks": [
+            {
+              "text": "Alpha page text that sits on the first page of the document.",
+              "page": 1,
+              "section": "",
+              "chunk_index": 0,
+              "char_count": 60,
+              "token_count": 16
+            },
+            {
+              "text": "Beta page text that sits on the second page.",
+              "page": 2,
+              "section": "",
+              "chunk_index": 1,
+              "char_count": 44,
+              "token_count": 12
+            },
+            {
+              "text": "Gamma text arrives after an empty page.",
+              "page": 4,
+              "section": "",
+              "chunk_index": 2,
+              "char_count": 39,
+              "token_count": 9
+            }
+          ]
+        },
+        {
+          "config": {
+            "chunking_strategy": "recursive",
+            "chunk_size": 300,
+            "chunk_overlap": 50
+          },
+          "chunks": [
+            {
+              "text": "Alpha page text that sits on the first page of the document.",
+              "page": 1,
+              "section": "",
+              "chunk_index": 0,
+              "char_count": 60,
+              "token_count": 16
+            },
+            {
+              "text": "Beta page text that sits on the second page.",
+              "page": 2,
+              "section": "",
+              "chunk_index": 1,
+              "char_count": 44,
+              "token_count": 12
+            },
+            {
+              "text": "Gamma text arrives after an empty page.",
+              "page": 4,
+              "section": "",
+              "chunk_index": 2,
+              "char_count": 39,
+              "token_count": 9
+            }
+          ]
+        },
+        {
+          "config": {
+            "chunking_strategy": "structure",
+            "chunk_size": 300,
+            "chunk_overlap": 50
+          },
+          "chunks": [
+            {
+              "text": "Section 1\nAlpha page text that sits on the first page of the document.",
+              "page": 1,
+              "section": "Section 1",
+              "chunk_index": 0,
+              "char_count": 71,
+              "token_count": 18
+            },
+            {
+              "text": "Section 1\nBeta page text that sits on the second page.",
+              "page": 2,
+              "section": "Section 1",
+              "chunk_index": 1,
+              "char_count": 55,
+              "token_count": 14
+            },
+            {
+              "text": "Section 1\nGamma text arrives after an empty page.",
+              "page": 4,
+              "section": "Section 1",
+              "chunk_index": 2,
+              "char_count": 50,
+              "token_count": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "long-unbroken-string",
+      "input_text": "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij tail",
+      "runs": [
+        {
+          "config": {
+            "chunking_strategy": "fixed",
+            "chunk_size": 300,
+            "chunk_overlap": 50
+          },
+          "chunks": [
+            {
+              "text": "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij",
+              "page": 1,
+              "section": "",
+              "chunk_index": 0,
+              "char_count": 300,
+              "token_count": 1
+            },
+            {
+              "text": "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij",
+              "page": 1,
+              "section": "",
+              "chunk_index": 1,
+              "char_count": 300,
+              "token_count": 1
+            },
+            {
+              "text": "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij",
+              "page": 1,
+              "section": "",
+              "chunk_index": 2,
+              "char_count": 300,
+              "token_count": 1
+            },
+            {
+              "text": "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij",
+              "page": 1,
+              "section": "",
+              "chunk_index": 3,
+              "char_count": 300,
+              "token_count": 1
+            },
+            {
+              "text": "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij tail",
+              "page": 1,
+              "section": "",
+              "chunk_index": 4,
+              "char_count": 205,
+              "token_count": 3
+            }
+          ]
+        },
+        {
+          "config": {
+            "chunking_strategy": "recursive",
+            "chunk_size": 300,
+            "chunk_overlap": 50
+          },
+          "chunks": [
+            {
+              "text": "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij",
+              "page": 1,
+              "section": "",
+              "chunk_index": 0,
+              "char_count": 300,
+              "token_count": 1
+            },
+            {
+              "text": "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij",
+              "page": 1,
+              "section": "",
+              "chunk_index": 1,
+              "char_count": 300,
+              "token_count": 1
+            },
+            {
+              "text": "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij",
+              "page": 1,
+              "section": "",
+              "chunk_index": 2,
+              "char_count": 300,
+              "token_count": 1
+            },
+            {
+              "text": "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij",
+              "page": 1,
+              "section": "",
+              "chunk_index": 3,
+              "char_count": 300,
+              "token_count": 1
+            },
+            {
+              "text": "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij tail",
+              "page": 1,
+              "section": "",
+              "chunk_index": 4,
+              "char_count": 205,
+              "token_count": 3
+            }
+          ]
+        },
+        {
+          "config": {
+            "chunking_strategy": "structure",
+            "chunk_size": 300,
+            "chunk_overlap": 50
+          },
+          "chunks": [
+            {
+              "text": "Section 1\nabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefg",
+              "page": 1,
+              "section": "Section 1",
+              "chunk_index": 0,
+              "char_count": 298,
+              "token_count": 4
+            },
+            {
+              "text": "Section 1\nhijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcd",
+              "page": 1,
+              "section": "Section 1",
+              "chunk_index": 1,
+              "char_count": 298,
+              "token_count": 4
+            },
+            {
+              "text": "Section 1\nefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghija",
+              "page": 1,
+              "section": "Section 1",
+              "chunk_index": 2,
+              "char_count": 298,
+              "token_count": 4
+            },
+            {
+              "text": "Section 1\nbcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefgh",
+              "page": 1,
+              "section": "Section 1",
+              "chunk_index": 3,
+              "char_count": 298,
+              "token_count": 4
+            },
+            {
+              "text": "Section 1\nijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij tail",
+              "page": 1,
+              "section": "Section 1",
+              "chunk_index": 4,
+              "char_count": 268,
+              "token_count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heading-only",
+      "input_text": "# Title only",
+      "runs": [
+        {
+          "config": {
+            "chunking_strategy": "fixed",
+            "chunk_size": 300,
+            "chunk_overlap": 50
+          },
+          "chunks": [
+            {
+              "text": "# Title only",
+              "page": 1,
+              "section": "",
+              "chunk_index": 0,
+              "char_count": 12,
+              "token_count": 4
+            }
+          ]
+        },
+        {
+          "config": {
+            "chunking_strategy": "recursive",
+            "chunk_size": 300,
+            "chunk_overlap": 50
+          },
+          "chunks": [
+            {
+              "text": "# Title only",
+              "page": 1,
+              "section": "",
+              "chunk_index": 0,
+              "char_count": 12,
+              "token_count": 4
+            }
+          ]
+        },
+        {
+          "config": {
+            "chunking_strategy": "structure",
+            "chunk_size": 300,
+            "chunk_overlap": 50
+          },
+          "chunks": []
+        }
+      ]
+    },
+    {
+      "id": "headings-and-bodies",
+      "input_text": "Overview\n\nThis section introduces the topic in two short sentences. It is easy to follow.\n\n1.1 Details\n\nDetails are listed here. More detail follows in the next sentence.\n\nSummary:\nThe end of the note.",
+      "runs": [
+        {
+          "config": {
+            "chunking_strategy": "fixed",
+            "chunk_size": 300,
+            "chunk_overlap": 50
+          },
+          "chunks": [
+            {
+              "text": "Overview\nThis section introduces the topic in two short sentences. It is easy to follow.\n1.1 Details\nDetails are listed here. More detail follows in the next sentence.\nSummary:\nThe end of the note.",
+              "page": 1,
+              "section": "",
+              "chunk_index": 0,
+              "char_count": 201,
+              "token_count": 44
+            }
+          ]
+        },
+        {
+          "config": {
+            "chunking_strategy": "recursive",
+            "chunk_size": 300,
+            "chunk_overlap": 50
+          },
+          "chunks": [
+            {
+              "text": "Overview\nThis section introduces the topic in two short sentences. It is easy to follow.\n1.1 Details\nDetails are listed here. More detail follows in the next sentence.\nSummary:\nThe end of the note.",
+              "page": 1,
+              "section": "",
+              "chunk_index": 0,
+              "char_count": 201,
+              "token_count": 44
+            }
+          ]
+        },
+        {
+          "config": {
+            "chunking_strategy": "structure",
+            "chunk_size": 300,
+            "chunk_overlap": 50
+          },
+          "chunks": [
+            {
+              "text": "Overview\nThis section introduces the topic in two short sentences. It is easy to follow.",
+              "page": 1,
+              "section": "Overview",
+              "chunk_index": 0,
+              "char_count": 89,
+              "token_count": 20
+            },
+            {
+              "text": "Details\nDetails are listed here. More detail follows in the next sentence.",
+              "page": 1,
+              "section": "Details",
+              "chunk_index": 1,
+              "char_count": 75,
+              "token_count": 16
+            },
+            {
+              "text": "Summary\nThe end of the note.",
+              "page": 1,
+              "section": "Summary",
+              "chunk_index": 2,
+              "char_count": 29,
+              "token_count": 8
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "clamping": [
+    {
+      "config": {
+        "chunking_strategy": "recursive",
+        "chunk_size": 50,
+        "chunk_overlap": 999
+      },
+      "chunk_count": 13
+    },
+    {
+      "config": {
+        "chunking_strategy": "recursive",
+        "chunk_size": 99999,
+        "chunk_overlap": -5
+      },
+      "chunk_count": 1
+    },
+    {
+      "config": {
+        "chunking_strategy": "recursive",
+        "chunk_size": "not-a-number",
+        "chunk_overlap": "x"
+      },
+      "chunk_count": 2
+    }
+  ]
+}

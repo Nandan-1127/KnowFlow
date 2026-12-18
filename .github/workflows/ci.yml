@@ -1,0 +1,157 @@
+# No secrets are used; the values below are throwaway CI values for a database that only exists inside the job.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_e2e:
+        description: "Also run the Playwright smoke test (slower)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  DATABASE_URL: postgresql+asyncpg://knowflow:knowflow@localhost:5432/knowflow
+  JWT_SECRET: ci-only-not-a-secret-ci-only-not-a-secret-0123456789
+  ALLOW_REGISTRATION: "true"
+  COOKIE_SECURE: "false"
+  LLM_BASE_URL: ""
+  LLM_API_KEY: ""
+  LLM_MODEL: ""
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: knowflow
+          POSTGRES_PASSWORD: knowflow
+          POSTGRES_DB: knowflow
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U knowflow -d knowflow"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+      - name: Install (dev extra only, no ml extra)
+        run: pip install -e ".[dev]" ruff
+      - name: Lint
+        run: ruff check .
+      - name: Migrate
+        run: alembic upgrade head
+      - name: Migrations match the models
+        run: alembic check
+      - name: Tests
+        run: pytest -q
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: Type check
+        run: npx tsc --noEmit
+      - name: Lint
+        run: npm run lint
+      - name: Endpoint check
+        run: npm run check:endpoints
+      - name: Build
+        run: npm run build
+
+  e2e:
+    # Manual only (Actions tab, "Run workflow", tick the box): keeps normal CI fast.
+    if: github.event_name == 'workflow_dispatch' && inputs.run_e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: knowflow
+          POSTGRES_PASSWORD: knowflow
+          POSTGRES_DB: knowflow
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U knowflow -d knowflow"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Backend install and migrate
+        working-directory: backend
+        run: |
+          pip install -e ".[dev]"
+          alembic upgrade head
+      - name: Start the API
+        working-directory: backend
+        run: nohup uvicorn app.main:app --port 8000 > ../api.log 2>&1 &
+      - name: Frontend install and start
+        working-directory: frontend
+        run: |
+          npm ci
+          nohup npm run dev -- --host 127.0.0.1 > ../web.log 2>&1 &
+      - name: Wait for both servers
+        run: |
+          for i in $(seq 1 60); do
+            curl -fsS http://127.0.0.1:8000/health >/dev/null 2>&1 && curl -fsS http://127.0.0.1:5173/ >/dev/null 2>&1 && exit 0
+            sleep 2
+          done
+          echo "servers did not start"; tail -n 20 api.log web.log; exit 1
+      - name: Install Playwright and run the smoke test
+        working-directory: frontend
+        env:
+          E2E_BASE_URL: http://127.0.0.1:5173
+        run: |
+          cd e2e
+          npm install
+          npx playwright install --with-deps chromium
+          npx playwright test
+      - name: Upload the report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-failure
+          path: |
+            frontend/e2e/test-results
+            api.log
+            web.log
+          if-no-files-found: ignore
